@@ -13,6 +13,7 @@ if TYPE_CHECKING:
     from ..db.models import Listing
     from ..language.render import Renderer
     from ..outbox import Outbox
+    from ..storage import Storage
 
 OnListingActive = Callable[[AsyncSession, "Listing", "Outbox"], Awaitable[None]]
 
@@ -26,3 +27,4 @@ class AgentDeps:
     renderer: Renderer | None = None
     on_listing_active: OnListingActive | None = None
     now: Callable[[], datetime] = field(default=_utcnow)
+    storage: Storage | None = None  # deal sheets

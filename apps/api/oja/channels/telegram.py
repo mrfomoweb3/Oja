@@ -74,8 +74,9 @@ def parse_update(u: dict[str, Any]) -> InboundEvent | None:
             media_bytes=media.get("file_size"), text=msg.get("caption"), **common,
         )
     if contact := msg.get("contact"):
+        own = contact.get("user_id") is not None and contact.get("user_id") == msg.get("from", {}).get("id")
         return InboundEvent("telegram", uid, ref, "text", text=contact.get("phone_number"),
-                            extra={"contact": True}, **common)
+                            extra={"contact": True, "own_contact": own}, **common)
     text = msg.get("text")
     if text is None:
         return InboundEvent("telegram", uid, ref, "unsupported", **common)
@@ -131,6 +132,9 @@ class TelegramAdapter:
         if reply.buttons:
             return {"inline_keyboard": [[{"text": b.label, "callback_data": b.data} for b in row]
                                         for row in reply.buttons]}
+        if reply.request_contact:
+            return {"keyboard": [[{"text": "📞", "request_contact": True}]],
+                    "resize_keyboard": True, "one_time_keyboard": True}
         if reply.request_location:
             return {"keyboard": [[{"text": "📍", "request_location": True}]],
                     "resize_keyboard": True, "one_time_keyboard": True}

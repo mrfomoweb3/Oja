@@ -15,7 +15,7 @@ import uuid
 from collections.abc import Awaitable, Callable
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta, timezone
-from typing import Any
+from typing import Any, Protocol
 
 import structlog
 from sqlalchemy import delete, or_, select
@@ -42,13 +42,18 @@ from .language.pipeline import InboundResult, SpeechService, history_from_rows, 
 from .language.understand import Understander
 from .onboarding import handle as onboarding_handle
 from .onboarding import is_done
-from .outbox import Outbox
+from .outbox import Job, Outbox
 from .storage import Storage
 
 log = structlog.get_logger()
 WAT = timezone(timedelta(hours=1))
 OnUnderstood = Callable[[AsyncSession, User, Message, InboundResult, Outbox], Awaitable[list[Reply]]]
 OnButton = Callable[[AsyncSession, User, str, Outbox], Awaitable[list[Reply] | None]]
+OnContact = Callable[[AsyncSession, User, str, bool, Outbox], Awaitable[list[Reply]]]
+
+
+class Scheduler(Protocol):
+    async def schedule(self, job: Job) -> None: ...
 TTS = Callable[[str, str], Awaitable[bytes]]
 
 
@@ -61,6 +66,8 @@ class Services:
     on_understood: OnUnderstood | None = None
     on_button: OnButton | None = None
     tts: TTS | None = None
+    on_contact: OnContact | None = None
+    scheduler: Scheduler | None = None
 
 
 async def _seen(session: AsyncSession, update_id: int | None) -> bool:
@@ -92,20 +99,42 @@ async def send_to(services: Services, to: ChannelUserRef, r: Reply, lang: str | 
             await services.adapter.send_voice(to, ogg, None)
         except Exception as e:  # noqa: BLE001 — never lose the text because voice failed
             log.warning("tts_failed", error=str(e)[:200])
+    if r.document is not None:
+        try:
+            await services.adapter.send_document(to, r.document, r.document_name or "document.pdf", None)
+        except Exception as e:  # noqa: BLE001
+            log.error("send_document_failed", error=str(e)[:200])
 
 
 async def send(services: Services, ev: InboundEvent, replies: list[Reply], lang: str | None = None,
                outbox: Outbox | None = None) -> None:
     for r in replies:
         await send_to(services, ev.user, r, lang)
-    for o in (outbox.items if outbox else []):
+    if outbox is not None:
+        await flush_outbox(services, outbox)
+
+
+async def flush_outbox(services: Services, outbox: Outbox) -> None:
+    for o in outbox.items:
         await send_to(services, o.to, o.reply, o.lang)
+    for job in outbox.jobs:
+        if services.scheduler is None:
+            log.warning("no_scheduler", job=job.name, key=job.key)
+            continue
+        try:
+            await services.scheduler.schedule(job)
+        except Exception as e:  # noqa: BLE001 — a lost timer must not lose the messages above
+            log.error("schedule_failed", job=job.name, key=job.key, error=str(e)[:200])
 
 
 async def delete_user_data(session: AsyncSession, storage: Storage, user: User) -> None:
     """/delete: remove the user's rows and voice files (§15.4, acceptance §21.8)."""
     own_listings = select(Listing.id).where(Listing.owner_id == user.id)
     threads = select(Thread.id).where(or_(Thread.counterparty_id == user.id, Thread.listing_id.in_(own_listings)))
+    deal_ids = (await session.execute(select(Deal.id).where(
+        or_(Deal.thread_id.in_(threads), Deal.listing_id.in_(own_listings))))).scalars().all()
+    for did in deal_ids:  # deal sheets name both parties: they go too
+        await storage.delete_prefix(f"deals/{did}")
     await session.execute(delete(Offer).where(Offer.thread_id.in_(threads)))
     await session.execute(delete(Deal).where(or_(Deal.thread_id.in_(threads), Deal.listing_id.in_(own_listings))))
     await session.execute(delete(Message).where(or_(Message.user_id == user.id, Message.thread_id.in_(threads))))
@@ -191,6 +220,11 @@ async def dispatch(session: AsyncSession, services: Services, ev: InboundEvent) 
         return
 
     outbox = Outbox()
+    if ev.extra.get("contact") and services.on_contact is not None:
+        said = await services.on_contact(session, user, ev.text or "", bool(ev.extra.get("own_contact")), outbox)
+        await session.flush()
+        await send(services, ev, said, user.preferred_language, outbox)
+        return
     if ev.kind == "button" and services.on_button is not None and ev.button_data:
         out = await services.on_button(session, user, ev.button_data, outbox)
         if out is not None:

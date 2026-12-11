@@ -9,7 +9,7 @@ from pydantic import BaseModel, Field
 
 ActKind = Literal[
     # negotiation (counterparty-facing)
-    "ask_price", "counter", "hold", "clarify", "confirm", "accept", "decline", "release",
+    "ask_price", "counter", "hold", "clarify", "confirm", "accept", "decline", "release", "followup",
     # owner-facing
     "readback", "readback_rejected", "ask_floor", "ask_commodity", "ask_budget", "listing_started",
     "listing_cancelled", "nothing_active", "status", "deal_result", "no_deal",

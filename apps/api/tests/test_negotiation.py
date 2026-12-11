@@ -151,8 +151,11 @@ async def test_full_market_closes_with_best_buyer(session: Any, tmp_path: Path) 
     assert (deal.price_ngn, deal.total_ngn, float(deal.quantity)) == (33_000, 660_000, 20.0)
     statuses = {c: (await thread_of(session, b[c])).status for c in ("b1", "b2", "b3")}
     assert statuses == {"b1": "released", "b2": "released", "b3": "accepted"}
-    owner_last = to(s, "77")[-1]
-    assert "₦33,000" in owner_last and "₦660,000" in owner_last  # Hausa deal result with total
+    result = next(m for m in to(s, "77") if "₦660,000" in m)
+    assert "₦33,000" in result and "sayar" in result  # Hausa deal result with total
+    docs = {(c, name[-7:]) for c, name, data in s.adapter.docs if data.startswith(b"%PDF")}  # type: ignore[attr-defined]
+    assert docs == {("77", "-ha.pdf"), ("b3", "pcm.pdf")}  # Deal Sheet in each party's language
+    assert "📞" in to(s, "77")[-1] and "📞" in to(s, "b3")[-1]  # phone swap offered only now
     await assert_honest(session, li)
 
 
@@ -207,7 +210,7 @@ async def test_stop_opts_out_and_silences(session: Any, tmp_path: Path) -> None:
     assert len(to(s, "b3")) == n_before  # declined thread is closed: never messaged again
 
 
-async def test_deadline_without_valid_offer_is_no_deal(session: Any, tmp_path: Path) -> None:
+async def test_deadline_without_valid_offer_then_owner_ends(session: Any, tmp_path: Path) -> None:
     s, und, deps, clock, b = await setup_market(session, tmp_path)
     li = await the_listing(session)
     clock.now = li.activated_at + timedelta(seconds=1)  # type: ignore[operator]
@@ -218,8 +221,13 @@ async def test_deadline_without_valid_offer_is_no_deal(session: Any, tmp_path: P
     await send(s, ev("text", chat="sys"), [], None, out)
     li = await the_listing(session)
     assert li.status == "closed_no_deal" and not (await session.execute(select(Deal))).scalars().all()
-    assert {(await thread_of(session, b[c])).status for c in ("b1", "b2", "b3")} == {"released"}
     assert "₦30,000" in to(s, "77")[-1]  # owner may hear their own floor
+    buttons = [b_.data for row in s.adapter.sent[-1][2].buttons for b_ in row]  # type: ignore[attr-defined]
+    assert buttons == [f"nodeal:extend:{li.id}", f"nodeal:lower:{li.id}", f"nodeal:end:{li.id}"]
+    assert "released" not in {(await thread_of(session, b[c])).status for c in ("b1", "b2", "b3")}  # kept warm
+    await _dispatch(session, s, ev("button", button_data=f"nodeal:end:{li.id}"))
+    assert {(await thread_of(session, b[c])).status for c in ("b1", "b2", "b3")} == {"released"}
+    assert "Ẹ ṣé gan-an" in to(s, "b1")[-1]  # polite Yoruba release
 
 
 async def test_total_price_converted_and_ambiguous_clarified(session: Any, tmp_path: Path) -> None:

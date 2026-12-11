@@ -25,6 +25,7 @@ class FakeAdapter:
         self.sent: list[tuple[str, str, Reply | None]] = []
         self.acks: list[str] = []
         self.voices: list[bytes] = []
+        self.docs: list[tuple[str, str, bytes]] = []
         self.media = media
 
     async def parse_webhook(self, request: Any) -> list[InboundEvent]:
@@ -39,6 +40,7 @@ class FakeAdapter:
         return SentRef("2")
 
     async def send_document(self, to: ChannelUserRef, file: bytes, filename: str, caption: str | None) -> SentRef:
+        self.docs.append((to.user_id, filename, file))
         return SentRef("3")
 
     async def download_media(self, media_ref: str) -> bytes:

@@ -127,3 +127,20 @@ def test_parse_telegram_updates() -> None:
 
 def test_markdown_escape() -> None:
     assert escape_markdown_v2("₦30,000. (ok)!") == "₦30,000\\. \\(ok\\)\\!"
+
+
+def test_telegram_contact_marks_own_card_only() -> None:
+    from oja.channels.telegram import TelegramAdapter, parse_update
+
+    def upd(contact_uid: int | None) -> dict[str, object]:
+        return {"update_id": 9, "message": {"message_id": 1, "chat": {"id": 5}, "from": {"id": 5, "first_name": "A"},
+                                            "contact": {"phone_number": "+2348000000000", "user_id": contact_uid}}}
+
+    own, other, unknown = parse_update(upd(5)), parse_update(upd(6)), parse_update(upd(None))
+    assert own and own.extra == {"contact": True, "own_contact": True} and own.text == "+2348000000000"
+    assert other and other.extra["own_contact"] is False
+    assert unknown and unknown.extra["own_contact"] is False
+    from oja.channels.base import Reply
+
+    assert TelegramAdapter._markup(Reply("x", request_contact=True)) == {
+        "keyboard": [[{"text": "📞", "request_contact": True}]], "resize_keyboard": True, "one_time_keyboard": True}

@@ -16,6 +16,8 @@ dependencies = [
   "asyncpg>=0.30",
   "alembic>=1.14",
   "structlog>=24.4",
+  "arq>=0.28.0",
+  "pillow>=13.0.0",
 ]
 
 [dependency-groups]

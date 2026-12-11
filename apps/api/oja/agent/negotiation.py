@@ -29,11 +29,14 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from ..channels.base import Button, Reply
 from ..db.models import AgentEvent, BuyerProfile, Deal, Listing, Message, Offer, Thread, User
 from ..db.models import ReferencePrice as ReferencePriceRow
+from ..deals.deal_sheet import DealSheetData, Party
+from ..deals.deal_sheet import build as build_sheet
 from ..language.i18n import t
 from ..language.lexicon import unit_kg
 from ..language.numbers import Lang
 from ..language.pipeline import InboundResult
 from ..language.render import render
+from ..language.schemas import Intent
 from ..market.matching import match_buyers
 from ..market.reference_prices import get_reference_price
 from ..outbox import Outbox
@@ -100,7 +103,7 @@ async def _ctx(session: AsyncSession, listing: Listing, thread: Thread, first: b
 
 async def send_act(session: AsyncSession, listing: Listing, thread: Thread, buyer: User, act: Act,
                    deps: AgentDeps, outbox: Outbox, *, first: bool = False,
-                   buttons: list[list[Button]] | None = None) -> bool:
+                   buttons: list[list[Button]] | None = None, document: tuple[bytes, str] | None = None) -> bool:
     """Guard → render (number post-check) → log → queue. False when a guard blocked it."""
     ctx = await _ctx(session, listing, thread, first)
     lang: Lang = buyer.preferred_language  # type: ignore[assignment]
@@ -125,14 +128,15 @@ async def send_act(session: AsyncSession, listing: Listing, thread: Thread, buye
             thread.last_agent_ask_ngn = act.price_ngn
             thread.status = "countered"
     thread.last_activity_at = deps.now()
-    outbox.add(buyer, Reply(r.text, buttons=buttons or [], speak=buyer.prefers_voice))
+    outbox.add(buyer, Reply(r.text, buttons=buttons or [], speak=buyer.prefers_voice,
+                            document=document[0] if document else None,
+                            document_name=document[1] if document else ""))
+    if act.act in ("ask_price", "counter"):  # we spoke and wait for them: follow up if they go quiet
+        mins = _policy(listing).followup_after_minutes
+        if mins > 0:
+            outbox.schedule("followup", mins * 60, f"followup:{thread.id}:{thread.last_activity_at.timestamp()}",
+                            thread_id=str(thread.id))
     return True
-
-
-async def _tell_owner(session: AsyncSession, listing: Listing, act: Act, deps: AgentDeps, outbox: Outbox) -> None:
-    owner = await session.get(User, listing.owner_id)
-    assert owner is not None
-    outbox.add(owner, await say_to_owner(act, owner, listing, deps, session))
 
 
 # --- start ----------------------------------------------------------------------------------------
@@ -150,6 +154,10 @@ async def start_market(session: AsyncSession, listing: Listing, deps: AgentDeps,
     buyers = await match_buyers(session, listing, policy.max_counterparties)
     _event(session, "match", listing, matched=len(buyers), opening_ask_ngn=listing.opening_ask_ngn,
            reference_price_id=ref.id if ref else None, deadline_at=listing.deadline_at.isoformat())
+    schedule_deadline(listing, outbox, deps)
+    if policy.nudge_owner_minutes > 0:
+        outbox.schedule("nudge_owner", policy.nudge_owner_minutes * 60, f"nudge:{listing.id}:1",
+                        listing_id=str(listing.id), n="1")
     if not buyers:
         outbox.add(owner, Reply(t("no_buyers", owner.preferred_language), speak=owner.role == "farmer"))
         return
@@ -161,6 +169,12 @@ async def start_market(session: AsyncSession, listing: Listing, deps: AgentDeps,
         await session.flush()
         act = _lot_act(listing, "ask_price", disclose_ai=True, owner_first_name=first_name)
         await send_act(session, listing, thread, buyer, act, deps, outbox, first=True)
+
+
+def schedule_deadline(listing: Listing, outbox: Outbox, deps: AgentDeps) -> None:
+    delay = (listing.deadline_at - deps.now()).total_seconds()
+    outbox.schedule("deadline", delay, f"deadline:{listing.id}:{listing.deadline_at.timestamp()}",
+                    listing_id=str(listing.id), deadline=listing.deadline_at.isoformat())
 
 
 # --- inbound from a buyer ------------------------------------------------------------------------
@@ -257,6 +271,8 @@ async def on_buyer_message(session: AsyncSession, user: User, msg: Message, resu
     elif intent.kind == "accept" and thread.last_agent_ask_ngn:
         amount, per_unit = thread.last_agent_ask_ngn, listing.unit
     if amount is None or intent.kind not in ("offer", "counter_offer", "accept", "other", "question"):
+        if thread.status in ("invited", "countered"):
+            thread.status = "engaged"  # they spoke; a follow-up would be nagging
         await send_act(session, listing, thread, user, Act(act="hold"), deps, outbox)
         return []
     norm = normalize_offer(amount, per_unit, listing)
@@ -383,6 +399,10 @@ async def begin_close(session: AsyncSession, listing: Listing, thread: Thread, p
     _event(session, "close_begin", listing, thread, price_ngn=price)
     if not await send_act(session, listing, thread, buyer, act, deps, outbox, buttons=buttons):
         listing.status, listing.winner_thread_id = "active", None
+        return
+    mins = _policy(listing).confirm_timeout_minutes
+    if mins > 0:
+        outbox.schedule("confirm_timeout", mins * 60, f"confirm:{thread.id}", thread_id=str(thread.id))
 
 
 async def _confirmed_price(session: AsyncSession, thread: Thread) -> int | None:
@@ -402,23 +422,60 @@ async def confirm_deal(session: AsyncSession, listing: Listing, thread: Thread, 
         return False
     qty = float(listing.quantity or 0)
     total = round(price * qty)
-    session.add(Deal(listing_id=listing.id, thread_id=thread.id, price_ngn=price, unit=listing.unit or "",
-                     quantity=qty, total_ngn=total, pickup_window=t("pickup_default", "en")))
+    deal = Deal(listing_id=listing.id, thread_id=thread.id, price_ngn=price, unit=listing.unit or "",
+                quantity=qty, total_ngn=total, pickup_window=t("pickup_default", "en"))
+    session.add(deal)
+    await session.flush()
     session.add(ReferencePriceRow(commodity_id=listing.commodity_id or "", unit=listing.unit or "",
                                   state=listing.state, price_ngn=price, source="deal", observed_on=date.today()))
     listing.status = "closed_won"
     _event(session, "deal_closed", listing, thread, price_ngn=price, total_ngn=total)
     buyer = await session.get(User, thread.counterparty_id)
-    assert buyer is not None
-    await send_act(session, listing, thread, buyer, _lot_act(listing, "accept", price_ngn=price), deps, outbox)
+    owner = await session.get(User, listing.owner_id)
+    assert buyer is not None and owner is not None
+    sheets = await _deal_sheets(session, deal, listing, thread, owner, buyer, deps)
+    await send_act(session, listing, thread, buyer, _lot_act(listing, "accept", price_ngn=price), deps, outbox,
+                   document=sheets.get(buyer.preferred_language))
     thread.status = "accepted"
     await _release_others(session, listing, thread, deps, outbox)
-    owner = await session.get(User, listing.owner_id)
-    assert owner is not None
-    await _tell_owner(session, listing, _lot_act(listing, "deal_result", price_ngn=price, total_ngn=total,
-                                                 pickup=t("pickup_default", owner.preferred_language)),
-                      deps, outbox)
+    result = _lot_act(listing, "deal_result", price_ngn=price, total_ngn=total,
+                      pickup=t("pickup_default", owner.preferred_language))
+    reply = await say_to_owner(result, owner, listing, deps, session)
+    if doc := sheets.get(owner.preferred_language):
+        reply.document, reply.document_name = doc
+    outbox.add(owner, reply)
+    for party in (owner, buyer):  # numbers are swapped only now, after a confirmed deal (§9.5 rule 4)
+        if not party.phone:
+            outbox.add(party, Reply(t("share_phone_ask", party.preferred_language), request_contact=True))
     return True
+
+
+def _name(user: User) -> str:
+    return (user.display_name or "").split(" ")[0] or "Ọjà user"
+
+
+async def _deal_sheets(session: AsyncSession, deal: Deal, listing: Listing, thread: Thread, owner: User,
+                       buyer: User, deps: AgentDeps) -> dict[str, tuple[bytes, str]]:
+    """One sheet per party language; stored under deals/<id>/. Returns lang → (pdf, filename)."""
+    data = DealSheetData(
+        deal_id=str(deal.id), created_at=deps.now(), commodity_id=listing.commodity_id or "",
+        quantity=float(deal.quantity), unit=deal.unit, price_ngn=deal.price_ngn, total_ngn=deal.total_ngn,
+        location=listing.location_text or "", seller=Party(_name(owner), owner.phone),
+        buyer=Party(_name(buyer), buyer.phone), conditions=list(deal.conditions or []),
+        simulated=thread.is_simulated)
+    out: dict[str, tuple[bytes, str]] = {}
+    for lang in dict.fromkeys((owner.preferred_language, buyer.preferred_language)):
+        files = build_sheet(data, lang)
+        name = f"oja-deal-{str(deal.id)[:8]}-{lang}.pdf"
+        if deps.storage is not None:
+            base = f"deals/{deal.id}/{lang}"
+            await deps.storage.put(f"{base}.pdf", files.pdf)
+            await deps.storage.put(f"{base}.png", files.png)
+            await deps.storage.put(f"{base}.txt", files.text.encode())
+        out[lang] = (files.pdf, name)
+    deal.deal_sheet_path = f"deals/{deal.id}"
+    _event(session, "deal_sheet", listing, thread, deal_id=str(deal.id), langs=list(out))
+    return out
 
 
 async def _release_others(session: AsyncSession, listing: Listing, keep: Thread | None, deps: AgentDeps,
@@ -459,10 +516,52 @@ async def _next_best(session: AsyncSession, listing: Listing, deps: AgentDeps, o
 
 
 async def no_deal(session: AsyncSession, listing: Listing, deps: AgentDeps, outbox: Outbox) -> None:
+    """Nobody reached the floor. Buyers are kept warm while the owner chooses:
+    more time, a lower price, or end (no answer = end, via the end_no_deal timer)."""
     listing.status = "closed_no_deal"
     _event(session, "no_deal", listing)
+    owner = await session.get(User, listing.owner_id)
+    assert owner is not None
+    lg = owner.preferred_language
+    buttons = [[Button(t("nodeal_extend", lg), f"nodeal:extend:{listing.id}")],
+                [Button(t("nodeal_lower", lg), f"nodeal:lower:{listing.id}")],
+                [Button(t("nodeal_end", lg), f"nodeal:end:{listing.id}")]]
+    act = _lot_act(listing, "no_deal", price_ngn=_limit(listing))
+    outbox.add(owner, await say_to_owner(act, owner, listing, deps, session, buttons))
+    mins = _policy(listing).no_deal_answer_minutes
+    if mins > 0:
+        outbox.schedule("end_no_deal", mins * 60, f"end_no_deal:{listing.id}:{listing.deadline_at.timestamp()}",
+                        listing_id=str(listing.id))
+
+
+async def reopen(session: AsyncSession, listing: Listing, deps: AgentDeps, outbox: Outbox,
+                 new_floor: int | None = None) -> None:
+    policy = dict(listing.policy or {})
+    policy.pop("awaiting_new_floor", None)
+    listing.policy = policy
+    if new_floor:
+        listing.floor_price_ngn = new_floor
+    now = deps.now()
+    listing.status, listing.activated_at = "active", now
+    listing.deadline_at = now + timedelta(hours=_policy(listing).deadline_hours)
+    _event(session, "reopen", listing, new_floor=new_floor, deadline_at=listing.deadline_at.isoformat())
+    schedule_deadline(listing, outbox, deps)
+    owner = await session.get(User, listing.owner_id)
+    assert owner is not None
+    outbox.add(owner, Reply(t("market_reopened", owner.preferred_language), speak=owner.role == "farmer"))
+
+
+async def end_market(session: AsyncSession, listing: Listing, deps: AgentDeps, outbox: Outbox,
+                     tell_owner: bool) -> None:
+    policy = dict(listing.policy or {})
+    policy.pop("awaiting_new_floor", None)
+    listing.policy = policy
+    _event(session, "market_ended", listing, by="owner" if tell_owner else "timer")
     await _release_others(session, listing, None, deps, outbox)
-    await _tell_owner(session, listing, _lot_act(listing, "no_deal", price_ngn=_limit(listing)), deps, outbox)
+    if tell_owner:
+        owner = await session.get(User, listing.owner_id)
+        assert owner is not None
+        outbox.add(owner, Reply(t("market_ended", owner.preferred_language), speak=owner.role == "farmer"))
 
 
 async def on_deadline(session: AsyncSession, listing_id: Any, deps: AgentDeps, outbox: Outbox) -> str | None:
@@ -472,8 +571,65 @@ async def on_deadline(session: AsyncSession, listing_id: Any, deps: AgentDeps, o
     return await evaluate(session, listing, deps, outbox, at_deadline=True)
 
 
+async def _owner_nodeal_button(session: AsyncSession, user: User, data: str, deps: AgentDeps,
+                               outbox: Outbox) -> list[Reply]:
+    _, choice, lid = (data.split(":", 2) + ["", ""])[:3]
+    listing = await session.get(Listing, lid) if lid else None
+    if listing is None or listing.owner_id != user.id or listing.status != "closed_no_deal":
+        return []
+    if choice == "extend":
+        await reopen(session, listing, deps, outbox)
+    elif choice == "lower":
+        listing.policy = {**(listing.policy or {}), "awaiting_new_floor": True}
+        outbox.add(user, await say_to_owner(_lot_act(listing, "ask_floor"), user, listing, deps, session))
+    elif choice == "end":
+        await end_market(session, listing, deps, outbox, tell_owner=True)
+    return []
+
+
+async def on_owner_message(session: AsyncSession, user: User, intent: Intent | None, deps: AgentDeps,
+                           outbox: Outbox) -> list[Reply] | None:
+    """A new floor after the owner chose "lower my price". None = not for us (→ intake)."""
+    listing = (await session.execute(
+        select(Listing).where(Listing.owner_id == user.id, Listing.status == "closed_no_deal")
+        .order_by(Listing.created_at.desc()).limit(1))).scalar_one_or_none()
+    if listing is None or not (listing.policy or {}).get("awaiting_new_floor") or intent is None:
+        return None
+    money = intent.floor_price or intent.price
+    if not money or not money.amount_ngn:
+        return None
+    await reopen(session, listing, deps, outbox, new_floor=money.amount_ngn)
+    return []
+
+
+async def on_contact(session: AsyncSession, user: User, phone: str, own: bool, deps: AgentDeps,
+                     outbox: Outbox) -> list[Reply]:
+    """A shared Telegram contact. Forwarded only to counterparties of this user's confirmed deals."""
+    lang = user.preferred_language
+    if not own:
+        return [Reply(t("contact_not_own", lang), remove_keyboard=True)]
+    user.phone = phone
+    since = deps.now() - timedelta(days=7)
+    rows = (await session.execute(
+        select(Deal, Listing, Thread).join(Listing, Deal.listing_id == Listing.id)
+        .join(Thread, Deal.thread_id == Thread.id)
+        .where(Deal.created_at >= since, (Listing.owner_id == user.id) | (Thread.counterparty_id == user.id))
+    )).all()
+    for _deal, listing, thread in rows:
+        other_id = thread.counterparty_id if listing.owner_id == user.id else listing.owner_id
+        other = await session.get(User, other_id)
+        if other is None:
+            continue
+        outbox.add(other, Reply(t("contact_forward", other.preferred_language, name=_name(user), phone=phone)))
+        _event(session, "contact_shared", listing, thread, from_user=str(user.id))
+    key = "contact_received" if rows else "contact_saved"
+    return [Reply(t(key, lang), remove_keyboard=True)]
+
+
 async def on_button(session: AsyncSession, user: User, data: str, deps: AgentDeps,
                     outbox: Outbox) -> list[Reply] | None:
+    if data.startswith("nodeal:"):
+        return await _owner_nodeal_button(session, user, data, deps, outbox)
     if not data.startswith("deal:"):
         return None
     _, answer, tid = (data.split(":", 2) + ["", ""])[:3]

@@ -22,6 +22,9 @@ def deps_with_market(deps: AgentDeps) -> AgentDeps:
 async def on_understood(session: AsyncSession, user: User, msg: Message, result: InboundResult,
                         outbox: Outbox, deps: AgentDeps) -> list[Reply]:
     if user.role == "farmer":
+        handled = await negotiation.on_owner_message(session, user, result.intent, deps, outbox)
+        if handled is not None:
+            return handled
         return await intake.on_understood(session, user, msg, result, deps, outbox)
     if user.role == "buyer":
         return await negotiation.on_buyer_message(session, user, msg, result, deps, outbox)

@@ -26,10 +26,17 @@ class Policy(BaseModel):
     allow_credit: bool = False
     allow_pay_after_pickup: bool = False
     allow_delivery: bool = False
+    # timers (§8.3); minutes, 0 = off
+    followup_after_minutes: float = 120
+    followup_min_gap_minutes: float = 60  # §9.5 rule 6: max 1 follow-up per silent thread per hour
+    confirm_timeout_minutes: float = 120  # winner silent this long after "confirm" → next best
+    nudge_owner_minutes: float = 30
+    no_deal_answer_minutes: float = 120  # owner silent after "no deal" → release buyers
 
     @classmethod
     def demo(cls) -> Policy:
-        return cls(deadline_hours=3 / 60)
+        return cls(deadline_hours=3 / 60, followup_after_minutes=1.5, confirm_timeout_minutes=2,
+                   nudge_owner_minutes=0, no_deal_answer_minutes=5)
 
     def allowed_conditions(self) -> set[str]:
         allowed = set()

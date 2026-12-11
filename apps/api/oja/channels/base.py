@@ -57,6 +57,9 @@ class Reply:
     request_location: bool = False
     speak: bool = False  # also send as a voice note
     remove_keyboard: bool = False
+    request_contact: bool = False  # Telegram "share my phone" button (after a confirmed deal only)
+    document: bytes | None = None  # sent after the text, e.g. the Deal Sheet PDF
+    document_name: str = ""
 
 
 class ChannelAdapter(Protocol):

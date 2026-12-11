@@ -133,3 +133,10 @@ status:
   ig: "Ọnụahịa kacha mma ugbu a: {price} otu {unit}."
   pcm: "Best price now: {price} per {unit}."
   en: "Best offer so far: {price} per {unit_one}."
+
+followup:
+  yo: "Ẹ kú àsìkò. Ṣé ẹ ṣì nífẹ̀ẹ́ sí {commodity} {qty} {unit} ní {location}? Ẹ sọ iye tí ẹ lè san fún wa."
+  ha: "Sannu. Har yanzu kana sha'awar {commodity} {unit} {qty} a {location}? Faɗa mana farashinka."
+  ig: "Ndewo. Ị ka nwere mmasị na {commodity} {unit} {qty} na {location}? Gwa anyị ọnụahịa gị."
+  pcm: "How far. You still dey interested for the {qty} {unit} of {commodity} for {location}? Tell us your price."
+  en: "Hi again. Still interested in the {qty} {unit} of {commodity} in {location}? Let us know your price."

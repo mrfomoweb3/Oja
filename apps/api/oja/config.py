@@ -18,6 +18,7 @@ class Settings(BaseSettings):
     public_base_url: str = ""
     database_url: str = "postgresql+asyncpg://oja:oja@localhost:5432/oja"
     redis_url: str = "redis://localhost:6379/0"
+    scheduler_backend: str = "inprocess"  # "arq" in deployment (Redis + worker)
     telegram_bot_token: str = ""
     telegram_webhook_secret_path: str = ""
     telegram_webhook_secret_token: str = ""
