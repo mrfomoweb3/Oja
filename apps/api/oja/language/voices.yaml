@@ -1,0 +1,7 @@
+# Spitch TTS voice -> language map. PROVISIONAL until scripts/spike_spitch.py confirms it (spec §6.1).
+# Voices present in the installed SDK but not in the spec: ufoma, tega, justice, boma (+ Amharic hana, haile, tena, tesfaye).
+yo: { female: [sade, funmi], male: [segun, femi] }
+ha: { female: [amina, zainab], male: [aliyu, hasan] }
+ig: { female: [ngozi, amara], male: [obinna, ebuka] }
+en: { female: [lucy, lina], male: [john, jude, henry] }
+pcm: { use: en }   # Pidgin text spoken with an English voice unless the spike finds a Pidgin voice

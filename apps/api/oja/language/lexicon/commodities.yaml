@@ -1,0 +1,100 @@
+# Seed commodity lexicon (spec §6.4). NATIVE-SPEAKER REVIEW REQUIRED before demo.
+# Terms are matched diacritic-insensitively; list the marked form first.
+maize:
+  en: [maize, corn]
+  yo: [àgbàdo, agbado]
+  ha: [masara]
+  ig: [ọka, oka]
+  pcm: [corn, maize]
+  default_unit: bag_100kg
+rice_paddy:
+  en: [paddy, paddy rice, rice]
+  yo: [ìrẹsì, iresi]
+  ha: [shinkafa]
+  ig: [osikapa]
+  pcm: [rice, paddy]
+  default_unit: bag_100kg
+beans:
+  en: [beans, cowpea]
+  yo: [ẹ̀wà, ewa]
+  ha: [wake]
+  ig: [agwa]
+  pcm: [beans]
+  default_unit: bag_100kg
+yam:
+  en: [yam, tubers]
+  yo: [iṣu, isu]
+  ha: [doya]
+  ig: [ji]
+  pcm: [yam]
+  default_unit: tuber
+cassava:
+  en: [cassava]
+  yo: [ẹ̀gẹ́, ege, gbaguda]
+  ha: [rogo]
+  ig: [akpụ, akpu, jigbo]
+  pcm: [cassava]
+  default_unit: ton
+garri:
+  en: [garri, gari]
+  yo: [gaàrí, gari]
+  ha: [gari]
+  ig: [garri]
+  pcm: [garri]
+  default_unit: bag_50kg
+tomato:
+  en: [tomato, tomatoes]
+  yo: [tòmátì, tomati, tìmátì]
+  ha: [tumatur, tumatir]
+  ig: [tomato]
+  pcm: [tomato]
+  default_unit: basket
+pepper:
+  en: [pepper, chilli]
+  yo: [ata, ata rodo, tàtàṣé]
+  ha: [barkono, tattasai]
+  ig: [ose]
+  pcm: [pepper]
+  default_unit: bag_50kg
+onion:
+  en: [onion, onions]
+  yo: [àlùbọ́sà, alubosa]
+  ha: [albasa]
+  ig: [yabasị, yabasi]
+  pcm: [onion]
+  default_unit: bag_100kg
+soybean:
+  en: [soybean, soya, soy]
+  yo: [sóyà, soya]
+  ha: [waken soya]
+  ig: [soya]
+  pcm: [soya]
+  default_unit: bag_100kg
+sorghum:
+  en: [sorghum, guinea corn]
+  yo: [ọkà bàbà, oka baba]
+  ha: [dawa]
+  ig: [ọka okpoko]         # VERIFY with Igbo speaker
+  pcm: [guinea corn]
+  default_unit: bag_100kg
+millet:
+  en: [millet]
+  yo: [jéró, jero]
+  ha: [gero]
+  ig: [millet]             # VERIFY
+  pcm: [millet]
+  default_unit: bag_100kg
+groundnut:
+  en: [groundnut, peanut]
+  yo: [ẹ̀pà, epa]
+  ha: [gyaɗa, gyada]
+  ig: [ahụekere, ahuekere]
+  pcm: [groundnut]
+  default_unit: bag_100kg
+palm_oil:
+  en: [palm oil]
+  yo: [epo pupa]
+  ha: [man ja]
+  ig: [mmanụ nkwụ, mmanu nkwu]
+  pcm: [red oil, palm oil]
+  default_unit: jerrycan_25l

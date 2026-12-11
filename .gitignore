@@ -1,0 +1,17 @@
+.env
+.env.*
+!.env.example
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+node_modules/
+.next/
+dist/
+data/spike/audio/**/*.ogg
+data/spike/audio/**/*.wav
+data/spike/audio/**/*.mp3
+data/spike/out/
+.DS_Store

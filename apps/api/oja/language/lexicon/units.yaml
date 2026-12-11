@@ -1,0 +1,10 @@
+# Seed units lexicon (spec §6.5). kg = estimate used for cross-unit conversion (nullable). VERIFY.
+bag_100kg:    { kg: 100, en: [bag, 100kg bag, sack], yo: [àpò, apo], ha: [buhu, jaka], ig: [akpa], pcm: [bag] }
+bag_50kg:     { kg: 50,  en: [half bag, 50kg bag], yo: [àpò kékeré], ha: [rabin buhu], ig: [ọkara akpa], pcm: [half bag] }
+basket:       { kg: null, en: [basket, raffia basket], yo: [apẹ̀rẹ̀], ha: [kwando], ig: [nkata], pcm: [basket] }
+tuber:        { kg: null, en: [tuber], yo: [ìṣù], ha: [doya], ig: [ji], pcm: [tuber] }
+mudu:         { kg: 1.4, en: [mudu], yo: [mudu, òṣùwọ̀n], ha: [mudu], ig: [mudu], pcm: [mudu] }   # ~1.25–1.5 kg grain, varies — VERIFY
+paint_bucket: { kg: null, en: [paint bucket, painter], yo: [garawa, korobo], ha: [roba], ig: [bọket], pcm: [paint, painter] }  # VERIFY
+ton:          { kg: 1000, en: [ton, tonne], yo: [tọ́ọ̀nù], ha: [tan], ig: [tọn], pcm: [ton] }
+jerrycan_25l: { kg: null, en: [jerrycan, 25 litres, keg], yo: [jẹrikẹ̀nì, galọ́ọ̀nù], ha: [jarka, galan], ig: [galọn], pcm: [jerrycan, keg] }
+crate:        { kg: null, en: [crate], yo: [kíréètì], ha: [kiret], ig: [krat], pcm: [crate] }
