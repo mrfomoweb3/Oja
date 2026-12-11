@@ -50,7 +50,7 @@ class GuardContext:
     to_owner: bool = False  # messages to the owner may mention the owner's own floor
 
 
-PRICE_ACTS = {"counter", "accept_pending", "confirm", "accept"}
+PRICE_ACTS = {"counter", "confirm", "accept"}
 
 
 def check_kill_switch(ctx: GuardContext) -> None:

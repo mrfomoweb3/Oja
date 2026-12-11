@@ -17,3 +17,8 @@ Every deviation from OJA_BUILD_SPEC.md is recorded here with its reason.
 | 2026-12-12 | Outbound Telegram text is sent without `parse_mode` | Plain text needs no MarkdownV2 escaping, so user-supplied text can never break formatting; `escape_markdown_v2` exists for when formatting is added |
 | 2026-12-12 | Rate limiter is in-process for now | One API process in the MVP; a Redis bucket shared with the worker replaces it on Day 5 |
 | 2026-12-12 | Onboarding and system strings live in `lexicon/templates.yaml` (all 5 languages); a test fails if any language is missing | §0.6: no hard-coded English reaches a user. All non-English lines are DRAFT pending native-speaker review |
+| 2026-12-12 | Intake is plain async functions with node names logged to `agent_events`; LangGraph is used for the Market and Negotiation graphs (Day 4) | Intake is one linear step per message with no parallel branches or long-lived state; LangGraph's checkpointing and fan-out pay off in the multi-thread negotiation |
+| 2026-12-12 | Renderer output is constrained to `{text}` via structured outputs; fallback templates live in `lexicon/acts.yaml` and a test renders every act in every language through the number guard | No preamble leaks into messages; the template fallback is proven safe before it is ever needed |
+| 2026-12-12 | English templates use a singular `{unit_one}` after "per" | "per bag", not "per bags" |
+| 2026-12-12 | Shopper messages are acknowledged but not yet turned into buy listings | Shopper mode is Day 8 in the build plan |
+| 2026-12-12 | Eval runner has a deterministic `--numbers-only` mode run in CI (no API key in CI) | Spec wants the text subset in CI; the LLM part runs locally / nightly with a key |

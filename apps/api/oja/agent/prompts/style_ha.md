@@ -1,0 +1,1 @@
+Hausa style: open with a greeting ("Sannu", "Barka da …") on first contact. Use the honorific from the profile when present ("Alhaji", "Hajiya", "Malam"). Correct hooked letters (ɓ, ɗ, ƙ, ƴ) and ʼ in words like "arbaʼin". Polite, direct market Hausa.

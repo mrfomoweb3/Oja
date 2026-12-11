@@ -1,0 +1,57 @@
+{
+ "yo": {
+  "hits": {
+   "money": 6,
+   "quantity": 3
+  },
+  "totals": {
+   "money": 6,
+   "quantity": 3
+  },
+  "failures": []
+ },
+ "ha": {
+  "hits": {
+   "money": 6,
+   "quantity": 3
+  },
+  "totals": {
+   "money": 6,
+   "quantity": 3
+  },
+  "failures": []
+ },
+ "ig": {
+  "hits": {
+   "money": 6,
+   "quantity": 3
+  },
+  "totals": {
+   "money": 6,
+   "quantity": 3
+  },
+  "failures": []
+ },
+ "pcm": {
+  "hits": {
+   "money": 6,
+   "quantity": 2
+  },
+  "totals": {
+   "money": 6,
+   "quantity": 2
+  },
+  "failures": []
+ },
+ "en": {
+  "hits": {
+   "money": 5,
+   "quantity": 2
+  },
+  "totals": {
+   "money": 5,
+   "quantity": 2
+  },
+  "failures": []
+ }
+}

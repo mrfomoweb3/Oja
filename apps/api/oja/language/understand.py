@@ -21,6 +21,7 @@ from typing import Any, Literal, Protocol
 
 from pydantic import BaseModel
 
+from .. import llm
 from ..config import settings
 from .lexicon import commodities, units
 from .numbers import Lang, parse_amounts
@@ -28,8 +29,6 @@ from .schemas import Intent, IntentKind, Money
 
 PROMPT_PATH = Path(__file__).resolve().parents[1] / "agent" / "prompts" / "understand.md"
 
-# Prices per million tokens for cost logging (claude-api skill table, cached 2026-11-03).
-PRICE_PER_MTOK = {"claude-sonnet-5-5": (2.0, 10.0), "claude-opus-5-5": (4.0, 20.0), "claude-haiku-5-5": (0.10, 0.50)}
 
 
 class UnderstandingUnavailable(Exception):
@@ -183,49 +182,17 @@ class Understander(Protocol):
 
 
 class ClaudeUnderstander:
-    def __init__(self, client: Any = None, model: str | None = None):
-        self._client = client
+    def __init__(self, api: Any = None, model: str | None = None):
+        self.api = api
         self.model = model or settings().llm_model
 
-    def client(self) -> Any:
-        if self._client is None:
-            import anthropic
-
-            key = settings().anthropic_api_key
-            # No key set: the SDK falls back to ANTHROPIC_AUTH_TOKEN / an `ant auth login` profile.
-            self._client = anthropic.AsyncAnthropic(api_key=key) if key else anthropic.AsyncAnthropic()
-        return self._client
-
     async def understand(self, ctx: UnderstandContext) -> UnderstandResult:
-        import anthropic
-
         system, version = load_prompt()
         t0 = time.perf_counter()
         try:
-            resp = await self.client().beta.messages.parse(
-                model=self.model,
-                max_tokens=16000,
-                system=[{"type": "text", "text": system}],
-                cache_control={"type": "ephemeral"},
-                messages=[{"role": "user", "content": build_user_content(ctx)}],
-                output_format=LLMIntent,
-                output_config={"effort": "low"},
-                betas=["server-side-fallback-2026-07-01"],
-                fallbacks="default",
-            )
-        except (anthropic.APIConnectionError, anthropic.RateLimitError, anthropic.InternalServerError) as e:
-            raise UnderstandingUnavailable(f"{type(e).__name__}: {e}") from e
-        except anthropic.APIStatusError as e:
-            raise UnderstandingUnavailable(f"API {e.status_code}: {e.message}") from e
+            parsed, resp = await llm.parse(self.model, system, build_user_content(ctx), LLMIntent, api=self.api)
+        except llm.LLMUnavailable as e:
+            raise UnderstandingUnavailable(str(e)) from e
         latency = int((time.perf_counter() - t0) * 1000)
-        if resp.stop_reason == "refusal":
-            raise UnderstandingUnavailable("refusal")
-        parsed = resp.parsed_output
-        if parsed is None:
-            raise UnderstandingUnavailable(f"no parsed output (stop_reason={resp.stop_reason})")
-        pin, pout = PRICE_PER_MTOK.get(resp.model, PRICE_PER_MTOK.get(self.model, (0.0, 0.0)))
-        u = resp.usage
-        cost = ((u.input_tokens + (u.cache_creation_input_tokens or 0) * 1.25
-                 + (u.cache_read_input_tokens or 0) * 0.1) * pin + u.output_tokens * pout) / 1e6
-        return UnderstandResult(to_intent(parsed), version, resp.model, latency, round(cost, 6),
-                                getattr(resp, "_request_id", None))
+        return UnderstandResult(to_intent(parsed), version, resp.model, latency,
+                                llm.cost_usd(resp.model, resp.usage), getattr(resp, "_request_id", None))

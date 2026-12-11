@@ -1,0 +1,135 @@
+# Fallback templates for every canonical act (spec §6.10). Used when LLM rendering
+# fails the number post-check twice, when over budget, or when the LLM is down.
+# They double as few-shot examples for the renderer.
+# STATUS: DRAFT — native-speaker review required for yo/ha/ig/pcm before the demo.
+#
+# Slots: {qty} {unit} {commodity} {location} {price} {competitor_price} {reference_price}
+#        {owner} {total} {pickup} — prices arrive formatted as "₦34,500".
+
+readback:
+  yo: "Ṣé ohun tí mo gbọ́ nìyí: {commodity} {qty} {unit} ní {location}, ẹ kò ní tà ní ìsàlẹ̀ {price} fún {unit} kan?"
+  ha: "Ga abin da na ji: {commodity} {unit} {qty} a {location}, ba za ka sayar ƙasa da {price} a kowane {unit} ba. Daidai ne?"
+  ig: "Nke a bụ ihe m nụrụ: {commodity} {unit} {qty} na {location}, ị gaghị ere n'okpuru {price} otu {unit}. Ọ ziri ezi?"
+  pcm: "Na wetin I hear be this: {qty} {unit} of {commodity} for {location}, you no go collect below {price} per {unit}. Correct?"
+  en: "Here's what I heard: {qty} {unit} of {commodity} in {location}, not below {price} per {unit_one}. Is that right?"
+ask_floor:
+  yo: "Kí ni iye tó kéré jù tí ẹ máa gbà fún {unit} kan?"
+  ha: "Mafi ƙarancin farashi nawa za ka karɓa a kowane {unit}?"
+  ig: "Kedu ọnụahịa kacha nta ị ga-anabata otu {unit}?"
+  pcm: "Wetin be the lowest price you go collect per {unit}?"
+  en: "What is the lowest price you'll accept per {unit_one}?"
+ask_commodity:
+  yo: "Irè oko wo ni ẹ fẹ́ tà, àti mélòó?"
+  ha: "Wane amfanin gona kake son sayarwa, kuma nawa?"
+  ig: "Kedu ihe ubi ị chọrọ ire, na ole?"
+  pcm: "Which produce you wan sell, and how many?"
+  en: "Which produce do you want to sell, and how much?"
+ask_budget:
+  yo: "Kí ni iye tó pọ̀ jù tí ẹ lè san?"
+  ha: "Mafi yawan kuɗin da za ka iya biya nawa ne?"
+  ig: "Kedu ego kacha elu ị nwere ike ịkwụ?"
+  pcm: "Wetin be the maximum you fit pay?"
+  en: "What is the most you're willing to pay?"
+listing_started:
+  yo: "Ó dáa! Mo ti bẹ̀rẹ̀ sí í wá olùrà fún {commodity} {qty} {unit} yín. Màá sọ fún yín bí nǹkan ṣe ń lọ."
+  ha: "To! Na fara neman masu saye don {commodity} {unit} {qty}. Zan sanar da kai yadda abubuwa ke tafiya."
+  ig: "Ọ dị mma! Amalitela m ịchọ ndị ga-azụ {commodity} {unit} {qty} gị. M ga-agwa gị ka ọ na-aga."
+  pcm: "Correct! I don start to find buyers for your {qty} {unit} of {commodity}. I go update you."
+  en: "Great! I've started finding buyers for your {qty} {unit} of {commodity}. I'll keep you posted."
+readback_rejected:
+  yo: "Ó dáa, ẹ tún sọ ọ́ lẹ́ẹ̀kan sí i (ohùn tàbí ọ̀rọ̀)."
+  ha: "To, sake faɗa mini (murya ko rubutu)."
+  ig: "Ọ dị mma, kwuo ya ọzọ (olu ma ọ bụ ederede)."
+  pcm: "Okay, tell me again (voice or text)."
+  en: "Okay, please tell me again (voice or text)."
+listing_cancelled:
+  yo: "Mo ti dá a dúró. Mo ti sọ fún àwọn olùrà."
+  ha: "Na dakatar. Na sanar da masu saye."
+  ig: "Akwụsịla m ya. Agwala m ndị na-azụ ahịa."
+  pcm: "I don stop am. I don tell the buyers."
+  en: "Stopped. I've let the buyers know."
+nothing_active:
+  yo: "Kò sí ohun tí mo ń tà fún yín báyìí. Ẹ fi ohùn ránṣẹ́ láti bẹ̀rẹ̀."
+  ha: "Babu abin da nake sayar maka yanzu. Aiko da murya don farawa."
+  ig: "Enweghị ihe m na-ere maka gị ugbu a. Zite olu ka ịmalite."
+  pcm: "Nothing dey sell for you now. Send voice note to start."
+  en: "Nothing is being sold for you right now. Send a voice note to start."
+
+ask_price:
+  yo: "Ẹ kú àsìkò yìí. Èmi ni Ọjà, olùrànlọ́wọ́ AI tí ń bá {owner} ta {commodity} {qty} {unit} ní {location}. Kí ni iye tó dára jù tí ẹ lè san fún {unit} kan?"
+  ha: "Sannu. Ni ne Ọjà, mataimaki na AI da ke taimaka wa {owner} sayar da {commodity} {unit} {qty} a {location}. Nawa ne mafi kyawun farashinka a kowane {unit}?"
+  ig: "Ndewo. Abụ m Ọjà, onye enyemaka AI na-enyere {owner} aka ire {commodity} {unit} {qty} na {location}. Kedu ọnụahịa kacha mma ị ga-akwụ otu {unit}?"
+  pcm: "How far. I be Ọjà, AI assistant wey dey help {owner} sell {qty} {unit} of {commodity} for {location}. Wetin be your best price per {unit}?"
+  en: "Hello. I'm Ọjà, an AI assistant helping {owner} sell {qty} {unit} of {commodity} in {location}. What's your best price per {unit_one}?"
+counter:
+  yo: "Ẹ ṣé. A lè gbà {price} fún {unit} kan."
+  ha: "Na gode. Za mu iya karɓar {price} a kowane {unit}."
+  ig: "Daalụ. Anyị nwere ike ịnabata {price} otu {unit}."
+  pcm: "Thank you. We fit do {price} per {unit}."
+  en: "Thank you. We can do {price} per {unit_one}."
+counter_competing:
+  yo: "Olùrà mìíràn ti fún wa ní {competitor_price}. Tí ẹ bá lè san {price} fún {unit} kan, tiyín ni."
+  ha: "Wani mai saye ya ba mu {competitor_price}. Idan za ka iya biyan {price} a kowane {unit}, naka ne."
+  ig: "Onye ọzọ enyela anyị {competitor_price}. Ọ bụrụ na ị nwere ike ịkwụ {price} otu {unit}, ọ bụ nke gị."
+  pcm: "Another buyer don offer {competitor_price}. If you fit pay {price} per {unit}, the market na your own."
+  en: "Another buyer has offered {competitor_price}. If you can pay {price} per {unit_one}, it's yours."
+counter_reference:
+  yo: "Ọjà ní agbègbè yìí ń lọ ní nǹkan bí {reference_price}. A lè gbà {price} fún {unit} kan."
+  ha: "Farashin kasuwa a wannan yanki ya kai kusan {reference_price}. Za mu iya karɓar {price} a kowane {unit}."
+  ig: "Ọnụahịa ahịa n'ebe a dị ihe dịka {reference_price}. Anyị nwere ike ịnabata {price} otu {unit}."
+  pcm: "Market price for this side dey around {reference_price}. We fit do {price} per {unit}."
+  en: "The market price around here is about {reference_price}. We can do {price} per {unit_one}."
+hold:
+  yo: "Ẹ ṣé. Ẹ jẹ́ kí n padà sọ́dọ̀ yín láìpẹ́."
+  ha: "Na gode. Bari in dawo maka nan ba da jimawa ba."
+  ig: "Daalụ. Ka m laghachikwute gị n'oge na-adịghị anya."
+  pcm: "Thank you. Make I come back to you soon."
+  en: "Thank you. Let me come back to you shortly."
+clarify:
+  yo: "Ẹ jọ̀ọ́, ṣé fún {unit} kan ni iye yẹn, àbí fún gbogbo rẹ̀?"
+  ha: "Don Allah, farashin na kowane {unit} ne, ko na duka?"
+  ig: "Biko, ọnụahịa ahụ ọ bụ maka otu {unit} ka ọ bụ maka ha niile?"
+  pcm: "Abeg, that price na per {unit} or for everything?"
+  en: "Just to check: is that price per {unit_one}, or for the whole lot?"
+confirm:
+  yo: "Ìdúnàá: {commodity} {qty} {unit} ní {price} fún {unit} kan, ẹ máa wá gbé e {pickup}. Ṣé bẹ́ẹ̀ ni?"
+  ha: "Ciniki: {commodity} {unit} {qty} a {price} kowane {unit}, za ka ɗauka {pickup}. Daidai ne?"
+  ig: "Azụmahịa: {commodity} {unit} {qty} na {price} otu {unit}, ị ga-abịa buru ya {pickup}. Ọ ziri ezi?"
+  pcm: "Deal: {qty} {unit} of {commodity} at {price} per {unit}, you go carry am {pickup}. Correct?"
+  en: "Deal: {qty} {unit} of {commodity} at {price} per {unit_one}, you pick up {pickup}. Correct?"
+accept:
+  yo: "Ó ti parí ní {price} fún {unit} kan! A ó fi ìwé ìdúnàá ránṣẹ́ sí yín báyìí."
+  ha: "An kammala a {price} kowane {unit}! Za mu aiko maka da takardar ciniki yanzu."
+  ig: "O mechaala na {price} otu {unit}! Anyị ga-ezitere gị akwụkwọ azụmahịa ugbu a."
+  pcm: "Deal done for {price} per {unit}! We go send you the deal sheet now."
+  en: "Deal done at {price} per {unit_one}! Sending you the deal sheet now."
+release:
+  yo: "Ẹ ṣé gan-an. Ní àkókò yìí, a ti rí olùrà mìíràn. A ó kàn sí yín nígbà mìíràn."
+  ha: "Na gode sosai. A wannan karon, mun samu wani mai saye. Za mu tuntuɓe ka nan gaba."
+  ig: "Daalụ nke ukwuu. Oge a, anyị achọtala onye ọzọ. Anyị ga-akpọtụrụ gị ọzọ."
+  pcm: "Thank you well well. This time, another buyer don take am. We go reach you next time."
+  en: "Thank you very much. This time another buyer took it. We'll reach out next time."
+decline:
+  yo: "Ẹ ṣé. Iye yẹn kò ṣeé ṣe fún wa."
+  ha: "Na gode. Wannan farashin ba zai yiwu ba a gare mu."
+  ig: "Daalụ. Ọnụahịa ahụ agaghị arụ ọrụ maka anyị."
+  pcm: "Thank you. That price no go work for us."
+  en: "Thank you. That price won't work for us."
+deal_result:
+  yo: "Mo ti ta {commodity} {qty} {unit} yín ní {price} fún {unit} kan (àpapọ̀ {total}). Olùrà yóò wá gbé e {pickup}."
+  ha: "Na sayar da {commodity} {unit} {qty} a {price} kowane {unit} (jimilla {total}). Mai saye zai ɗauka {pickup}."
+  ig: "Erela m {commodity} {unit} {qty} gị na {price} otu {unit} (mkpokọta {total}). Onye zụrụ ga-abịa buru ya {pickup}."
+  pcm: "I don sell your {qty} {unit} of {commodity} at {price} per {unit} (total {total}). Buyer go carry am {pickup}."
+  en: "Sold your {qty} {unit} of {commodity} at {price} per {unit_one} (total {total}). The buyer picks up {pickup}."
+no_deal:
+  yo: "Kò sí olùrà tó dé {price} báyìí. Ẹ fẹ́ kí n fi àkókò kún un, àbí kí ẹ dín iye náà kù?"
+  ha: "Babu mai saye da ya kai {price} yanzu. Kana so in ƙara lokaci, ko ka rage farashin?"
+  ig: "Ọ dịghị onye ruru {price} ugbu a. Ị chọrọ ka m gbakwunye oge, ka ị wedata ọnụahịa?"
+  pcm: "No buyer reach {price} yet. You want make I add time, or you go reduce the price?"
+  en: "No buyer has reached {price} yet. Shall I give it more time, or would you lower the price?"
+status:
+  yo: "Iye tó dára jù báyìí: {price} fún {unit} kan."
+  ha: "Mafi kyawun farashi yanzu: {price} a kowane {unit}."
+  ig: "Ọnụahịa kacha mma ugbu a: {price} otu {unit}."
+  pcm: "Best price now: {price} per {unit}."
+  en: "Best offer so far: {price} per {unit_one}."

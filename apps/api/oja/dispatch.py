@@ -23,6 +23,7 @@ from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from .channels.base import Button, ChannelAdapter, InboundEvent, Reply
+from .config import settings
 from .db.models import (
     AgentEvent,
     BuyerProfile,
@@ -36,6 +37,7 @@ from .db.models import (
     VendorProfile,
 )
 from .language.i18n import t
+from .language.numbers import speakable
 from .language.pipeline import InboundResult, SpeechService, history_from_rows, process_inbound
 from .language.understand import Understander
 from .onboarding import handle as onboarding_handle
@@ -45,6 +47,8 @@ from .storage import Storage
 log = structlog.get_logger()
 WAT = timezone(timedelta(hours=1))
 OnUnderstood = Callable[[AsyncSession, User, Message, InboundResult], Awaitable[list[Reply]]]
+OnButton = Callable[[AsyncSession, User, str], Awaitable[list[Reply] | None]]
+TTS = Callable[[str, str], Awaitable[bytes]]
 
 
 @dataclass
@@ -54,6 +58,8 @@ class Services:
     understander: Understander
     storage: Storage
     on_understood: OnUnderstood | None = None
+    on_button: OnButton | None = None
+    tts: TTS | None = None
 
 
 async def _seen(session: AsyncSession, update_id: int | None) -> bool:
@@ -71,9 +77,17 @@ async def _get_user(session: AsyncSession, ev: InboundEvent) -> User | None:
     )).scalar_one_or_none()
 
 
-async def send(services: Services, ev: InboundEvent, replies: list[Reply]) -> None:
+async def send(services: Services, ev: InboundEvent, replies: list[Reply], lang: str | None = None) -> None:
+    """Text always; a voice note too when the reply asks for it (§6.10). TTS failure → text only."""
     for r in replies:
         await services.adapter.send_text(ev.user, r.text, r)
+        if r.speak and services.tts is not None and lang:
+            try:
+                style = settings().number_style(lang)
+                ogg = await services.tts(speakable(r.text, lang, style), lang)  # type: ignore[arg-type]
+                await services.adapter.send_voice(ev.user, ogg, None)
+            except Exception as e:  # noqa: BLE001 — never lose the text because voice failed
+                log.warning("tts_failed", error=str(e)[:200])
 
 
 async def delete_user_data(session: AsyncSession, storage: Storage, user: User) -> None:
@@ -164,6 +178,12 @@ async def dispatch(session: AsyncSession, services: Services, ev: InboundEvent) 
         await _onboard(session, services, ev, user)
         return
 
+    if ev.kind == "button" and services.on_button is not None and ev.button_data:
+        out = await services.on_button(session, user, ev.button_data)
+        if out is not None:
+            await session.flush()
+            await send(services, ev, out, user.preferred_language)
+            return
     if ev.kind not in ("text", "voice"):
         await send(services, ev, [Reply(t("unsupported", user.preferred_language))])
         return
@@ -208,7 +228,7 @@ async def dispatch(session: AsyncSession, services: Services, ev: InboundEvent) 
     else:
         replies.append(Reply(t("received", user.preferred_language)))
     await session.flush()
-    await send(services, ev, replies)
+    await send(services, ev, replies, user.preferred_language)
 
 
 def describe(ev: InboundEvent) -> dict[str, Any]:

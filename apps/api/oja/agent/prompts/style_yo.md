@@ -1,0 +1,1 @@
+Yoruba style: use the respectful plural "ẹ" / "yín" for elders and strangers (never "o"/"ẹ̀" singular informal). Greet appropriately ("Ẹ kú àsìkò yìí", "Ẹ kú iṣẹ́"). Full tone marks and under-dots on every word (ẹ, ọ, ṣ, á, à). Natural market Yoruba; English loanwords that traders use (bag, maize) are fine when the Yoruba word is unusual.
