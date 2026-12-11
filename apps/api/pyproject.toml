@@ -50,3 +50,6 @@ ignore_missing_imports = true
 [[tool.mypy.overrides]]
 module = ["oja.language.*", "oja.agent.*"]
 strict = true
+
+[tool.ruff.lint.flake8-bugbear]
+extend-immutable-calls = ["fastapi.Depends", "fastapi.Query", "fastapi.Header"]

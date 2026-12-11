@@ -473,6 +473,11 @@ async def _deal_sheets(session: AsyncSession, deal: Deal, listing: Listing, thre
             await deps.storage.put(f"{base}.png", files.png)
             await deps.storage.put(f"{base}.txt", files.text.encode())
         out[lang] = (files.pdf, name)
+    if deps.storage is not None:  # the public board's copy: owner language, no phone numbers (§5.2)
+        from dataclasses import replace
+
+        public = replace(data, seller=Party(data.seller.name), buyer=Party(data.buyer.name))
+        await deps.storage.put(f"deals/{deal.id}/public.png", build_sheet(public, owner.preferred_language).png)
     deal.deal_sheet_path = f"deals/{deal.id}"
     _event(session, "deal_sheet", listing, thread, deal_id=str(deal.id), langs=list(out))
     return out

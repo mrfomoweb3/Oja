@@ -136,7 +136,7 @@ async def test_deal_sheet_stored_and_simulated_badge(session: Any, tmp_path: Pat
     deal = (await session.execute(select(Deal))).scalar_one()
     root = tmp_path / "store" / "deals" / str(deal.id)
     assert deal.deal_sheet_path == f"deals/{deal.id}"
-    assert {p.name for p in root.iterdir()} == {"ha.pdf", "ha.png", "ha.txt", "pcm.pdf", "pcm.png", "pcm.txt"}
+    assert {p.name for p in root.iterdir()} == {"ha.pdf", "ha.png", "ha.txt", "pcm.pdf", "pcm.png", "pcm.txt", "public.png"}
     text = (root / "ha.txt").read_text()
     assert "SIMULATED" in text and "₦33,000" in text and "₦660,000" in text and "Ọjà ba ya karɓar kuɗi" in text
 
