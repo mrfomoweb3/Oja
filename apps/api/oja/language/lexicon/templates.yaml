@@ -289,3 +289,25 @@ delete_cancelled:
   ig: "Ọ dị mma, anyị ehichapụghị ihe ọ bụla."
   pcm: "Okay, we no clear anything."
   en: "Okay, nothing was deleted."
+
+# --- negotiation (Day 4) ---
+no_buyers:
+  yo: "Kò tíì sí olùrà tó forúkọ sílẹ̀ fún ọjà yìí ní agbègbè yín. Màá máa wò ó, màá sì sọ fún yín."
+  ha: "Har yanzu babu mai saye da ya yi rajista don wannan kaya a yankinku. Zan ci gaba da dubawa in sanar da kai."
+  ig: "Ọ dịbeghị onye zụrụ debanyere aha maka ngwaahịa a n'ebe unu. Aga m na-elele ma gwa gị."
+  pcm: "No buyer don register for this produce for your area yet. I go dey check and tell you."
+  en: "No registered buyers for this produce in your area yet. I'll keep checking and let you know."
+
+pickup_default:
+  yo: "láàrin ọjọ́ méjì"
+  ha: "cikin kwana biyu"
+  ig: "n'ime ụbọchị abụọ"
+  pcm: "inside two days"
+  en: "within two days"
+
+deal_backed_out:
+  yo: "Olùrà náà yí ọkàn padà. Mo ń wá ẹni tó kàn."
+  ha: "Mai sayen ya janye. Ina neman na gaba."
+  ig: "Onye ahụ gbanwere obi. Ana m achọ onye na-esote."
+  pcm: "That buyer don change mind. I dey find the next one."
+  en: "That buyer backed out. I'm moving to the next best offer."

@@ -2,16 +2,14 @@
 parse → validate → (read-back?) → upsert listing → start market.
 
 Plain async functions; every step is logged as an agent_event with its node
-name. The Market/Negotiation graphs (LangGraph) take over once a listing is
-active, via the `on_listing_active` hook.
+name. The market/negotiation engine (negotiation.py) takes over once a listing
+is active, via the `on_listing_active` hook.
 """
 
 from __future__ import annotations
 
 import secrets
-from collections.abc import Awaitable, Callable
-from dataclasses import dataclass
-from datetime import UTC, datetime, timedelta
+from datetime import timedelta
 from typing import Any
 
 from sqlalchemy import func, select
@@ -25,21 +23,17 @@ from ..language.lexicon import default_unit, unit_kg
 from ..language.numbers import Lang
 from ..language.pipeline import InboundResult
 from ..language.places import resolve
-from ..language.render import Renderer, render
+from ..language.render import render
 from ..language.validate import SANITY_HIGH, SANITY_LOW
 from ..market.reference_prices import get_reference_price
+from ..outbox import Outbox
 from .acts import Act, ActKind
+from .deps import AgentDeps
 from .guards import GuardContext
 from .policy import Policy
 
 OPEN_DRAFT = ("draft", "awaiting_readback")
-OnListingActive = Callable[[AsyncSession, Listing], Awaitable[None]]
-
-
-@dataclass
-class IntakeDeps:
-    renderer: Renderer | None = None
-    on_listing_active: OnListingActive | None = None
+IntakeDeps = AgentDeps
 
 
 def default_policy() -> Policy:
@@ -51,8 +45,8 @@ def _owner_ctx(listing: Listing | None) -> GuardContext:
                         limit_ngn=(listing.floor_price_ngn or 0) if listing else 0, policy=Policy(), to_owner=True)
 
 
-async def _say(act: Act, user: User, listing: Listing | None, deps: IntakeDeps, session: AsyncSession,
-               buttons: list[list[Button]] | None = None) -> Reply:
+async def say_to_owner(act: Act, user: User, listing: Listing | None, deps: IntakeDeps, session: AsyncSession,
+                       buttons: list[list[Button]] | None = None) -> Reply:
     r = await render(act, user.preferred_language, _owner_ctx(listing), deps.renderer,  # type: ignore[arg-type]
                      honorific=user.honorific)
     session.add(AgentEvent(listing_id=listing.id if listing else None, node="render",
@@ -73,22 +67,21 @@ async def _latest(session: AsyncSession, user: User, statuses: tuple[str, ...]) 
     )).scalar_one_or_none()
 
 
-async def activate(session: AsyncSession, listing: Listing, user: User, deps: IntakeDeps) -> list[Reply]:
+async def activate(session: AsyncSession, listing: Listing, user: User, deps: IntakeDeps,
+                   outbox: Outbox) -> list[Reply]:
     listing.status = "active"
     listing.share_token = listing.share_token or secrets.token_urlsafe(16)
     await session.flush()
     session.add(AgentEvent(listing_id=listing.id, node="start_market", decision={"status": "active"}))
-    replies = [await _say(_act_for(listing, "listing_started"), user, listing, deps, session)]
+    replies = [await say_to_owner(_act_for(listing, "listing_started"), user, listing, deps, session)]
     if deps.on_listing_active:
-        await deps.on_listing_active(session, listing)
+        await deps.on_listing_active(session, listing, outbox)
     return replies
 
 
 async def on_understood(session: AsyncSession, user: User, msg: Message, result: InboundResult,
-                        deps: IntakeDeps) -> list[Reply]:
+                        deps: IntakeDeps, outbox: Outbox) -> list[Reply]:
     lang: Lang = user.preferred_language  # type: ignore[assignment]
-    if user.role != "farmer":
-        return [Reply(t("received", lang))]  # buyers/vendors: negotiation (Day 4); shoppers: Day 8
     intent = result.intent
     assert intent is not None
     kind = intent.kind
@@ -98,24 +91,24 @@ async def on_understood(session: AsyncSession, user: User, msg: Message, result:
     if kind == "cancel":
         target = draft or active
         if target is None:
-            return [await _say(Act(act="nothing_active"), user, None, deps, session)]
+            return [await say_to_owner(Act(act="nothing_active"), user, None, deps, session)]
         target.status = "cancelled"
         session.add(AgentEvent(listing_id=target.id, node="cancel", decision={"by": "owner"}))
-        return [await _say(Act(act="listing_cancelled"), user, target, deps, session)]
+        return [await say_to_owner(Act(act="listing_cancelled"), user, target, deps, session)]
 
     if kind == "status_request":
         if active is None:
-            return [await _say(Act(act="nothing_active"), user, None, deps, session)]
+            return [await say_to_owner(Act(act="nothing_active"), user, None, deps, session)]
         best = (await session.execute(
             select(func.max(Thread.best_offer_ngn)).where(Thread.listing_id == active.id))).scalar_one_or_none()
         act = _act_for(active, "status", price=best) if best else _act_for(active, "listing_started")
-        return [await _say(act, user, active, deps, session)]
+        return [await say_to_owner(act, user, active, deps, session)]
 
     if draft is not None and draft.status == "awaiting_readback" and kind in ("accept", "reject"):
         if kind == "accept":
-            return await activate(session, draft, user, deps)
+            return await activate(session, draft, user, deps, outbox)
         draft.status = "draft"
-        return [await _say(Act(act="readback_rejected"), user, draft, deps, session)]
+        return [await say_to_owner(Act(act="readback_rejected"), user, draft, deps, session)]
 
     fills_draft = draft is not None and kind in ("set_policy", "offer", "counter_offer", "other", "onboarding_answer")
     if kind != "create_listing" and not fills_draft:
@@ -125,7 +118,7 @@ async def on_understood(session: AsyncSession, user: User, msg: Message, result:
     listing = draft  # an open draft is completed / corrected by the next listing message
     if listing is None:
         listing = Listing(mode="sell", owner_id=user.id, status="draft", policy=default_policy().model_dump(),
-                          deadline_at=datetime.now(UTC) + timedelta(hours=default_policy().deadline_hours),
+                          deadline_at=deps.now() + timedelta(hours=default_policy().deadline_hours),
                           source_message_id=msg.id)
         session.add(listing)
     if intent.commodity_id:
@@ -154,10 +147,10 @@ async def on_understood(session: AsyncSession, user: User, msg: Message, result:
     # --- ask for what is missing ---
     if not listing.commodity_id or listing.quantity is None:
         session.add(AgentEvent(listing_id=listing.id, node="intake", decision={"missing": "commodity_or_qty"}))
-        return [await _say(Act(act="ask_commodity"), user, listing, deps, session)]
+        return [await say_to_owner(Act(act="ask_commodity"), user, listing, deps, session)]
     if not listing.floor_price_ngn:
         session.add(AgentEvent(listing_id=listing.id, node="intake", decision={"missing": "floor"}))
-        return [await _say(_act_for(listing, "ask_floor"), user, listing, deps, session)]
+        return [await say_to_owner(_act_for(listing, "ask_floor"), user, listing, deps, session)]
 
     # --- read-back decision (§6.7) ---
     reasons = list(result.readback_reasons) if result.needs_readback else []
@@ -171,17 +164,18 @@ async def on_understood(session: AsyncSession, user: User, msg: Message, result:
         await session.flush()
         buttons = [[Button(t("answer_yes", lang), "readback:yes"), Button(t("answer_no", lang), "readback:no")]]
         act = _act_for(listing, "readback", price=listing.floor_price_ngn)
-        return [await _say(act, user, listing, deps, session, buttons)]
-    return await activate(session, listing, user, deps)
+        return [await say_to_owner(act, user, listing, deps, session, buttons)]
+    return await activate(session, listing, user, deps, outbox)
 
 
-async def on_button(session: AsyncSession, user: User, data: str, deps: IntakeDeps) -> list[Reply] | None:
+async def on_button(session: AsyncSession, user: User, data: str, deps: IntakeDeps,
+                    outbox: Outbox) -> list[Reply] | None:
     if not data.startswith("readback:"):
         return None
     draft = await _latest(session, user, ("awaiting_readback",))
     if draft is None:
-        return [await _say(Act(act="nothing_active"), user, None, deps, session)]
+        return [await say_to_owner(Act(act="nothing_active"), user, None, deps, session)]
     if data == "readback:yes":
-        return await activate(session, draft, user, deps)
+        return await activate(session, draft, user, deps, outbox)
     draft.status = "draft"
-    return [await _say(Act(act="readback_rejected"), user, draft, deps, session)]
+    return [await say_to_owner(Act(act="readback_rejected"), user, draft, deps, session)]

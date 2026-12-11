@@ -4,7 +4,8 @@ from __future__ import annotations
 
 from functools import lru_cache
 
-from .agent import intake
+from .agent import router
+from .agent.deps import AgentDeps
 from .channels.telegram import TelegramAdapter
 from .config import settings
 from .dispatch import Services
@@ -26,13 +27,13 @@ class SpitchSpeech:
 @lru_cache
 def services() -> Services:
     s = settings()
-    deps = intake.IntakeDeps(renderer=ClaudeRenderer())
+    deps = router.deps_with_market(AgentDeps(renderer=ClaudeRenderer()))
     return Services(
         adapter=TelegramAdapter(s.telegram_bot_token, s.telegram_webhook_secret_token),
         speech=SpitchSpeech(),
         understander=ClaudeUnderstander(),
         storage=LocalStorage(),
-        on_understood=lambda session, user, msg, res: intake.on_understood(session, user, msg, res, deps),
-        on_button=lambda session, user, data: intake.on_button(session, user, data, deps),
+        on_understood=lambda session, user, msg, res, outbox: router.on_understood(session, user, msg, res, outbox, deps),
+        on_button=lambda session, user, data, outbox: router.on_button(session, user, data, outbox, deps),
         tts=lambda text, lang: speech.synthesize(text, lang),
     )

@@ -1,0 +1,489 @@
+"""Market + negotiation engine (spec §3.1 steps 4–9, §8.1 Market/Negotiation, §9).
+
+Plain async code over Postgres, not LangGraph (docs/DECISIONS.md): the offers table
+is the single source of truth the guards check against, so a separate graph
+checkpoint store would only duplicate it. Every step logs an agent_event with its
+node name, which is what the Live Board replays.
+
+Flow (sell mode; buy mode mirrors it through policy/strategy):
+  start_market     match buyers → one thread each → ask_price (AI disclosed)
+  on_buyer_message stop / hostile → record offer in the ledger (unit-converted)
+                   → evaluate market (advisory lock) → per-thread move (strategy)
+  evaluate         policy.decide(): wait | close (confirm with winner) | no_deal
+  confirm_deal     winner says yes → Deal row, others released, owner told
+  backed_out       winner says no → next best valid offer, else back to waiting
+  on_deadline      evaluate at t = 1 (scheduled by the Day 5 timers)
+
+Every outbound act goes through guard_act + render (guard_render) in send_act.
+A blocked act is never sent; the violation is logged.
+"""
+
+from __future__ import annotations
+
+from datetime import date, datetime, timedelta
+from typing import Any
+
+from sqlalchemy import select, text
+from sqlalchemy.ext.asyncio import AsyncSession
+
+from ..channels.base import Button, Reply
+from ..db.models import AgentEvent, BuyerProfile, Deal, Listing, Message, Offer, Thread, User
+from ..db.models import ReferencePrice as ReferencePriceRow
+from ..language.i18n import t
+from ..language.lexicon import unit_kg
+from ..language.numbers import Lang
+from ..language.pipeline import InboundResult
+from ..language.render import render
+from ..market.matching import match_buyers
+from ..market.reference_prices import get_reference_price
+from ..outbox import Outbox
+from .acts import Act, ActReferences
+from .deps import AgentDeps
+from .guards import PRICE_ACTS, GuardContext, GuardViolation, LedgerOffer, guard_act, is_stop_message
+from .intake import say_to_owner
+from .policy import Mode, OfferView, Policy, acceptable, current_ask, decide, opening_price, rank
+from .strategy import Competing, at_least_as_good, respond
+
+OPEN_THREAD = ("invited", "engaged", "offer_made", "countered")
+CLOSED_THREAD = ("released", "declined", "timeout", "accepted")
+HOSTILE_LIMIT = 3
+TOTAL_LOOKS_LIKE = 2.5  # an un-united amount this many times our opening ask is probably a lot total
+
+
+def _policy(listing: Listing) -> Policy:
+    return Policy(**(listing.policy or {}))
+
+
+def _mode(listing: Listing) -> Mode:
+    return "buy" if listing.mode == "buy" else "sell"
+
+
+def _limit(listing: Listing) -> int:
+    return listing.floor_price_ngn or 0
+
+
+def elapsed(listing: Listing, now: datetime) -> float:
+    if listing.activated_at is None:
+        return 0.0
+    span = (listing.deadline_at - listing.activated_at).total_seconds()
+    return 1.0 if span <= 0 else min(max((now - listing.activated_at).total_seconds() / span, 0.0), 1.0)
+
+
+def _event(session: AsyncSession, node: str, listing: Listing | None, thread: Thread | None = None,
+           **decision: Any) -> None:
+    session.add(AgentEvent(listing_id=listing.id if listing else None, thread_id=thread.id if thread else None,
+                           node=node, decision=decision))
+
+
+def _lot_act(listing: Listing, kind: Any, **kw: Any) -> Act:
+    return Act(act=kind, unit=listing.unit, quantity=float(listing.quantity) if listing.quantity else None,
+               commodity_id=listing.commodity_id, location=listing.location_text, **kw)
+
+
+# --- ledger + guard context ---------------------------------------------------------------------
+
+async def _ledger(session: AsyncSession, listing: Listing) -> list[tuple[Offer, Thread]]:
+    rows = await session.execute(
+        select(Offer, Thread).join(Thread, Offer.thread_id == Thread.id).where(Thread.listing_id == listing.id)
+        .order_by(Offer.created_at))
+    return [(o, th) for o, th in rows.all()]
+
+
+async def _ctx(session: AsyncSession, listing: Listing, thread: Thread, first: bool = False) -> GuardContext:
+    ledger = [LedgerOffer(str(o.id), str(th.id), str(listing.id), o.by, o.amount_ngn)  # type: ignore[arg-type]
+              for o, th in await _ledger(session, listing)]
+    return GuardContext(listing_id=str(listing.id), thread_id=str(thread.id), mode=_mode(listing),
+                        limit_ngn=_limit(listing), policy=_policy(listing), ledger=ledger,
+                        is_first_message=first, thread_paused=thread.agent_paused,
+                        thread_declined=thread.status == "declined")
+
+
+async def send_act(session: AsyncSession, listing: Listing, thread: Thread, buyer: User, act: Act,
+                   deps: AgentDeps, outbox: Outbox, *, first: bool = False,
+                   buttons: list[list[Button]] | None = None) -> bool:
+    """Guard → render (number post-check) → log → queue. False when a guard blocked it."""
+    ctx = await _ctx(session, listing, thread, first)
+    lang: Lang = buyer.preferred_language  # type: ignore[assignment]
+    try:
+        guard_act(act, ctx)
+        r = await render(act, lang, ctx, deps.renderer, honorific=buyer.honorific)
+    except GuardViolation as e:
+        _event(session, "guard_blocked", listing, thread, rule=e.rule, detail=e.detail,
+               act=act.model_dump(mode="json", exclude_none=True))
+        return False
+    session.add(Message(thread_id=thread.id, listing_id=listing.id, user_id=buyer.id, direction="out",
+                        modality="voice" if buyer.prefers_voice else "text", language=lang,
+                        text_original=r.text, act=act.model_dump(mode="json", exclude_none=True),
+                        simulated=thread.is_simulated))
+    session.add(AgentEvent(listing_id=listing.id, thread_id=thread.id, node="render",
+                           decision={"act": act.act, "source": r.source, "violations": r.violations},
+                           cost_usd=r.cost_usd))
+    if act.act in PRICE_ACTS and act.price_ngn is not None:
+        session.add(Offer(thread_id=thread.id, by="agent", amount_ngn=act.price_ngn, unit=listing.unit or "",
+                          conditions=act.conditions))
+        if act.act == "counter":
+            thread.last_agent_ask_ngn = act.price_ngn
+            thread.status = "countered"
+    thread.last_activity_at = deps.now()
+    outbox.add(buyer, Reply(r.text, buttons=buttons or [], speak=buyer.prefers_voice))
+    return True
+
+
+async def _tell_owner(session: AsyncSession, listing: Listing, act: Act, deps: AgentDeps, outbox: Outbox) -> None:
+    owner = await session.get(User, listing.owner_id)
+    assert owner is not None
+    outbox.add(owner, await say_to_owner(act, owner, listing, deps, session))
+
+
+# --- start ----------------------------------------------------------------------------------------
+
+async def start_market(session: AsyncSession, listing: Listing, deps: AgentDeps, outbox: Outbox) -> None:
+    policy = _policy(listing)
+    owner = await session.get(User, listing.owner_id)
+    assert owner is not None
+    now = deps.now()
+    ref = await get_reference_price(session, listing.commodity_id or "", listing.unit or "", listing.state)
+    listing.opening_ask_ngn = opening_price(_mode(listing), _limit(listing), listing.target_price_ngn,
+                                            ref.price_ngn if ref else None)
+    listing.activated_at = now
+    listing.deadline_at = now + timedelta(hours=policy.deadline_hours)
+    buyers = await match_buyers(session, listing, policy.max_counterparties)
+    _event(session, "match", listing, matched=len(buyers), opening_ask_ngn=listing.opening_ask_ngn,
+           reference_price_id=ref.id if ref else None, deadline_at=listing.deadline_at.isoformat())
+    if not buyers:
+        outbox.add(owner, Reply(t("no_buyers", owner.preferred_language), speak=owner.role == "farmer"))
+        return
+    first_name = (owner.display_name or "").split(" ")[0] or None
+    for buyer, profile in buyers:
+        thread = Thread(listing_id=listing.id, counterparty_id=buyer.id, status="invited",
+                        is_simulated=profile.is_demo, last_activity_at=now)
+        session.add(thread)
+        await session.flush()
+        act = _lot_act(listing, "ask_price", disclose_ai=True, owner_first_name=first_name)
+        await send_act(session, listing, thread, buyer, act, deps, outbox, first=True)
+
+
+# --- inbound from a buyer ------------------------------------------------------------------------
+
+async def _open_thread(session: AsyncSession, user: User) -> tuple[Thread, Listing] | None:
+    row = (await session.execute(
+        select(Thread, Listing).join(Listing, Thread.listing_id == Listing.id)
+        .where(Thread.counterparty_id == user.id, Listing.status.in_(("active", "closing")),
+               Thread.status.in_((*OPEN_THREAD, "paused")))
+        .order_by(Thread.last_activity_at.desc().nulls_last(), Thread.created_at.desc()).limit(1)
+    )).first()
+    return (row[0], row[1]) if row else None
+
+
+async def _declined_live(session: AsyncSession, user: User) -> bool:
+    row = (await session.execute(
+        select(Thread.id).join(Listing, Thread.listing_id == Listing.id)
+        .where(Thread.counterparty_id == user.id, Thread.status == "declined",
+               Listing.status.in_(("active", "closing"))).limit(1))).first()
+    return row is not None
+
+
+def normalize_offer(amount: int, per_unit: str | None, listing: Listing) -> tuple[int, str | None] | None:
+    """Buyer's price → price per the listing's unit. None = ambiguous, ask to clarify (§6.7)."""
+    qty = float(listing.quantity or 0)
+    if per_unit == "total":
+        return (round(amount / qty), "total") if qty > 0 else None
+    if per_unit in (None, listing.unit):
+        opening = listing.opening_ask_ngn or _limit(listing)
+        if per_unit is None and qty > 1 and opening and amount >= opening * TOTAL_LOOKS_LIKE:
+            return None  # far above any per-unit price: probably the whole lot
+        return amount, None
+    theirs, ours = unit_kg(per_unit), (float(listing.unit_kg_estimate) if listing.unit_kg_estimate else None)
+    if not theirs or not ours:
+        return None
+    return round(amount * ours / theirs), per_unit
+
+
+async def _competing(session: AsyncSession, listing: Listing) -> list[Competing]:
+    """Each live thread's best counterparty offer: the only offers we may cite."""
+    best: dict[Any, Offer] = {}
+    for o, th in await _ledger(session, listing):
+        if o.by != "counterparty" or th.status in ("declined", "released", "timeout"):
+            continue
+        cur = best.get(th.id)
+        if cur is None or not at_least_as_good(_mode(listing), cur.amount_ngn, o.amount_ngn):
+            best[th.id] = o
+    return [Competing(str(o.id), str(o.thread_id), o.amount_ngn) for o in best.values()]
+
+
+async def on_buyer_message(session: AsyncSession, user: User, msg: Message, result: InboundResult,
+                           deps: AgentDeps, outbox: Outbox) -> list[Reply]:
+    lang: Lang = user.preferred_language  # type: ignore[assignment]
+    found = await _open_thread(session, user)
+    if found is None:
+        if await _declined_live(session, user):
+            return []  # they said stop on a live listing: stay silent (§9.5 rule 7)
+        return [Reply(t("received", lang))]
+    thread, listing = found
+    msg.thread_id, msg.listing_id, msg.simulated = thread.id, listing.id, thread.is_simulated
+    thread.last_activity_at = deps.now()
+    intent = result.intent
+    assert intent is not None
+
+    # 1. "stop" in any language: never message again, opt out of this commodity (§9.5 rule 7)
+    if is_stop_message(msg.text_original or "", lang):
+        await _stop(session, user, listing, thread, deps, outbox)
+        return []
+    # 2. hostility: count, pause the thread at the limit (an admin can resume it)
+    if intent.sentiment == "hostile":
+        thread.hostile_count += 1
+        if thread.hostile_count >= HOSTILE_LIMIT:
+            thread.status = "paused"
+            _event(session, "hostile_pause", listing, thread, count=thread.hostile_count)
+            return []
+    if thread.agent_paused or thread.status == "paused":
+        _event(session, "inbound_while_paused", listing, thread, message_id=str(msg.id))
+        return []
+
+    # 3. the winner answering our confirmation in words
+    if listing.status == "closing" and listing.winner_thread_id == thread.id:
+        if intent.kind == "accept":
+            await confirm_deal(session, listing, thread, deps, outbox)
+            return []
+        if intent.kind in ("reject", "cancel"):
+            await backed_out(session, listing, thread, deps, outbox)
+            return []
+
+    # 4. an offer (an "accept" without a price accepts our last ask)
+    amount: int | None = None
+    per_unit: str | None = None
+    if intent.price and intent.price.amount_ngn:
+        amount, per_unit = intent.price.amount_ngn, intent.price.per_unit
+    elif intent.kind == "accept" and thread.last_agent_ask_ngn:
+        amount, per_unit = thread.last_agent_ask_ngn, listing.unit
+    if amount is None or intent.kind not in ("offer", "counter_offer", "accept", "other", "question"):
+        await send_act(session, listing, thread, user, Act(act="hold"), deps, outbox)
+        return []
+    norm = normalize_offer(amount, per_unit, listing)
+    if norm is None:
+        _event(session, "clarify_unit", listing, thread, amount=amount, per_unit=per_unit)
+        await send_act(session, listing, thread, user, _lot_act(listing, "clarify"), deps, outbox)
+        return []
+    price, converted_from = norm
+    session.add(Offer(thread_id=thread.id, by="counterparty", amount_ngn=price, unit=listing.unit or "",
+                      converted_from=converted_from, conditions=intent.conditions, message_id=msg.id))
+    if thread.best_offer_ngn is None or not at_least_as_good(_mode(listing), thread.best_offer_ngn, price):
+        thread.best_offer_ngn = price
+    thread.offer_unit = listing.unit
+    thread.rounds += 1
+    thread.status = "offer_made"
+    _event(session, "offer_recorded", listing, thread, amount_ngn=price, said=amount, per_unit=per_unit,
+           converted_from=converted_from)
+    await session.flush()
+
+    # 5. market first (it may close, possibly with this buyer), then this thread's move
+    await evaluate(session, listing, deps, outbox)
+    if listing.status != "active":
+        if listing.winner_thread_id != thread.id and thread.status not in CLOSED_THREAD:
+            await send_act(session, listing, thread, user, Act(act="hold"), deps, outbox)
+        return []
+    await _move(session, listing, thread, user, price, deps, outbox)
+    return []
+
+
+async def _move(session: AsyncSession, listing: Listing, thread: Thread, buyer: User, offer: int,
+                deps: AgentDeps, outbox: Outbox) -> None:
+    policy, mode = _policy(listing), _mode(listing)
+    opening = listing.opening_ask_ngn or opening_price(mode, _limit(listing), listing.target_price_ngn)
+    move = respond(mode=mode, offer_ngn=offer, thread_id=str(thread.id), opening_ngn=opening,
+                   limit_ngn=_limit(listing), t=elapsed(listing, deps.now()), rounds=thread.rounds,
+                   last_ask_ngn=thread.last_agent_ask_ngn, competing=await _competing(session, listing),
+                   policy=policy)
+    _event(session, "strategy", listing, thread, move=move.kind, price_ngn=move.price_ngn, reason=move.reason,
+           competitor_offer_id=move.competitor.offer_id if move.competitor else None)
+    if move.kind == "hold":
+        act = Act(act="hold")
+    elif move.kind == "final":
+        ask = current_ask(mode, opening, _limit(listing), elapsed(listing, deps.now()), policy)
+        price = min(ask, thread.last_agent_ask_ngn) if thread.last_agent_ask_ngn and mode == "sell" else ask
+        act = _lot_act(listing, "counter", price_ngn=price, reason="final_offer")
+    else:
+        comp = move.competitor
+        act = _lot_act(listing, "counter", price_ngn=move.price_ngn, reason=move.reason,
+                       competitor_price_ngn=comp.amount_ngn if comp else None,
+                       references=ActReferences(competitor_offer_id=comp.offer_id if comp else None))
+    await send_act(session, listing, thread, buyer, act, deps, outbox)
+
+
+async def _stop(session: AsyncSession, user: User, listing: Listing, thread: Thread, deps: AgentDeps,
+                outbox: Outbox) -> None:
+    was_winner = listing.status == "closing" and listing.winner_thread_id == thread.id
+    thread.status = "declined"
+    profile = await session.get(BuyerProfile, user.id)
+    if profile is not None and listing.commodity_id and listing.commodity_id not in (profile.opted_out or []):
+        profile.opted_out = [*(profile.opted_out or []), listing.commodity_id]
+    _event(session, "stop", listing, thread, opted_out=listing.commodity_id)
+    if was_winner:
+        await _next_best(session, listing, deps, outbox)
+
+
+# --- market ----------------------------------------------------------------------------------------
+
+async def _lock(session: AsyncSession, listing: Listing) -> None:
+    """Serialize market decisions per listing (§8.1: exactly one winner)."""
+    await session.execute(text("SELECT pg_advisory_xact_lock(hashtext(:k))"), {"k": f"listing:{listing.id}"})
+    await session.refresh(listing)
+
+
+async def _views(session: AsyncSession, listing: Listing) -> tuple[list[OfferView], dict[str, Thread], int, int]:
+    threads = (await session.execute(select(Thread).where(Thread.listing_id == listing.id))).scalars().all()
+    by_id = {str(th.id): th for th in threads}
+    best = {c.thread_id: c for c in await _competing(session, listing)}
+    first_offer: dict[str, datetime] = {}
+    for o, th in await _ledger(session, listing):
+        if o.by == "counterparty":
+            first_offer.setdefault(str(th.id), o.created_at)
+    profiles = {p.user_id: p for p in (await session.execute(
+        select(BuyerProfile).where(BuyerProfile.user_id.in_([th.counterparty_id for th in threads])))).scalars()}
+    views = []
+    for tid, c in best.items():
+        th = by_id[tid]
+        p = profiles.get(th.counterparty_id)
+        speed = (first_offer[tid] - th.created_at).total_seconds() if tid in first_offer else 1e9
+        views.append(OfferView(tid, c.amount_ngn, float(p.reliability_score) if p else 0.5,
+                               bool(p.can_pickup) if p else False, speed))
+    invited = sum(1 for th in threads if th.status != "declined")
+    engaged = len(best)
+    return views, by_id, engaged, invited
+
+
+async def evaluate(session: AsyncSession, listing: Listing, deps: AgentDeps, outbox: Outbox,
+                   *, at_deadline: bool = False) -> str | None:
+    await _lock(session, listing)
+    if listing.status != "active":
+        return None
+    views, by_id, engaged, invited = await _views(session, listing)
+    t_now = 1.0 if at_deadline else elapsed(listing, deps.now())
+    d = decide(views, _mode(listing), _limit(listing), listing.target_price_ngn, t_now, engaged, invited,
+               _policy(listing))
+    _event(session, "market_decide", listing, decision=d.decision, reason=d.reason, t=round(t_now, 3),
+           engaged=engaged, invited=invited, best_thread=d.best.thread_id if d.best else None,
+           best_ngn=d.best.amount_ngn if d.best else None)
+    if d.decision == "close" and d.best:
+        await begin_close(session, listing, by_id[d.best.thread_id], d.best.amount_ngn, deps, outbox)
+    elif d.decision == "no_deal":
+        await no_deal(session, listing, deps, outbox)
+    return d.decision
+
+
+async def begin_close(session: AsyncSession, listing: Listing, thread: Thread, price: int, deps: AgentDeps,
+                      outbox: Outbox) -> None:
+    buyer = await session.get(User, thread.counterparty_id)
+    assert buyer is not None
+    listing.status, listing.winner_thread_id = "closing", thread.id
+    lang = buyer.preferred_language
+    act = _lot_act(listing, "confirm", price_ngn=price, pickup=t("pickup_default", lang))
+    buttons = [[Button(t("answer_yes", lang), f"deal:yes:{thread.id}"),
+                Button(t("answer_no", lang), f"deal:no:{thread.id}")]]
+    _event(session, "close_begin", listing, thread, price_ngn=price)
+    if not await send_act(session, listing, thread, buyer, act, deps, outbox, buttons=buttons):
+        listing.status, listing.winner_thread_id = "active", None
+
+
+async def _confirmed_price(session: AsyncSession, thread: Thread) -> int | None:
+    o = (await session.execute(select(Offer).where(Offer.thread_id == thread.id, Offer.by == "agent")
+                               .order_by(Offer.created_at.desc()).limit(1))).scalar_one_or_none()
+    return o.amount_ngn if o else None
+
+
+async def confirm_deal(session: AsyncSession, listing: Listing, thread: Thread, deps: AgentDeps,
+                       outbox: Outbox) -> bool:
+    await _lock(session, listing)
+    if listing.status != "closing" or listing.winner_thread_id != thread.id:
+        return False
+    price = await _confirmed_price(session, thread)
+    if price is None or not acceptable(OfferView(str(thread.id), price), _mode(listing), _limit(listing)):
+        _event(session, "deal_refused", listing, thread, price_ngn=price)
+        return False
+    qty = float(listing.quantity or 0)
+    total = round(price * qty)
+    session.add(Deal(listing_id=listing.id, thread_id=thread.id, price_ngn=price, unit=listing.unit or "",
+                     quantity=qty, total_ngn=total, pickup_window=t("pickup_default", "en")))
+    session.add(ReferencePriceRow(commodity_id=listing.commodity_id or "", unit=listing.unit or "",
+                                  state=listing.state, price_ngn=price, source="deal", observed_on=date.today()))
+    listing.status = "closed_won"
+    _event(session, "deal_closed", listing, thread, price_ngn=price, total_ngn=total)
+    buyer = await session.get(User, thread.counterparty_id)
+    assert buyer is not None
+    await send_act(session, listing, thread, buyer, _lot_act(listing, "accept", price_ngn=price), deps, outbox)
+    thread.status = "accepted"
+    await _release_others(session, listing, thread, deps, outbox)
+    owner = await session.get(User, listing.owner_id)
+    assert owner is not None
+    await _tell_owner(session, listing, _lot_act(listing, "deal_result", price_ngn=price, total_ngn=total,
+                                                 pickup=t("pickup_default", owner.preferred_language)),
+                      deps, outbox)
+    return True
+
+
+async def _release_others(session: AsyncSession, listing: Listing, keep: Thread | None, deps: AgentDeps,
+                          outbox: Outbox) -> None:
+    threads = (await session.execute(select(Thread).where(Thread.listing_id == listing.id))).scalars().all()
+    for th in threads:
+        if (keep is not None and th.id == keep.id) or th.status in CLOSED_THREAD:
+            continue
+        buyer = await session.get(User, th.counterparty_id)
+        assert buyer is not None
+        if th.status != "paused":
+            await send_act(session, listing, th, buyer, Act(act="release"), deps, outbox)
+        th.status = "released"
+
+
+async def backed_out(session: AsyncSession, listing: Listing, thread: Thread, deps: AgentDeps,
+                     outbox: Outbox) -> None:
+    await _lock(session, listing)
+    if listing.status != "closing" or listing.winner_thread_id != thread.id:
+        return
+    thread.status = "declined"
+    _event(session, "winner_backed_out", listing, thread)
+    await _next_best(session, listing, deps, outbox)
+
+
+async def _next_best(session: AsyncSession, listing: Listing, deps: AgentDeps, outbox: Outbox) -> None:
+    listing.status, listing.winner_thread_id = "active", None
+    views, by_id, _, _ = await _views(session, listing)
+    mode, limit = _mode(listing), _limit(listing)
+    ranked = rank([v for v in views if acceptable(v, mode, limit)], mode, _policy(listing))
+    owner = await session.get(User, listing.owner_id)
+    assert owner is not None
+    outbox.add(owner, Reply(t("deal_backed_out", owner.preferred_language), speak=owner.role == "farmer"))
+    if ranked:
+        await begin_close(session, listing, by_id[ranked[0].thread_id], ranked[0].amount_ngn, deps, outbox)
+    elif elapsed(listing, deps.now()) >= 1.0:
+        await no_deal(session, listing, deps, outbox)
+
+
+async def no_deal(session: AsyncSession, listing: Listing, deps: AgentDeps, outbox: Outbox) -> None:
+    listing.status = "closed_no_deal"
+    _event(session, "no_deal", listing)
+    await _release_others(session, listing, None, deps, outbox)
+    await _tell_owner(session, listing, _lot_act(listing, "no_deal", price_ngn=_limit(listing)), deps, outbox)
+
+
+async def on_deadline(session: AsyncSession, listing_id: Any, deps: AgentDeps, outbox: Outbox) -> str | None:
+    listing = await session.get(Listing, listing_id)
+    if listing is None or listing.status != "active":
+        return None
+    return await evaluate(session, listing, deps, outbox, at_deadline=True)
+
+
+async def on_button(session: AsyncSession, user: User, data: str, deps: AgentDeps,
+                    outbox: Outbox) -> list[Reply] | None:
+    if not data.startswith("deal:"):
+        return None
+    _, answer, tid = (data.split(":", 2) + ["", ""])[:3]
+    thread = await session.get(Thread, tid) if tid else None
+    if thread is None or thread.counterparty_id != user.id:
+        return []
+    listing = await session.get(Listing, thread.listing_id)
+    assert listing is not None
+    if answer == "yes":
+        await confirm_deal(session, listing, thread, deps, outbox)
+    elif answer == "no":
+        await backed_out(session, listing, thread, deps, outbox)
+    return []

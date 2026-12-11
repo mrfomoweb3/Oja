@@ -12,7 +12,6 @@ from datetime import date, datetime
 from typing import Any
 
 from sqlalchemy import (
-    ARRAY,
     BigInteger,
     Boolean,
     CheckConstraint,
@@ -27,7 +26,7 @@ from sqlalchemy import (
     UniqueConstraint,
     func,
 )
-from sqlalchemy.dialects.postgresql import JSONB, UUID
+from sqlalchemy.dialects.postgresql import ARRAY, JSONB, UUID
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
 
@@ -40,7 +39,9 @@ def _uuid() -> Mapped[uuid.UUID]:
 
 
 def _now() -> Mapped[datetime]:
-    return mapped_column(DateTime(timezone=True), nullable=False, server_default=func.now())
+    # clock_timestamp(), not now(): now() is fixed per transaction, and several ledger rows
+    # written in one transaction must still sort in the order they were written.
+    return mapped_column(DateTime(timezone=True), nullable=False, server_default=func.clock_timestamp())
 
 
 LANGS = "('yo','ha','ig','pcm','en')"
@@ -90,6 +91,7 @@ class BuyerProfile(Base):
     max_qty: Mapped[float | None] = mapped_column(Numeric)
     can_pickup: Mapped[bool] = mapped_column(Boolean, server_default="true")
     reliability_score: Mapped[float] = mapped_column(Numeric, server_default="0.5")
+    opted_out: Mapped[list[str]] = mapped_column(ARRAY(Text), nullable=False, server_default="{}")  # commodities
     is_demo: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default="false")
 
 
@@ -130,6 +132,9 @@ class Listing(Base):
     status: Mapped[str] = mapped_column(Text, nullable=False)
     share_token: Mapped[str | None] = mapped_column(Text, unique=True)
     source_message_id: Mapped[uuid.UUID | None] = mapped_column(UUID(as_uuid=True))
+    opening_ask_ngn: Mapped[int | None] = mapped_column(Integer)
+    activated_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    winner_thread_id: Mapped[uuid.UUID | None] = mapped_column(UUID(as_uuid=True))
     created_at: Mapped[datetime] = _now()
 
 
@@ -150,6 +155,9 @@ class Thread(Base):
     best_offer_ngn: Mapped[int | None] = mapped_column(Integer)
     offer_unit: Mapped[str | None] = mapped_column(Text)
     rounds: Mapped[int] = mapped_column(Integer, nullable=False, server_default="0")
+    last_agent_ask_ngn: Mapped[int | None] = mapped_column(Integer)
+    is_simulated: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default="false")
+    created_at: Mapped[datetime] = _now()
     hostile_count: Mapped[int] = mapped_column(Integer, nullable=False, server_default="0")
     last_activity_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     agent_paused: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default="false")

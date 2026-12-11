@@ -35,7 +35,7 @@ class SeqUnderstander:
 def svc(tmp_path: Path, *intents: Intent, tts_fail: bool = False) -> tuple[Services, list[Listing]]:
     started: list[Listing] = []
 
-    async def on_active(session: Any, listing: Listing) -> None:
+    async def on_active(session: Any, listing: Listing, outbox: Any) -> None:
         started.append(listing)
 
     async def tts(text: str, lang: str) -> bytes:
@@ -47,8 +47,8 @@ def svc(tmp_path: Path, *intents: Intent, tts_fail: bool = False) -> tuple[Servi
     s = Services(
         adapter=FakeAdapter(), speech=FakeSpeech(), understander=SeqUnderstander(*intents),
         storage=LocalStorage(tmp_path),
-        on_understood=lambda se, u, m, r: intake.on_understood(se, u, m, r, deps),
-        on_button=lambda se, u, d: intake.on_button(se, u, d, deps), tts=tts,
+        on_understood=lambda se, u, m, r, o: intake.on_understood(se, u, m, r, deps, o),
+        on_button=lambda se, u, d, o: intake.on_button(se, u, d, deps, o), tts=tts,
     )
     return s, started
 

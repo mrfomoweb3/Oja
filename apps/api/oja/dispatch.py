@@ -22,7 +22,7 @@ from sqlalchemy import delete, or_, select
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from .channels.base import Button, ChannelAdapter, InboundEvent, Reply
+from .channels.base import Button, ChannelAdapter, ChannelUserRef, InboundEvent, Reply
 from .config import settings
 from .db.models import (
     AgentEvent,
@@ -42,12 +42,13 @@ from .language.pipeline import InboundResult, SpeechService, history_from_rows, 
 from .language.understand import Understander
 from .onboarding import handle as onboarding_handle
 from .onboarding import is_done
+from .outbox import Outbox
 from .storage import Storage
 
 log = structlog.get_logger()
 WAT = timezone(timedelta(hours=1))
-OnUnderstood = Callable[[AsyncSession, User, Message, InboundResult], Awaitable[list[Reply]]]
-OnButton = Callable[[AsyncSession, User, str], Awaitable[list[Reply] | None]]
+OnUnderstood = Callable[[AsyncSession, User, Message, InboundResult, Outbox], Awaitable[list[Reply]]]
+OnButton = Callable[[AsyncSession, User, str, Outbox], Awaitable[list[Reply] | None]]
 TTS = Callable[[str, str], Awaitable[bytes]]
 
 
@@ -77,17 +78,28 @@ async def _get_user(session: AsyncSession, ev: InboundEvent) -> User | None:
     )).scalar_one_or_none()
 
 
-async def send(services: Services, ev: InboundEvent, replies: list[Reply], lang: str | None = None) -> None:
+async def send_to(services: Services, to: ChannelUserRef, r: Reply, lang: str | None) -> None:
     """Text always; a voice note too when the reply asks for it (§6.10). TTS failure → text only."""
+    try:
+        await services.adapter.send_text(to, r.text, r)
+    except Exception as e:  # noqa: BLE001 — one failed send must not abort the others
+        log.error("send_failed", error=str(e)[:200])
+        return
+    if r.speak and services.tts is not None and lang:
+        try:
+            style = settings().number_style(lang)
+            ogg = await services.tts(speakable(r.text, lang, style), lang)  # type: ignore[arg-type]
+            await services.adapter.send_voice(to, ogg, None)
+        except Exception as e:  # noqa: BLE001 — never lose the text because voice failed
+            log.warning("tts_failed", error=str(e)[:200])
+
+
+async def send(services: Services, ev: InboundEvent, replies: list[Reply], lang: str | None = None,
+               outbox: Outbox | None = None) -> None:
     for r in replies:
-        await services.adapter.send_text(ev.user, r.text, r)
-        if r.speak and services.tts is not None and lang:
-            try:
-                style = settings().number_style(lang)
-                ogg = await services.tts(speakable(r.text, lang, style), lang)  # type: ignore[arg-type]
-                await services.adapter.send_voice(ev.user, ogg, None)
-            except Exception as e:  # noqa: BLE001 — never lose the text because voice failed
-                log.warning("tts_failed", error=str(e)[:200])
+        await send_to(services, ev.user, r, lang)
+    for o in (outbox.items if outbox else []):
+        await send_to(services, o.to, o.reply, o.lang)
 
 
 async def delete_user_data(session: AsyncSession, storage: Storage, user: User) -> None:
@@ -178,11 +190,12 @@ async def dispatch(session: AsyncSession, services: Services, ev: InboundEvent) 
         await _onboard(session, services, ev, user)
         return
 
+    outbox = Outbox()
     if ev.kind == "button" and services.on_button is not None and ev.button_data:
-        out = await services.on_button(session, user, ev.button_data)
+        out = await services.on_button(session, user, ev.button_data, outbox)
         if out is not None:
             await session.flush()
-            await send(services, ev, out, user.preferred_language)
+            await send(services, ev, out, user.preferred_language, outbox)
             return
     if ev.kind not in ("text", "voice"):
         await send(services, ev, [Reply(t("unsupported", user.preferred_language))])
@@ -224,11 +237,11 @@ async def dispatch(session: AsyncSession, services: Services, ev: InboundEvent) 
     if detected and detected not in ("mixed",) and _lang_switch(user, detected):
         replies.append(Reply(t("lang_switched", user.preferred_language)))
     if services.on_understood is not None:
-        replies += await services.on_understood(session, user, msg, result)
+        replies += await services.on_understood(session, user, msg, result, outbox)
     else:
         replies.append(Reply(t("received", user.preferred_language)))
     await session.flush()
-    await send(services, ev, replies, user.preferred_language)
+    await send(services, ev, replies, user.preferred_language, outbox)
 
 
 def describe(ev: InboundEvent) -> dict[str, Any]:
