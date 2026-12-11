@@ -1,8 +1,10 @@
-"""FastAPI app factory. Routers are added as each build-plan day lands (spec §12)."""
+"""FastAPI app factory (spec §12)."""
 
 from __future__ import annotations
 
 from fastapi import FastAPI
+
+from .api.webhooks import router as webhooks
 
 
 def create_app() -> FastAPI:
@@ -12,6 +14,7 @@ def create_app() -> FastAPI:
     async def health() -> dict[str, str]:
         return {"status": "ok"}
 
+    app.include_router(webhooks)
     return app
 
 

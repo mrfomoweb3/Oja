@@ -15,3 +15,4 @@ data/spike/audio/**/*.wav
 data/spike/audio/**/*.mp3
 data/spike/out/
 .DS_Store
+data/storage/

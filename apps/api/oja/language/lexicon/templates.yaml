@@ -1,0 +1,291 @@
+# User-facing strings for onboarding and system messages (spec §0.6, §6.10).
+# STATUS: DRAFT — every yo/ha/ig/pcm line needs native-speaker review before the demo.
+# Slots use {name}. Amounts are always passed as digits (₦32,500) and spoken via numbers.speakable().
+
+choose_language:
+  all: "Yàn èdè · Zaɓi harshe · Họrọ asụsụ · Choose language"
+
+language_label:
+  yo: "Yorùbá"
+  ha: "Hausa"
+  ig: "Igbo"
+  pcm: "Pidgin"
+  en: "English"
+
+choose_role:
+  yo: "Kí ni ẹ fẹ́ ṣe pẹ̀lú Ọjà?"
+  ha: "Me kake so ka yi da Ọjà?"
+  ig: "Gịnị ka ị chọrọ iji Ọjà mee?"
+  pcm: "Wetin you wan use Ọjà do?"
+  en: "What would you like to use Ọjà for?"
+
+role_farmer:
+  yo: "🌽 Mo fẹ́ ta irè oko"
+  ha: "🌽 Ina son sayar da amfanin gona"
+  ig: "🌽 Achọrọ m ire ihe ubi"
+  pcm: "🌽 I wan sell my farm produce"
+  en: "🌽 I want to sell farm produce"
+role_buyer:
+  yo: "🚚 Mo ń ra irè oko"
+  ha: "🚚 Ina sayen amfanin gona"
+  ig: "🚚 Ana m azụ ihe ubi"
+  pcm: "🚚 I dey buy farm produce"
+  en: "🚚 I buy farm produce"
+role_shopper:
+  yo: "🛍️ Mo fẹ́ ra ọjà"
+  ha: "🛍️ Ina son sayen kaya"
+  ig: "🛍️ Achọrọ m ịzụ ihe"
+  pcm: "🛍️ I wan buy something"
+  en: "🛍️ I want to buy something"
+role_vendor:
+  yo: "🏪 Mo ń ta ọjà lórí ayélujára"
+  ha: "🏪 Ina sayar da kaya a yanar gizo"
+  ig: "🏪 Ana m ere ahịa n'ịntanetị"
+  pcm: "🏪 I dey sell for online"
+  en: "🏪 I sell online"
+
+ask_location:
+  yo: "Níbo ni ẹ wà? Ẹ fi location ránṣẹ́ (📍) tàbí kí ẹ kọ orúkọ ìlú yín."
+  ha: "Ina kake? Aika location (📍) ko ka rubuta sunan garinku."
+  ig: "Ebee ka ị nọ? Zite location (📍) ma ọ bụ dee aha obodo gị."
+  pcm: "Where you dey? Send your location (📍) or type your town."
+  en: "Where are you? Share your location (📍) or type your town or LGA."
+
+location_unknown:
+  yo: "N kò mọ ibi yẹn. Ẹ kọ ìlú tàbí ìpínlẹ̀ (bí àpẹẹrẹ: Ògbómọ̀ṣọ́, Ọ̀yọ́)."
+  ha: "Ban gane wurin ba. Rubuta gari ko jiha (misali: Zaria, Kaduna)."
+  ig: "Amaghị ebe ahụ. Dee obodo ma ọ bụ steeti (dịka: Nsukka, Enugu)."
+  pcm: "I no sabi that place. Type town or state (like: Zaria, Kaduna)."
+  en: "I don't know that place. Type a town or state (e.g. Zaria, Kaduna)."
+
+ask_name:
+  yo: "Kí ni orúkọ yín? (Ẹ lè fò ó)"
+  ha: "Menene sunanka? (Za ka iya tsallake)"
+  ig: "Gịnị bụ aha gị? (Ị nwere ike ịgafe)"
+  pcm: "Wetin be your name? (You fit skip)"
+  en: "What's your name? (You can skip)"
+
+skip:
+  yo: "Fò ó"
+  ha: "Tsallake"
+  ig: "Gafee"
+  pcm: "Skip"
+  en: "Skip"
+answer_yes:
+  yo: "Bẹ́ẹ̀ni"
+  ha: "Eh"
+  ig: "Ee"
+  pcm: "Yes"
+  en: "Yes"
+answer_no:
+  yo: "Bẹ́ẹ̀kọ́"
+  ha: "A'a"
+  ig: "Mba"
+  pcm: "No"
+  en: "No"
+
+consent_notice:
+  yo: "Ọjà jẹ́ olùrànlọ́wọ́ AI. A ó tọ́jú ọ̀rọ̀, ohùn, ibi tí ẹ wà àti iye owó tí wọ́n fún yín, kí a lè bá yín dúnàá-dúrà. Ohùn: ọjọ́ 90. Ọ̀rọ̀ àti ìdúnàá: ọdún 2. Ẹ kọ /delete nígbàkigbà láti pa gbogbo rẹ̀ rẹ́. A kì í fi nọ́mbà fóònù yín han ẹnikẹ́ni títí ìdúnàá yóò fi parí. Ṣé ẹ gbà?"
+  ha: "Ọjà mataimaki ne na AI. Za mu adana saƙonni, murya, wurinka da farashin da aka yi maka, don mu yi maka ciniki. Murya: kwanaki 90. Saƙonni da ciniki: shekara 2. Rubuta /delete kowane lokaci don share komai. Ba za mu nuna lambar wayarka ga kowa ba sai ciniki ya kammala. Ka yarda?"
+  ig: "Ọjà bụ onye enyemaka AI. Anyị ga-echekwa ozi, olu, ebe ị nọ na ọnụahịa enyere gị, ka anyị nwee ike ịzụrụ gị ahịa. Olu: ụbọchị 90. Ozi na azụmahịa: afọ 2. Dee /delete mgbe ọ bụla iji hichapụ ihe niile. Anyị agaghị egosi onye ọ bụla nọmba ekwentị gị ruo mgbe azụmahịa kwụsịrị. Ị kwenyere?"
+  pcm: "Ọjà na AI assistant. We go keep your messages, voice notes, location and the prices people offer you, so we fit help you price. Voice: 90 days. Messages and deals: 2 years. Type /delete anytime to clear everything. Nobody go see your phone number until deal done. You agree?"
+  en: "Ọjà is an AI assistant. We store your messages, voice notes, location and the offers you receive so we can negotiate for you. Voice audio: 90 days. Text and deals: 2 years. Send /delete at any time to remove everything. Your phone number is never shown to anyone until a deal is confirmed. Do you agree?"
+
+consent_agree:
+  yo: "✅ Mo gbà"
+  ha: "✅ Na yarda"
+  ig: "✅ Ekwenyere m"
+  pcm: "✅ I agree"
+  en: "✅ I agree"
+consent_declined:
+  yo: "Kò burú. A kò ní tọ́jú nǹkan kan. Ẹ kọ /start tí ẹ bá yí ọkàn padà."
+  ha: "Ba komai. Ba za mu adana komai ba. Rubuta /start idan ka canza ra'ayi."
+  ig: "Ọ dị mma. Anyị agaghị echekwa ihe ọ bụla. Dee /start ma ị gbanwee obi."
+  pcm: "No wahala. We no go keep anything. Type /start if you change mind."
+  en: "No problem. We won't store anything. Send /start if you change your mind."
+
+done_farmer:
+  yo: "Ó ti parí! Ẹ fi ohùn ránṣẹ́ nígbàkigbà tí ẹ bá ní nǹkan láti tà. Bí àpẹẹrẹ: “Mo ní àpò àgbàdo ogún, mi ò ní tà ní ìsàlẹ̀ ₦30,000 àpò kan.”"
+  ha: "An gama! Aiko da murya duk lokacin da kake da abin sayarwa. Misali: “Ina da buhu ashirin na masara, ba zan sayar ƙasa da ₦30,000 a buhu ba.”"
+  ig: "O mechaala! Zite olu mgbe ọ bụla ị nwere ihe ị ga-ere. Dịka: “Enwere m akpa ọka iri abụọ, agaghị m ere ya n'okpuru ₦30,000 otu akpa.”"
+  pcm: "E don set! Send voice note anytime you get something to sell. Like: “I get 20 bags of maize, I no go collect below ₦30,000 per bag.”"
+  en: "All set! Send a voice note whenever you have something to sell. For example: “I have 20 bags of maize, not below ₦30,000 a bag.”"
+done_buyer:
+  yo: "Ó ti parí! A ó fi ọ̀rọ̀ ránṣẹ́ sí yín nígbà tí àgbẹ̀ kan bá ní ohun tí ẹ ń wá."
+  ha: "An gama! Za mu aiko maka saƙo idan manomi yana da abin da kake nema."
+  ig: "O mechaala! Anyị ga-ezitere gị ozi mgbe onye ọrụ ugbo nwere ihe ị na-achọ."
+  pcm: "E don set! We go message you when farmer get wetin you dey find."
+  en: "All set! We'll message you when a farmer has what you're looking for."
+done_vendor:
+  yo: "Ó ti parí! A ó fi ọ̀rọ̀ ránṣẹ́ sí yín nígbà tí ẹnìkan bá fẹ́ ra ohun tí ẹ ń tà."
+  ha: "An gama! Za mu aiko maka saƙo idan wani yana son sayen abin da kake sayarwa."
+  ig: "O mechaala! Anyị ga-ezitere gị ozi mgbe mmadụ chọrọ ịzụ ihe ị na-ere."
+  pcm: "E don set! We go message you when person wan buy wetin you dey sell."
+  en: "All set! We'll message you when someone wants to buy what you sell."
+done_shopper:
+  yo: "Ó ti parí! Ẹ sọ ohun tí ẹ fẹ́ rà àti iye tí ẹ lè san. Bí àpẹẹrẹ: “iPhone 13, 128GB, mi ò ní san ju ₦400,000 lọ.”"
+  ha: "An gama! Faɗi abin da kake son saya da iyakar kuɗinka. Misali: “iPhone 13, 128GB, ba zan biya fiye da ₦400,000 ba.”"
+  ig: "O mechaala! Kwuo ihe ị chọrọ ịzụ na ego kachasị ị ga-akwụ. Dịka: “iPhone 13, 128GB, agaghị m akwụ karịa ₦400,000.”"
+  pcm: "E don set! Tell me wetin you wan buy and your max price. Like: “iPhone 13, 128GB, my max na ₦400,000.”"
+  en: "All set! Tell me what you want to buy and your maximum. For example: “iPhone 13, 128GB, my max is ₦400,000.”"
+
+ask_buyer_type:
+  yo: "Irú olùrà wo ni yín?"
+  ha: "Wane irin mai saye ne kai?"
+  ig: "Kedu ụdị onye na-azụ ahịa ị bụ?"
+  pcm: "Which kind buyer you be?"
+  en: "What kind of buyer are you?"
+buyer_aggregator:
+  yo: "Olùkójọ (aggregator)"
+  ha: "Mai tara kaya (aggregator)"
+  ig: "Onye na-achịkọta (aggregator)"
+  pcm: "Aggregator"
+  en: "Aggregator"
+buyer_processor:
+  yo: "Ilé-iṣẹ́ (processor)"
+  ha: "Masana'anta (processor)"
+  ig: "Ụlọ ọrụ (processor)"
+  pcm: "Processor / factory"
+  en: "Processor"
+buyer_restaurant:
+  yo: "Ilé oúnjẹ"
+  ha: "Gidan abinci"
+  ig: "Ụlọ nri"
+  pcm: "Restaurant / buka"
+  en: "Restaurant"
+buyer_trader:
+  yo: "Oníṣòwò"
+  ha: "Ɗan kasuwa"
+  ig: "Onye ahịa"
+  pcm: "Trader"
+  en: "Trader"
+buyer_other:
+  yo: "Òmíràn"
+  ha: "Wani"
+  ig: "Ọzọ"
+  pcm: "Other"
+  en: "Other"
+
+ask_commodities:
+  yo: "Àwọn irè oko wo ni ẹ ń rà? (bí àpẹẹrẹ: àgbàdo, ẹ̀wà, ìrẹsì)"
+  ha: "Wane amfanin gona kake saya? (misali: masara, wake, shinkafa)"
+  ig: "Kedu ihe ubi ị na-azụ? (dịka: ọka, agwa, osikapa)"
+  pcm: "Which produce you dey buy? (like: maize, beans, rice)"
+  en: "Which produce do you buy? (e.g. maize, beans, rice)"
+commodities_unknown:
+  yo: "N kò dá a mọ̀. Ẹ kọ orúkọ irè oko mìíràn."
+  ha: "Ban gane ba. Rubuta sunan amfanin gona."
+  ig: "Aghọtaghị m. Dee aha ihe ubi."
+  pcm: "I no understand. Type the produce name again."
+  en: "I didn't recognise that. Please type the produce names."
+ask_states:
+  yo: "Àwọn ìpínlẹ̀ wo ni ẹ ti ń rà? (bí àpẹẹrẹ: Ọ̀yọ́, Kwara)"
+  ha: "A waɗanne jihohi kake saya? (misali: Kaduna, Kano)"
+  ig: "Na steeti ndị ole ka ị na-azụ? (dịka: Enugu, Anambra)"
+  pcm: "Which states you dey buy from? (like: Kaduna, Kano)"
+  en: "Which states do you buy in? (e.g. Kaduna, Kano)"
+ask_volume:
+  yo: "Àpò mélòó ni ẹ máa ń rà lẹ́ẹ̀kan?"
+  ha: "Buhu nawa kake saya a lokaci ɗaya?"
+  ig: "Akpa ole ka ị na-azụ n'otu oge?"
+  pcm: "How many bags you dey buy at once?"
+  en: "How many bags do you usually buy at once?"
+ask_pickup:
+  yo: "Ṣé ẹ lè wá gbé ọjà ní oko?"
+  ha: "Za ka iya ɗaukar kaya daga gona?"
+  ig: "Ị nwere ike ịbịa buru ihe n'ubi?"
+  pcm: "You fit come carry the goods from farm?"
+  en: "Can you pick up from the farm?"
+
+ask_categories:
+  yo: "Kí ni ẹ ń tà? (bí àpẹẹrẹ: fóònù, aṣọ, bàtà)"
+  ha: "Me kake sayarwa? (misali: waya, kaya, takalma)"
+  ig: "Gịnị ka ị na-ere? (dịka: ekwentị, uwe, akpụkpọ ụkwụ)"
+  pcm: "Wetin you dey sell? (like: phones, clothes, shoes)"
+  en: "What do you sell? (e.g. phones, clothes, shoes)"
+ask_account_name:
+  yo: "Orúkọ wo ló wà lórí àkáǹtì báńkì yín? (orúkọ nìkan, kì í ṣe nọ́mbà)"
+  ha: "Wane suna ne a kan asusun bankinka? (suna kawai, ba lamba ba)"
+  ig: "Kedu aha dị na akaụntụ ụlọ akụ gị? (naanị aha, ọ bụghị nọmba)"
+  pcm: "Which name dey your bank account? (only the name, no account number)"
+  en: "What name is on your bank account? (name only, never the number)"
+ask_social:
+  yo: "Kí ni orúkọ Instagram tàbí WhatsApp oníṣòwò yín?"
+  ha: "Menene sunanka a Instagram ko WhatsApp na kasuwanci?"
+  ig: "Kedu aha azụmahịa gị na Instagram ma ọ bụ WhatsApp?"
+  pcm: "Wetin be your Instagram or WhatsApp business handle?"
+  en: "What's your Instagram or WhatsApp business handle?"
+ask_years:
+  yo: "Ọdún mélòó ni ẹ ti ń tà?"
+  ha: "Shekara nawa kake sayarwa?"
+  ig: "Afọ ole ka ị na-ere ahịa?"
+  pcm: "How many years you don dey sell?"
+  en: "How many years have you been selling?"
+not_a_number:
+  yo: "Ẹ jọ̀ọ́ ẹ kọ nọ́mbà kan."
+  ha: "Don Allah rubuta lamba."
+  ig: "Biko dee nọmba."
+  pcm: "Abeg type number."
+  en: "Please type a number."
+
+delete_confirm:
+  yo: "Ṣé ẹ dájú pé ẹ fẹ́ pa gbogbo ìsọfúnni yín rẹ́? A kò lè dá a padà."
+  ha: "Ka tabbata kana son share duk bayananka? Ba za a iya dawo da su ba."
+  ig: "Ị ji n'aka na ịchọrọ ihichapụ ozi gị niile? Enweghị ike iweghachi ya."
+  pcm: "You sure say you wan clear all your data? E no go come back."
+  en: "Are you sure you want to delete all your data? This can't be undone."
+deleted:
+  yo: "A ti pa gbogbo ìsọfúnni yín rẹ́. Ó dàbọ̀."
+  ha: "An share duk bayananka. Sai anjima."
+  ig: "Ehichapụla ozi gị niile. Ka ọ dị."
+  pcm: "We don clear all your data. Bye for now."
+  en: "All your data has been deleted. Goodbye."
+
+resend_voice:
+  yo: "N kò gbọ́ dáadáa. Ẹ jọ̀ọ́ ẹ tún fi ohùn ránṣẹ́ (ẹ sọ̀rọ̀ súnmọ́ fóònù)."
+  ha: "Ban ji sosai ba. Don Allah a sake aiko da murya (ka yi magana kusa da waya)."
+  ig: "Anụghị m nke ọma. Biko zighachi olu ahụ (kwuo okwu nso na ekwentị)."
+  pcm: "I no hear am well. Abeg send the voice note again (talk close to the phone)."
+  en: "I couldn't hear that clearly. Please resend (speak close to the phone)."
+voice_too_long:
+  yo: "Ohùn náà ti gùn jù. Ẹ jọ̀ọ́ ẹ fi èyí tí kò ju ìṣẹ́jú méjì lọ ránṣẹ́."
+  ha: "Muryar ta yi tsawo. Don Allah a aiko da wadda ba ta wuce minti biyu ba."
+  ig: "Olu ahụ dị ogologo. Biko zite nke na-erughị nkeji abụọ."
+  pcm: "The voice note too long. Abeg send one wey no pass two minutes."
+  en: "That voice note is too long. Please send one under two minutes."
+voice_unavailable:
+  yo: "Ohùn kò ṣiṣẹ́ báyìí. Ẹ jọ̀ọ́ ẹ kọ ọ́ sílẹ̀."
+  ha: "Murya ba ta aiki yanzu. Don Allah a rubuta."
+  ig: "Olu anaghị arụ ọrụ ugbu a. Biko dee ya."
+  pcm: "Voice no dey work now. Abeg type am."
+  en: "Voice isn't working right now. Please type your message."
+unsupported:
+  yo: "Ẹ fi ohùn tàbí ọ̀rọ̀ ránṣẹ́."
+  ha: "Aiko da murya ko rubutu."
+  ig: "Zite olu ma ọ bụ ederede."
+  pcm: "Send voice note or text."
+  en: "Please send a voice note or text."
+received:
+  yo: "Mo gbọ́ yín. Mo ń ṣiṣẹ́ lé e lórí…"
+  ha: "Na ji ka. Ina aiki a kai…"
+  ig: "Anụla m gị. Ana m arụ ọrụ na ya…"
+  pcm: "I hear you. I dey work on am…"
+  en: "Got it. Working on it…"
+llm_unavailable:
+  yo: "Mo ní ìṣòro díẹ̀ báyìí. Ẹ jọ̀ọ́ ẹ gbìyànjú lẹ́yìn ìṣẹ́jú díẹ̀."
+  ha: "Ina da ɗan matsala yanzu. Don Allah a sake gwadawa nan da ɗan lokaci."
+  ig: "Enwere m obere nsogbu ugbu a. Biko nwaa ọzọ n'oge na-adịghị anya."
+  pcm: "Small wahala dey now. Abeg try again small time."
+  en: "I'm having a problem right now. Please try again in a few minutes."
+lang_switched:
+  yo: "Ó dáa, màá máa bá yín sọ̀rọ̀ ní Yorùbá báyìí."
+  ha: "To, zan riƙa magana da kai da Hausa yanzu."
+  ig: "Ọ dị mma, aga m na-asụrụ gị Igbo ugbu a."
+  pcm: "Correct, I go dey yarn you for Pidgin now."
+  en: "Okay, I'll speak English with you from now on."
+delete_cancelled:
+  yo: "Ó dáa, a kò pa nǹkan rẹ́."
+  ha: "To, ba mu share komai ba."
+  ig: "Ọ dị mma, anyị ehichapụghị ihe ọ bụla."
+  pcm: "Okay, we no clear anything."
+  en: "Okay, nothing was deleted."

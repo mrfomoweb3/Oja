@@ -1,0 +1,95 @@
+# Nigerian states (36 + FCT) with aliases, plus common market towns -> state.
+# Matched diacritic-insensitively. Extend via admin later.
+states:
+  Abia: [abia]
+  Adamawa: [adamawa]
+  Akwa Ibom: [akwa ibom]
+  Anambra: [anambra]
+  Bauchi: [bauchi]
+  Bayelsa: [bayelsa]
+  Benue: [benue]
+  Borno: [borno]
+  Cross River: [cross river]
+  Delta: [delta]
+  Ebonyi: [ebonyi]
+  Edo: [edo]
+  Ekiti: [ekiti, èkìtì]
+  Enugu: [enugu]
+  FCT: [fct, abuja]
+  Gombe: [gombe]
+  Imo: [imo]
+  Jigawa: [jigawa]
+  Kaduna: [kaduna]
+  Kano: [kano]
+  Katsina: [katsina]
+  Kebbi: [kebbi]
+  Kogi: [kogi]
+  Kwara: [kwara]
+  Lagos: [lagos, èkó, eko]
+  Nasarawa: [nasarawa, nassarawa]
+  Niger: [niger state, neja]
+  Ogun: [ogun state]
+  Ondo: [ondo]
+  Osun: [osun, ọ̀ṣun]
+  Oyo: [oyo, ọ̀yọ́]
+  Plateau: [plateau, jos]
+  Rivers: [rivers, port harcourt]
+  Sokoto: [sokoto]
+  Taraba: [taraba]
+  Yobe: [yobe]
+  Zamfara: [zamfara]
+towns:
+  Zaria: Kaduna
+  Kafanchan: Kaduna
+  Funtua: Katsina
+  Dawanau: Kano
+  Wudil: Kano
+  Ogbomoso: Oyo
+  Ogbómọ̀ṣọ́: Oyo
+  Ibadan: Oyo
+  Ìbàdàn: Oyo
+  Saki: Oyo
+  Iseyin: Oyo
+  Ilorin: Kwara
+  Offa: Kwara
+  Abeokuta: Ogun
+  Ijebu Ode: Ogun
+  Akure: Ondo
+  Osogbo: Osun
+  Ife: Osun
+  Ado Ekiti: Ekiti
+  Mile 12: Lagos
+  Ikorodu: Lagos
+  Nsukka: Enugu
+  Abakaliki: Ebonyi
+  Onitsha: Anambra
+  Awka: Anambra
+  Owerri: Imo
+  Umuahia: Abia
+  Aba: Abia
+  Makurdi: Benue
+  Gboko: Benue
+  Otukpo: Benue
+  Lafia: Nasarawa
+  Minna: Niger
+  Bida: Niger
+  Mokwa: Niger
+  Lokoja: Kogi
+  Maiduguri: Borno
+  Yola: Adamawa
+  Mubi: Adamawa
+  Jalingo: Taraba
+  Gusau: Zamfara
+  Birnin Kebbi: Kebbi
+  Argungu: Kebbi
+  Dutse: Jigawa
+  Hadejia: Jigawa
+  Potiskum: Yobe
+  Benin: Edo
+  Warri: Delta
+  Asaba: Delta
+  Calabar: Cross River
+  Uyo: Akwa Ibom
+  Yenagoa: Bayelsa
+  Gwagwalada: FCT
+  Bukuru: Plateau
