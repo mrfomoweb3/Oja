@@ -73,6 +73,7 @@ async def snapshot(session: AsyncSession, listing: Listing) -> dict[str, Any]:
             "state": b.state if b else None, "status": status, "raw_status": th.status,
             "best_offer_ngn": th.best_offer_ngn, "our_ask_ngn": th.last_agent_ask_ngn, "rounds": th.rounds,
             "simulated": th.is_simulated, "paused": th.agent_paused,
+            "trail": [o.amount_ngn for o in offers if o.thread_id == th.id and o.by == "counterparty"],
             "messages": [{
                 "dir": m.direction, "text": m.text_original, "lang": m.language, "at": m.created_at.isoformat(),
                 "gloss": m.gloss_en if m.direction == "in" else _gloss_out(m.act),

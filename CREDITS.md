@@ -14,9 +14,14 @@ Ojà is built on the following tools, libraries, data and AI services. All code 
 - ffmpeg (audio conversion)
 - arq (Redis job queue for timers), MIT
 - Pillow (Deal Sheet PNG/PDF), MIT-CMU (HPND)
+- Next.js, React, MIT
+- Tailwind CSS (v4), MIT
+- lucide-react icons, ISC
+- ESLint, TypeScript, pnpm
+- Noto Sans + Noto Sans Mono (Live Board and site, via `next/font`), SIL Open Font License 1.1
 - DejaVu Sans fonts (Deal Sheet; vendored in `apps/api/oja/deals/fonts/` with their licence), Bitstream Vera licence + public domain
 
 ## Platforms
 - Telegram Bot API
 
-_To be completed as components land: Mem0, Redis/Upstash, Supabase, Next.js, shadcn/ui, Tailwind, TanStack Query, Sentry, Langfuse, NBS Selected Food Price Watch data, N-ATLaS (if evaluated), Noto Sans / Inter fonts._
+_To be completed as components land: Mem0, Redis/Upstash, Supabase, Sentry, Langfuse, NBS Selected Food Price Watch data, N-ATLaS (if evaluated)._

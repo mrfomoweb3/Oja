@@ -2,7 +2,7 @@
 
 A farmer sends **one voice note** in Yoruba, Hausa, Igbo, Pidgin or English. Ojà contacts many buyers at once, negotiates with all of them in parallel in each buyer's own language, and closes the best deal within the farmer's rules.
 
-> Built for **Zura Hack: Beta Edition** (Social impact track). Status: **Day 5 of 10**. See [docs/spike.md](docs/spike.md).
+> Built for **Zura Hack: Beta Edition** (Social impact track). Status: **Day 6 of 10**. See [docs/spike.md](docs/spike.md).
 
 ## What works today
 - **Deterministic money understanding** in 5 languages (`apps/api/oja/language/numbers/`): "dubu talatin da biyu" → ₦32,000, "ẹgbẹ̀rún lọ́nà ọgbọ̀n" → ₦30,000, "puku iri atọ na abụọ" → ₦32,000, "30k" → ₦30,000, with or without diacritics. Plus speaking amounts back in native or trader style for TTS.
@@ -14,6 +14,9 @@ A farmer sends **one voice note** in Yoruba, Hausa, Igbo, Pidgin or English. Oj�
 - **Intake + read-back** (`apps/api/oja/agent/intake.py`): voice note → listing; asks for missing produce or floor; reads back (voice + text, yes/no buttons) only when confidence is low or the price looks wrong vs the market; corrections replace the draft.
 - **Outbound renderer** (`apps/api/oja/language/render.py`): agent decides *what* (canonical act), Claude decides *how* in the target language; every money amount is checked against the act, re-rendered once, then falls back to hand-written templates in all five languages.
 - **Eval harness** (`apps/api/oja/eval/run.py`, `data/eval/`): per-language accuracy for intent, commodity, quantity and exact money.
+- **Market + parallel negotiation** (`apps/api/oja/agent/negotiation.py`, `oja/market/`): buyer matching by commodity, state and reliability; one thread per buyer; counters, real-competitor nudges checked against the offers ledger; per-listing lock so there is exactly one winner.
+- **Timers, Deal Sheet, phone exchange** (`oja/agent/timers.py`, `oja/deals/`): deadline close, follow-ups, confirmation timeout → next best, no-deal choices; Deal Sheet PNG/PDF per party language; phones swapped only after a confirmed deal.
+- **Live Board + admin** (`apps/web`, `oja/api/`): a public board per listing (anonymised buyers, original text + English gloss, best-offer ribbon, decision tape, Deal Sheet without phone numbers) over REST + SSE; a recorded six-buyer replay at `/live/demo`; landing page; token-gated admin with transcripts, pause/resume, cancel and block.
 - **Postgres schema** (spec §7) with Alembic migrations and row-level security.
 - **Day 1 spike tooling**: Spitch probe, number-speech listening test, Telegram echo bot.
 
@@ -25,10 +28,15 @@ uv run pytest -q
 cp ../../.env.example ../../.env   # add keys
 createdb oja && uv run alembic upgrade head
 uv run python scripts/run_polling.py      # full bot, no public URL needed
+uv run uvicorn oja.main:app --port 8000   # API for the Live Board + admin
+
+cd ../web && pnpm install && pnpm dev     # http://localhost:3000, /live/demo, /admin
+# re-record the demo replay (real engine, simulated buyers, oja_test DB):
+# cd apps/api && DATABASE_URL=postgresql+asyncpg://localhost/oja_test uv run python scripts/record_demo_board.py
 ```
 
 ## Repo layout
-See spec §4.2. `apps/api` (FastAPI + agent), `apps/web` (Next.js live board, coming Day 6), `data/` (lexicon seeds, eval sets, demo personas), `docs/`.
+See spec §4.2. `apps/api` (FastAPI + agent), `apps/web` (Next.js Live Board, landing page, admin), `data/` (lexicon seeds, eval sets, demo personas), `docs/`.
 
 ## Licence
 MIT. Credits in [CREDITS.md](CREDITS.md).

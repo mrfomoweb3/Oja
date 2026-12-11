@@ -87,7 +87,7 @@ def start(event: InboundEvent, previous: dict[str, Any] | None = None) -> Step:
     elif event.command == "vendor":
         role = "vendor"
     lang = (previous or {}).get("lang") or "en"
-    state = {"step": "lang", "lang": lang, "intended_role": role, "data": {}, "retries": 0}
+    state: dict[str, Any] = {"step": "lang", "lang": lang, "intended_role": role, "data": {}, "retries": 0}
     return Step(state, [prompt("lang", lang)])
 
 

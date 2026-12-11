@@ -1,0 +1,5486 @@
+{
+ "simulated": true,
+ "note": "Recorded from a real engine run with simulated buyers.",
+ "frames": [
+  {
+   "label": "market opened: six buyers invited in five languages",
+   "board": {
+    "listing": {
+     "id": "6fdd8457-6d89-4557-ac3f-c06776357747",
+     "status": "active",
+     "mode": "sell",
+     "commodity": {
+      "id": "maize",
+      "en": "maize",
+      "local": "masara"
+     },
+     "quantity": 20.0,
+     "unit": {
+      "id": "bag_100kg",
+      "en": "bags",
+      "one_en": "bag",
+      "local": "buhu"
+     },
+     "location": "Zaria",
+     "state": "Kaduna",
+     "floor_ngn": 30000,
+     "target_ngn": null,
+     "opening_ask_ngn": 36000,
+     "activated_at": "2026-12-11T18:57:01.439508+00:00",
+     "deadline_at": "2026-12-11T19:00:01.439508+00:00",
+     "owner": {
+      "first_name": "Musa",
+      "lang": "ha"
+     },
+     "source": {
+      "text": "Ina da buhu ashirin na masara a Zaria. Ba zan sayar ƙasa da naira dubu talatin a buhu ba.",
+      "gloss": "I have twenty bags of maize in Zaria. I won't sell for less than thirty thousand naira a bag.",
+      "lang": "ha",
+      "has_audio": false
+     }
+    },
+    "threads": [
+     {
+      "id": "c62feb77-1167-4a32-a60b-10be50e4e7da",
+      "alias": "Buyer A",
+      "lang": "yo",
+      "state": null,
+      "status": "invited",
+      "raw_status": "invited",
+      "best_offer_ngn": null,
+      "our_ask_ngn": null,
+      "rounds": 0,
+      "simulated": true,
+      "paused": false,
+      "trail": [],
+      "messages": [
+       {
+        "dir": "out",
+        "text": "Ẹ kú àsìkò yìí. Èmi ni Ọjà, olùrànlọ́wọ́ AI tí ń bá ta àgbàdo 20 àpò ní Zaria. Kí ni iye tó dára jù tí ẹ lè san fún àpò kan?",
+        "lang": "yo",
+        "at": "2026-12-11T18:57:01.926050+00:00",
+        "gloss": "Hello. I'm Ọjà, an AI assistant helping sell 20 bags of maize in Zaria. What's your best price per bag?",
+        "voice": false
+       }
+      ]
+     },
+     {
+      "id": "9207394b-a321-4d35-a304-d6399d99b1d6",
+      "alias": "Buyer B",
+      "lang": "ig",
+      "state": null,
+      "status": "invited",
+      "raw_status": "invited",
+      "best_offer_ngn": null,
+      "our_ask_ngn": null,
+      "rounds": 0,
+      "simulated": true,
+      "paused": false,
+      "trail": [],
+      "messages": [
+       {
+        "dir": "out",
+        "text": "Ndewo. Abụ m Ọjà, onye enyemaka AI na-enyere aka ire ọka akpa 20 na Zaria. Kedu ọnụahịa kacha mma ị ga-akwụ otu akpa?",
+        "lang": "ig",
+        "at": "2026-12-11T18:57:01.933614+00:00",
+        "gloss": "Hello. I'm Ọjà, an AI assistant helping sell 20 bags of maize in Zaria. What's your best price per bag?",
+        "voice": false
+       }
+      ]
+     },
+     {
+      "id": "3750aa90-2a1b-4ecd-a310-9b5727eb2515",
+      "alias": "Buyer C",
+      "lang": "pcm",
+      "state": null,
+      "status": "invited",
+      "raw_status": "invited",
+      "best_offer_ngn": null,
+      "our_ask_ngn": null,
+      "rounds": 0,
+      "simulated": true,
+      "paused": false,
+      "trail": [],
+      "messages": [
+       {
+        "dir": "out",
+        "text": "How far. I be Ọjà, AI assistant wey dey help sell 20 bag of corn for Zaria. Wetin be your best price per bag?",
+        "lang": "pcm",
+        "at": "2026-12-11T18:57:01.940065+00:00",
+        "gloss": "Hello. I'm Ọjà, an AI assistant helping sell 20 bags of maize in Zaria. What's your best price per bag?",
+        "voice": false
+       }
+      ]
+     },
+     {
+      "id": "2ada6131-86cd-4b50-b2b7-02fa55098722",
+      "alias": "Buyer D",
+      "lang": "ha",
+      "state": null,
+      "status": "invited",
+      "raw_status": "invited",
+      "best_offer_ngn": null,
+      "our_ask_ngn": null,
+      "rounds": 0,
+      "simulated": true,
+      "paused": false,
+      "trail": [],
+      "messages": [
+       {
+        "dir": "out",
+        "text": "Sannu. Ni ne Ọjà, mataimaki na AI da ke taimaka wa sayar da masara buhu 20 a Zaria. Nawa ne mafi kyawun farashinka a kowane buhu?",
+        "lang": "ha",
+        "at": "2026-12-11T18:57:01.948277+00:00",
+        "gloss": "Hello. I'm Ọjà, an AI assistant helping sell 20 bags of maize in Zaria. What's your best price per bag?",
+        "voice": false
+       }
+      ]
+     },
+     {
+      "id": "380b9da5-4843-469f-9f84-f4bd7cbccc0e",
+      "alias": "Buyer E",
+      "lang": "en",
+      "state": null,
+      "status": "invited",
+      "raw_status": "invited",
+      "best_offer_ngn": null,
+      "our_ask_ngn": null,
+      "rounds": 0,
+      "simulated": true,
+      "paused": false,
+      "trail": [],
+      "messages": [
+       {
+        "dir": "out",
+        "text": "Hello. I'm Ọjà, an AI assistant helping sell 20 bags of maize in Zaria. What's your best price per bag?",
+        "lang": "en",
+        "at": "2026-12-11T18:57:01.955240+00:00",
+        "gloss": "Hello. I'm Ọjà, an AI assistant helping sell 20 bags of maize in Zaria. What's your best price per bag?",
+        "voice": false
+       }
+      ]
+     },
+     {
+      "id": "53d0ecf6-d5f8-47fc-9d7c-ec6d001fc8da",
+      "alias": "Buyer F",
+      "lang": "yo",
+      "state": null,
+      "status": "invited",
+      "raw_status": "invited",
+      "best_offer_ngn": null,
+      "our_ask_ngn": null,
+      "rounds": 0,
+      "simulated": true,
+      "paused": false,
+      "trail": [],
+      "messages": [
+       {
+        "dir": "out",
+        "text": "Ẹ kú àsìkò yìí. Èmi ni Ọjà, olùrànlọ́wọ́ AI tí ń bá ta àgbàdo 20 àpò ní Zaria. Kí ni iye tó dára jù tí ẹ lè san fún àpò kan?",
+        "lang": "yo",
+        "at": "2026-12-11T18:57:01.962126+00:00",
+        "gloss": "Hello. I'm Ọjà, an AI assistant helping sell 20 bags of maize in Zaria. What's your best price per bag?",
+        "voice": false
+       }
+      ]
+     }
+    ],
+    "best": null,
+    "deal": null,
+    "simulated": true,
+    "timeline": [
+     {
+      "id": 5,
+      "at": "2026-12-11T18:57:01.908239+00:00",
+      "node": "match",
+      "text": "Matched 6 buyers · opening ask ₦36,000",
+      "thread": null
+     }
+    ]
+   }
+  },
+  {
+   "label": "Igbo buyer offers ₦27,000",
+   "board": {
+    "listing": {
+     "id": "6fdd8457-6d89-4557-ac3f-c06776357747",
+     "status": "active",
+     "mode": "sell",
+     "commodity": {
+      "id": "maize",
+      "en": "maize",
+      "local": "masara"
+     },
+     "quantity": 20.0,
+     "unit": {
+      "id": "bag_100kg",
+      "en": "bags",
+      "one_en": "bag",
+      "local": "buhu"
+     },
+     "location": "Zaria",
+     "state": "Kaduna",
+     "floor_ngn": 30000,
+     "target_ngn": null,
+     "opening_ask_ngn": 36000,
+     "activated_at": "2026-12-11T18:57:01.439508+00:00",
+     "deadline_at": "2026-12-11T19:00:01.439508+00:00",
+     "owner": {
+      "first_name": "Musa",
+      "lang": "ha"
+     },
+     "source": {
+      "text": "Ina da buhu ashirin na masara a Zaria. Ba zan sayar ƙasa da naira dubu talatin a buhu ba.",
+      "gloss": "I have twenty bags of maize in Zaria. I won't sell for less than thirty thousand naira a bag.",
+      "lang": "ha",
+      "has_audio": false
+     }
+    },
+    "threads": [
+     {
+      "id": "c62feb77-1167-4a32-a60b-10be50e4e7da",
+      "alias": "Buyer A",
+      "lang": "yo",
+      "state": null,
+      "status": "invited",
+      "raw_status": "invited",
+      "best_offer_ngn": null,
+      "our_ask_ngn": null,
+      "rounds": 0,
+      "simulated": true,
+      "paused": false,
+      "trail": [],
+      "messages": [
+       {
+        "dir": "out",
+        "text": "Ẹ kú àsìkò yìí. Èmi ni Ọjà, olùrànlọ́wọ́ AI tí ń bá ta àgbàdo 20 àpò ní Zaria. Kí ni iye tó dára jù tí ẹ lè san fún àpò kan?",
+        "lang": "yo",
+        "at": "2026-12-11T18:57:01.926050+00:00",
+        "gloss": "Hello. I'm Ọjà, an AI assistant helping sell 20 bags of maize in Zaria. What's your best price per bag?",
+        "voice": false
+       }
+      ]
+     },
+     {
+      "id": "9207394b-a321-4d35-a304-d6399d99b1d6",
+      "alias": "Buyer B",
+      "lang": "ig",
+      "state": null,
+      "status": "best",
+      "raw_status": "countered",
+      "best_offer_ngn": 27000,
+      "our_ask_ngn": 36000,
+      "rounds": 1,
+      "simulated": true,
+      "paused": false,
+      "trail": [
+       27000
+      ],
+      "messages": [
+       {
+        "dir": "out",
+        "text": "Ndewo. Abụ m Ọjà, onye enyemaka AI na-enyere aka ire ọka akpa 20 na Zaria. Kedu ọnụahịa kacha mma ị ga-akwụ otu akpa?",
+        "lang": "ig",
+        "at": "2026-12-11T18:57:01.933614+00:00",
+        "gloss": "Hello. I'm Ọjà, an AI assistant helping sell 20 bags of maize in Zaria. What's your best price per bag?",
+        "voice": false
+       },
+       {
+        "dir": "in",
+        "text": "Enwere m ike ịkwụ ₦27,000 otu akpa.",
+        "lang": "ig",
+        "at": "2026-12-11T18:57:02.005473+00:00",
+        "gloss": "I can pay ₦27,000 a bag.",
+        "voice": false
+       },
+       {
+        "dir": "out",
+        "text": "Daalụ. Anyị nwere ike ịnabata ₦36,000 otu akpa.",
+        "lang": "ig",
+        "at": "2026-12-11T18:57:02.047255+00:00",
+        "gloss": "Thank you. We can do ₦36,000 per bag.",
+        "voice": false
+       }
+      ]
+     },
+     {
+      "id": "3750aa90-2a1b-4ecd-a310-9b5727eb2515",
+      "alias": "Buyer C",
+      "lang": "pcm",
+      "state": null,
+      "status": "invited",
+      "raw_status": "invited",
+      "best_offer_ngn": null,
+      "our_ask_ngn": null,
+      "rounds": 0,
+      "simulated": true,
+      "paused": false,
+      "trail": [],
+      "messages": [
+       {
+        "dir": "out",
+        "text": "How far. I be Ọjà, AI assistant wey dey help sell 20 bag of corn for Zaria. Wetin be your best price per bag?",
+        "lang": "pcm",
+        "at": "2026-12-11T18:57:01.940065+00:00",
+        "gloss": "Hello. I'm Ọjà, an AI assistant helping sell 20 bags of maize in Zaria. What's your best price per bag?",
+        "voice": false
+       }
+      ]
+     },
+     {
+      "id": "2ada6131-86cd-4b50-b2b7-02fa55098722",
+      "alias": "Buyer D",
+      "lang": "ha",
+      "state": null,
+      "status": "invited",
+      "raw_status": "invited",
+      "best_offer_ngn": null,
+      "our_ask_ngn": null,
+      "rounds": 0,
+      "simulated": true,
+      "paused": false,
+      "trail": [],
+      "messages": [
+       {
+        "dir": "out",
+        "text": "Sannu. Ni ne Ọjà, mataimaki na AI da ke taimaka wa sayar da masara buhu 20 a Zaria. Nawa ne mafi kyawun farashinka a kowane buhu?",
+        "lang": "ha",
+        "at": "2026-12-11T18:57:01.948277+00:00",
+        "gloss": "Hello. I'm Ọjà, an AI assistant helping sell 20 bags of maize in Zaria. What's your best price per bag?",
+        "voice": false
+       }
+      ]
+     },
+     {
+      "id": "380b9da5-4843-469f-9f84-f4bd7cbccc0e",
+      "alias": "Buyer E",
+      "lang": "en",
+      "state": null,
+      "status": "invited",
+      "raw_status": "invited",
+      "best_offer_ngn": null,
+      "our_ask_ngn": null,
+      "rounds": 0,
+      "simulated": true,
+      "paused": false,
+      "trail": [],
+      "messages": [
+       {
+        "dir": "out",
+        "text": "Hello. I'm Ọjà, an AI assistant helping sell 20 bags of maize in Zaria. What's your best price per bag?",
+        "lang": "en",
+        "at": "2026-12-11T18:57:01.955240+00:00",
+        "gloss": "Hello. I'm Ọjà, an AI assistant helping sell 20 bags of maize in Zaria. What's your best price per bag?",
+        "voice": false
+       }
+      ]
+     },
+     {
+      "id": "53d0ecf6-d5f8-47fc-9d7c-ec6d001fc8da",
+      "alias": "Buyer F",
+      "lang": "yo",
+      "state": null,
+      "status": "invited",
+      "raw_status": "invited",
+      "best_offer_ngn": null,
+      "our_ask_ngn": null,
+      "rounds": 0,
+      "simulated": true,
+      "paused": false,
+      "trail": [],
+      "messages": [
+       {
+        "dir": "out",
+        "text": "Ẹ kú àsìkò yìí. Èmi ni Ọjà, olùrànlọ́wọ́ AI tí ń bá ta àgbàdo 20 àpò ní Zaria. Kí ni iye tó dára jù tí ẹ lè san fún àpò kan?",
+        "lang": "yo",
+        "at": "2026-12-11T18:57:01.962126+00:00",
+        "gloss": "Hello. I'm Ọjà, an AI assistant helping sell 20 bags of maize in Zaria. What's your best price per bag?",
+        "voice": false
+       }
+      ]
+     }
+    ],
+    "best": {
+     "thread_id": "9207394b-a321-4d35-a304-d6399d99b1d6",
+     "alias": "Buyer B",
+     "amount_ngn": 27000,
+     "vs_floor_pct": -10.0,
+     "first_offer_ngn": 27000,
+     "uplift_pct": 0.0
+    },
+    "deal": null,
+    "simulated": true,
+    "timeline": [
+     {
+      "id": 5,
+      "at": "2026-12-11T18:57:01.908239+00:00",
+      "node": "match",
+      "text": "Matched 6 buyers · opening ask ₦36,000",
+      "thread": null
+     },
+     {
+      "id": 13,
+      "at": "2026-12-11T18:57:02.016408+00:00",
+      "node": "offer_recorded",
+      "text": "Buyer B offered ₦27,000",
+      "thread": "Buyer B"
+     },
+     {
+      "id": 15,
+      "at": "2026-12-11T18:57:02.041582+00:00",
+      "node": "strategy",
+      "text": "Countered Buyer B at ₦36,000",
+      "thread": "Buyer B"
+     }
+    ]
+   }
+  },
+  {
+   "label": "Hausa buyer quotes ₦560,000 for the lot",
+   "board": {
+    "listing": {
+     "id": "6fdd8457-6d89-4557-ac3f-c06776357747",
+     "status": "active",
+     "mode": "sell",
+     "commodity": {
+      "id": "maize",
+      "en": "maize",
+      "local": "masara"
+     },
+     "quantity": 20.0,
+     "unit": {
+      "id": "bag_100kg",
+      "en": "bags",
+      "one_en": "bag",
+      "local": "buhu"
+     },
+     "location": "Zaria",
+     "state": "Kaduna",
+     "floor_ngn": 30000,
+     "target_ngn": null,
+     "opening_ask_ngn": 36000,
+     "activated_at": "2026-12-11T18:57:01.439508+00:00",
+     "deadline_at": "2026-12-11T19:00:01.439508+00:00",
+     "owner": {
+      "first_name": "Musa",
+      "lang": "ha"
+     },
+     "source": {
+      "text": "Ina da buhu ashirin na masara a Zaria. Ba zan sayar ƙasa da naira dubu talatin a buhu ba.",
+      "gloss": "I have twenty bags of maize in Zaria. I won't sell for less than thirty thousand naira a bag.",
+      "lang": "ha",
+      "has_audio": false
+     }
+    },
+    "threads": [
+     {
+      "id": "c62feb77-1167-4a32-a60b-10be50e4e7da",
+      "alias": "Buyer A",
+      "lang": "yo",
+      "state": null,
+      "status": "invited",
+      "raw_status": "invited",
+      "best_offer_ngn": null,
+      "our_ask_ngn": null,
+      "rounds": 0,
+      "simulated": true,
+      "paused": false,
+      "trail": [],
+      "messages": [
+       {
+        "dir": "out",
+        "text": "Ẹ kú àsìkò yìí. Èmi ni Ọjà, olùrànlọ́wọ́ AI tí ń bá ta àgbàdo 20 àpò ní Zaria. Kí ni iye tó dára jù tí ẹ lè san fún àpò kan?",
+        "lang": "yo",
+        "at": "2026-12-11T18:57:01.926050+00:00",
+        "gloss": "Hello. I'm Ọjà, an AI assistant helping sell 20 bags of maize in Zaria. What's your best price per bag?",
+        "voice": false
+       }
+      ]
+     },
+     {
+      "id": "9207394b-a321-4d35-a304-d6399d99b1d6",
+      "alias": "Buyer B",
+      "lang": "ig",
+      "state": null,
+      "status": "countered",
+      "raw_status": "countered",
+      "best_offer_ngn": 27000,
+      "our_ask_ngn": 36000,
+      "rounds": 1,
+      "simulated": true,
+      "paused": false,
+      "trail": [
+       27000
+      ],
+      "messages": [
+       {
+        "dir": "out",
+        "text": "Ndewo. Abụ m Ọjà, onye enyemaka AI na-enyere aka ire ọka akpa 20 na Zaria. Kedu ọnụahịa kacha mma ị ga-akwụ otu akpa?",
+        "lang": "ig",
+        "at": "2026-12-11T18:57:01.933614+00:00",
+        "gloss": "Hello. I'm Ọjà, an AI assistant helping sell 20 bags of maize in Zaria. What's your best price per bag?",
+        "voice": false
+       },
+       {
+        "dir": "in",
+        "text": "Enwere m ike ịkwụ ₦27,000 otu akpa.",
+        "lang": "ig",
+        "at": "2026-12-11T18:57:02.005473+00:00",
+        "gloss": "I can pay ₦27,000 a bag.",
+        "voice": false
+       },
+       {
+        "dir": "out",
+        "text": "Daalụ. Anyị nwere ike ịnabata ₦36,000 otu akpa.",
+        "lang": "ig",
+        "at": "2026-12-11T18:57:02.047255+00:00",
+        "gloss": "Thank you. We can do ₦36,000 per bag.",
+        "voice": false
+       }
+      ]
+     },
+     {
+      "id": "3750aa90-2a1b-4ecd-a310-9b5727eb2515",
+      "alias": "Buyer C",
+      "lang": "pcm",
+      "state": null,
+      "status": "invited",
+      "raw_status": "invited",
+      "best_offer_ngn": null,
+      "our_ask_ngn": null,
+      "rounds": 0,
+      "simulated": true,
+      "paused": false,
+      "trail": [],
+      "messages": [
+       {
+        "dir": "out",
+        "text": "How far. I be Ọjà, AI assistant wey dey help sell 20 bag of corn for Zaria. Wetin be your best price per bag?",
+        "lang": "pcm",
+        "at": "2026-12-11T18:57:01.940065+00:00",
+        "gloss": "Hello. I'm Ọjà, an AI assistant helping sell 20 bags of maize in Zaria. What's your best price per bag?",
+        "voice": false
+       }
+      ]
+     },
+     {
+      "id": "2ada6131-86cd-4b50-b2b7-02fa55098722",
+      "alias": "Buyer D",
+      "lang": "ha",
+      "state": null,
+      "status": "best",
+      "raw_status": "countered",
+      "best_offer_ngn": 28000,
+      "our_ask_ngn": 36000,
+      "rounds": 1,
+      "simulated": true,
+      "paused": false,
+      "trail": [
+       28000
+      ],
+      "messages": [
+       {
+        "dir": "out",
+        "text": "Sannu. Ni ne Ọjà, mataimaki na AI da ke taimaka wa sayar da masara buhu 20 a Zaria. Nawa ne mafi kyawun farashinka a kowane buhu?",
+        "lang": "ha",
+        "at": "2026-12-11T18:57:01.948277+00:00",
+        "gloss": "Hello. I'm Ọjà, an AI assistant helping sell 20 bags of maize in Zaria. What's your best price per bag?",
+        "voice": false
+       },
+       {
+        "dir": "in",
+        "text": "Zan biya ₦560,000 duka buhunan.",
+        "lang": "ha",
+        "at": "2026-12-11T18:57:02.068547+00:00",
+        "gloss": "I'll pay ₦560,000 for all the bags.",
+        "voice": false
+       },
+       {
+        "dir": "out",
+        "text": "Na gode. Za mu iya karɓar ₦36,000 a kowane buhu.",
+        "lang": "ha",
+        "at": "2026-12-11T18:57:02.092636+00:00",
+        "gloss": "Thank you. We can do ₦36,000 per bag.",
+        "voice": false
+       }
+      ]
+     },
+     {
+      "id": "380b9da5-4843-469f-9f84-f4bd7cbccc0e",
+      "alias": "Buyer E",
+      "lang": "en",
+      "state": null,
+      "status": "invited",
+      "raw_status": "invited",
+      "best_offer_ngn": null,
+      "our_ask_ngn": null,
+      "rounds": 0,
+      "simulated": true,
+      "paused": false,
+      "trail": [],
+      "messages": [
+       {
+        "dir": "out",
+        "text": "Hello. I'm Ọjà, an AI assistant helping sell 20 bags of maize in Zaria. What's your best price per bag?",
+        "lang": "en",
+        "at": "2026-12-11T18:57:01.955240+00:00",
+        "gloss": "Hello. I'm Ọjà, an AI assistant helping sell 20 bags of maize in Zaria. What's your best price per bag?",
+        "voice": false
+       }
+      ]
+     },
+     {
+      "id": "53d0ecf6-d5f8-47fc-9d7c-ec6d001fc8da",
+      "alias": "Buyer F",
+      "lang": "yo",
+      "state": null,
+      "status": "invited",
+      "raw_status": "invited",
+      "best_offer_ngn": null,
+      "our_ask_ngn": null,
+      "rounds": 0,
+      "simulated": true,
+      "paused": false,
+      "trail": [],
+      "messages": [
+       {
+        "dir": "out",
+        "text": "Ẹ kú àsìkò yìí. Èmi ni Ọjà, olùrànlọ́wọ́ AI tí ń bá ta àgbàdo 20 àpò ní Zaria. Kí ni iye tó dára jù tí ẹ lè san fún àpò kan?",
+        "lang": "yo",
+        "at": "2026-12-11T18:57:01.962126+00:00",
+        "gloss": "Hello. I'm Ọjà, an AI assistant helping sell 20 bags of maize in Zaria. What's your best price per bag?",
+        "voice": false
+       }
+      ]
+     }
+    ],
+    "best": {
+     "thread_id": "2ada6131-86cd-4b50-b2b7-02fa55098722",
+     "alias": "Buyer D",
+     "amount_ngn": 28000,
+     "vs_floor_pct": -6.7,
+     "first_offer_ngn": 27000,
+     "uplift_pct": 3.7
+    },
+    "deal": null,
+    "simulated": true,
+    "timeline": [
+     {
+      "id": 5,
+      "at": "2026-12-11T18:57:01.908239+00:00",
+      "node": "match",
+      "text": "Matched 6 buyers · opening ask ₦36,000",
+      "thread": null
+     },
+     {
+      "id": 13,
+      "at": "2026-12-11T18:57:02.016408+00:00",
+      "node": "offer_recorded",
+      "text": "Buyer B offered ₦27,000",
+      "thread": "Buyer B"
+     },
+     {
+      "id": 15,
+      "at": "2026-12-11T18:57:02.041582+00:00",
+      "node": "strategy",
+      "text": "Countered Buyer B at ₦36,000",
+      "thread": "Buyer B"
+     },
+     {
+      "id": 18,
+      "at": "2026-12-11T18:57:02.074732+00:00",
+      "node": "offer_recorded",
+      "text": "Buyer D offered ₦28,000 (converted from total)",
+      "thread": "Buyer D"
+     },
+     {
+      "id": 20,
+      "at": "2026-12-11T18:57:02.089308+00:00",
+      "node": "strategy",
+      "text": "Countered Buyer D at ₦36,000",
+      "thread": "Buyer D"
+     }
+    ]
+   }
+  },
+  {
+   "label": "Yoruba buyer offers ₦28,500",
+   "board": {
+    "listing": {
+     "id": "6fdd8457-6d89-4557-ac3f-c06776357747",
+     "status": "active",
+     "mode": "sell",
+     "commodity": {
+      "id": "maize",
+      "en": "maize",
+      "local": "masara"
+     },
+     "quantity": 20.0,
+     "unit": {
+      "id": "bag_100kg",
+      "en": "bags",
+      "one_en": "bag",
+      "local": "buhu"
+     },
+     "location": "Zaria",
+     "state": "Kaduna",
+     "floor_ngn": 30000,
+     "target_ngn": null,
+     "opening_ask_ngn": 36000,
+     "activated_at": "2026-12-11T18:57:01.439508+00:00",
+     "deadline_at": "2026-12-11T19:00:01.439508+00:00",
+     "owner": {
+      "first_name": "Musa",
+      "lang": "ha"
+     },
+     "source": {
+      "text": "Ina da buhu ashirin na masara a Zaria. Ba zan sayar ƙasa da naira dubu talatin a buhu ba.",
+      "gloss": "I have twenty bags of maize in Zaria. I won't sell for less than thirty thousand naira a bag.",
+      "lang": "ha",
+      "has_audio": false
+     }
+    },
+    "threads": [
+     {
+      "id": "c62feb77-1167-4a32-a60b-10be50e4e7da",
+      "alias": "Buyer A",
+      "lang": "yo",
+      "state": null,
+      "status": "best",
+      "raw_status": "countered",
+      "best_offer_ngn": 28500,
+      "our_ask_ngn": 36000,
+      "rounds": 1,
+      "simulated": true,
+      "paused": false,
+      "trail": [
+       28500
+      ],
+      "messages": [
+       {
+        "dir": "out",
+        "text": "Ẹ kú àsìkò yìí. Èmi ni Ọjà, olùrànlọ́wọ́ AI tí ń bá ta àgbàdo 20 àpò ní Zaria. Kí ni iye tó dára jù tí ẹ lè san fún àpò kan?",
+        "lang": "yo",
+        "at": "2026-12-11T18:57:01.926050+00:00",
+        "gloss": "Hello. I'm Ọjà, an AI assistant helping sell 20 bags of maize in Zaria. What's your best price per bag?",
+        "voice": false
+       },
+       {
+        "dir": "in",
+        "text": "Màá san ₦28,500 fún àpò kan.",
+        "lang": "yo",
+        "at": "2026-12-11T18:57:02.113246+00:00",
+        "gloss": "I'll pay ₦28,500 a bag.",
+        "voice": false
+       },
+       {
+        "dir": "out",
+        "text": "Ẹ ṣé. A lè gbà ₦36,000 fún àpò kan.",
+        "lang": "yo",
+        "at": "2026-12-11T18:57:02.139100+00:00",
+        "gloss": "Thank you. We can do ₦36,000 per bag.",
+        "voice": false
+       }
+      ]
+     },
+     {
+      "id": "9207394b-a321-4d35-a304-d6399d99b1d6",
+      "alias": "Buyer B",
+      "lang": "ig",
+      "state": null,
+      "status": "countered",
+      "raw_status": "countered",
+      "best_offer_ngn": 27000,
+      "our_ask_ngn": 36000,
+      "rounds": 1,
+      "simulated": true,
+      "paused": false,
+      "trail": [
+       27000
+      ],
+      "messages": [
+       {
+        "dir": "out",
+        "text": "Ndewo. Abụ m Ọjà, onye enyemaka AI na-enyere aka ire ọka akpa 20 na Zaria. Kedu ọnụahịa kacha mma ị ga-akwụ otu akpa?",
+        "lang": "ig",
+        "at": "2026-12-11T18:57:01.933614+00:00",
+        "gloss": "Hello. I'm Ọjà, an AI assistant helping sell 20 bags of maize in Zaria. What's your best price per bag?",
+        "voice": false
+       },
+       {
+        "dir": "in",
+        "text": "Enwere m ike ịkwụ ₦27,000 otu akpa.",
+        "lang": "ig",
+        "at": "2026-12-11T18:57:02.005473+00:00",
+        "gloss": "I can pay ₦27,000 a bag.",
+        "voice": false
+       },
+       {
+        "dir": "out",
+        "text": "Daalụ. Anyị nwere ike ịnabata ₦36,000 otu akpa.",
+        "lang": "ig",
+        "at": "2026-12-11T18:57:02.047255+00:00",
+        "gloss": "Thank you. We can do ₦36,000 per bag.",
+        "voice": false
+       }
+      ]
+     },
+     {
+      "id": "3750aa90-2a1b-4ecd-a310-9b5727eb2515",
+      "alias": "Buyer C",
+      "lang": "pcm",
+      "state": null,
+      "status": "invited",
+      "raw_status": "invited",
+      "best_offer_ngn": null,
+      "our_ask_ngn": null,
+      "rounds": 0,
+      "simulated": true,
+      "paused": false,
+      "trail": [],
+      "messages": [
+       {
+        "dir": "out",
+        "text": "How far. I be Ọjà, AI assistant wey dey help sell 20 bag of corn for Zaria. Wetin be your best price per bag?",
+        "lang": "pcm",
+        "at": "2026-12-11T18:57:01.940065+00:00",
+        "gloss": "Hello. I'm Ọjà, an AI assistant helping sell 20 bags of maize in Zaria. What's your best price per bag?",
+        "voice": false
+       }
+      ]
+     },
+     {
+      "id": "2ada6131-86cd-4b50-b2b7-02fa55098722",
+      "alias": "Buyer D",
+      "lang": "ha",
+      "state": null,
+      "status": "countered",
+      "raw_status": "countered",
+      "best_offer_ngn": 28000,
+      "our_ask_ngn": 36000,
+      "rounds": 1,
+      "simulated": true,
+      "paused": false,
+      "trail": [
+       28000
+      ],
+      "messages": [
+       {
+        "dir": "out",
+        "text": "Sannu. Ni ne Ọjà, mataimaki na AI da ke taimaka wa sayar da masara buhu 20 a Zaria. Nawa ne mafi kyawun farashinka a kowane buhu?",
+        "lang": "ha",
+        "at": "2026-12-11T18:57:01.948277+00:00",
+        "gloss": "Hello. I'm Ọjà, an AI assistant helping sell 20 bags of maize in Zaria. What's your best price per bag?",
+        "voice": false
+       },
+       {
+        "dir": "in",
+        "text": "Zan biya ₦560,000 duka buhunan.",
+        "lang": "ha",
+        "at": "2026-12-11T18:57:02.068547+00:00",
+        "gloss": "I'll pay ₦560,000 for all the bags.",
+        "voice": false
+       },
+       {
+        "dir": "out",
+        "text": "Na gode. Za mu iya karɓar ₦36,000 a kowane buhu.",
+        "lang": "ha",
+        "at": "2026-12-11T18:57:02.092636+00:00",
+        "gloss": "Thank you. We can do ₦36,000 per bag.",
+        "voice": false
+       }
+      ]
+     },
+     {
+      "id": "380b9da5-4843-469f-9f84-f4bd7cbccc0e",
+      "alias": "Buyer E",
+      "lang": "en",
+      "state": null,
+      "status": "invited",
+      "raw_status": "invited",
+      "best_offer_ngn": null,
+      "our_ask_ngn": null,
+      "rounds": 0,
+      "simulated": true,
+      "paused": false,
+      "trail": [],
+      "messages": [
+       {
+        "dir": "out",
+        "text": "Hello. I'm Ọjà, an AI assistant helping sell 20 bags of maize in Zaria. What's your best price per bag?",
+        "lang": "en",
+        "at": "2026-12-11T18:57:01.955240+00:00",
+        "gloss": "Hello. I'm Ọjà, an AI assistant helping sell 20 bags of maize in Zaria. What's your best price per bag?",
+        "voice": false
+       }
+      ]
+     },
+     {
+      "id": "53d0ecf6-d5f8-47fc-9d7c-ec6d001fc8da",
+      "alias": "Buyer F",
+      "lang": "yo",
+      "state": null,
+      "status": "invited",
+      "raw_status": "invited",
+      "best_offer_ngn": null,
+      "our_ask_ngn": null,
+      "rounds": 0,
+      "simulated": true,
+      "paused": false,
+      "trail": [],
+      "messages": [
+       {
+        "dir": "out",
+        "text": "Ẹ kú àsìkò yìí. Èmi ni Ọjà, olùrànlọ́wọ́ AI tí ń bá ta àgbàdo 20 àpò ní Zaria. Kí ni iye tó dára jù tí ẹ lè san fún àpò kan?",
+        "lang": "yo",
+        "at": "2026-12-11T18:57:01.962126+00:00",
+        "gloss": "Hello. I'm Ọjà, an AI assistant helping sell 20 bags of maize in Zaria. What's your best price per bag?",
+        "voice": false
+       }
+      ]
+     }
+    ],
+    "best": {
+     "thread_id": "c62feb77-1167-4a32-a60b-10be50e4e7da",
+     "alias": "Buyer A",
+     "amount_ngn": 28500,
+     "vs_floor_pct": -5.0,
+     "first_offer_ngn": 27000,
+     "uplift_pct": 5.6
+    },
+    "deal": null,
+    "simulated": true,
+    "timeline": [
+     {
+      "id": 5,
+      "at": "2026-12-11T18:57:01.908239+00:00",
+      "node": "match",
+      "text": "Matched 6 buyers · opening ask ₦36,000",
+      "thread": null
+     },
+     {
+      "id": 13,
+      "at": "2026-12-11T18:57:02.016408+00:00",
+      "node": "offer_recorded",
+      "text": "Buyer B offered ₦27,000",
+      "thread": "Buyer B"
+     },
+     {
+      "id": 15,
+      "at": "2026-12-11T18:57:02.041582+00:00",
+      "node": "strategy",
+      "text": "Countered Buyer B at ₦36,000",
+      "thread": "Buyer B"
+     },
+     {
+      "id": 18,
+      "at": "2026-12-11T18:57:02.074732+00:00",
+      "node": "offer_recorded",
+      "text": "Buyer D offered ₦28,000 (converted from total)",
+      "thread": "Buyer D"
+     },
+     {
+      "id": 20,
+      "at": "2026-12-11T18:57:02.089308+00:00",
+      "node": "strategy",
+      "text": "Countered Buyer D at ₦36,000",
+      "thread": "Buyer D"
+     },
+     {
+      "id": 23,
+      "at": "2026-12-11T18:57:02.118588+00:00",
+      "node": "offer_recorded",
+      "text": "Buyer A offered ₦28,500",
+      "thread": "Buyer A"
+     },
+     {
+      "id": 25,
+      "at": "2026-12-11T18:57:02.134311+00:00",
+      "node": "strategy",
+      "text": "Countered Buyer A at ₦36,000",
+      "thread": "Buyer A"
+     }
+    ]
+   }
+  },
+  {
+   "label": "English buyer says stop",
+   "board": {
+    "listing": {
+     "id": "6fdd8457-6d89-4557-ac3f-c06776357747",
+     "status": "active",
+     "mode": "sell",
+     "commodity": {
+      "id": "maize",
+      "en": "maize",
+      "local": "masara"
+     },
+     "quantity": 20.0,
+     "unit": {
+      "id": "bag_100kg",
+      "en": "bags",
+      "one_en": "bag",
+      "local": "buhu"
+     },
+     "location": "Zaria",
+     "state": "Kaduna",
+     "floor_ngn": 30000,
+     "target_ngn": null,
+     "opening_ask_ngn": 36000,
+     "activated_at": "2026-12-11T18:57:01.439508+00:00",
+     "deadline_at": "2026-12-11T19:00:01.439508+00:00",
+     "owner": {
+      "first_name": "Musa",
+      "lang": "ha"
+     },
+     "source": {
+      "text": "Ina da buhu ashirin na masara a Zaria. Ba zan sayar ƙasa da naira dubu talatin a buhu ba.",
+      "gloss": "I have twenty bags of maize in Zaria. I won't sell for less than thirty thousand naira a bag.",
+      "lang": "ha",
+      "has_audio": false
+     }
+    },
+    "threads": [
+     {
+      "id": "c62feb77-1167-4a32-a60b-10be50e4e7da",
+      "alias": "Buyer A",
+      "lang": "yo",
+      "state": null,
+      "status": "best",
+      "raw_status": "countered",
+      "best_offer_ngn": 28500,
+      "our_ask_ngn": 36000,
+      "rounds": 1,
+      "simulated": true,
+      "paused": false,
+      "trail": [
+       28500
+      ],
+      "messages": [
+       {
+        "dir": "out",
+        "text": "Ẹ kú àsìkò yìí. Èmi ni Ọjà, olùrànlọ́wọ́ AI tí ń bá ta àgbàdo 20 àpò ní Zaria. Kí ni iye tó dára jù tí ẹ lè san fún àpò kan?",
+        "lang": "yo",
+        "at": "2026-12-11T18:57:01.926050+00:00",
+        "gloss": "Hello. I'm Ọjà, an AI assistant helping sell 20 bags of maize in Zaria. What's your best price per bag?",
+        "voice": false
+       },
+       {
+        "dir": "in",
+        "text": "Màá san ₦28,500 fún àpò kan.",
+        "lang": "yo",
+        "at": "2026-12-11T18:57:02.113246+00:00",
+        "gloss": "I'll pay ₦28,500 a bag.",
+        "voice": false
+       },
+       {
+        "dir": "out",
+        "text": "Ẹ ṣé. A lè gbà ₦36,000 fún àpò kan.",
+        "lang": "yo",
+        "at": "2026-12-11T18:57:02.139100+00:00",
+        "gloss": "Thank you. We can do ₦36,000 per bag.",
+        "voice": false
+       }
+      ]
+     },
+     {
+      "id": "9207394b-a321-4d35-a304-d6399d99b1d6",
+      "alias": "Buyer B",
+      "lang": "ig",
+      "state": null,
+      "status": "countered",
+      "raw_status": "countered",
+      "best_offer_ngn": 27000,
+      "our_ask_ngn": 36000,
+      "rounds": 1,
+      "simulated": true,
+      "paused": false,
+      "trail": [
+       27000
+      ],
+      "messages": [
+       {
+        "dir": "out",
+        "text": "Ndewo. Abụ m Ọjà, onye enyemaka AI na-enyere aka ire ọka akpa 20 na Zaria. Kedu ọnụahịa kacha mma ị ga-akwụ otu akpa?",
+        "lang": "ig",
+        "at": "2026-12-11T18:57:01.933614+00:00",
+        "gloss": "Hello. I'm Ọjà, an AI assistant helping sell 20 bags of maize in Zaria. What's your best price per bag?",
+        "voice": false
+       },
+       {
+        "dir": "in",
+        "text": "Enwere m ike ịkwụ ₦27,000 otu akpa.",
+        "lang": "ig",
+        "at": "2026-12-11T18:57:02.005473+00:00",
+        "gloss": "I can pay ₦27,000 a bag.",
+        "voice": false
+       },
+       {
+        "dir": "out",
+        "text": "Daalụ. Anyị nwere ike ịnabata ₦36,000 otu akpa.",
+        "lang": "ig",
+        "at": "2026-12-11T18:57:02.047255+00:00",
+        "gloss": "Thank you. We can do ₦36,000 per bag.",
+        "voice": false
+       }
+      ]
+     },
+     {
+      "id": "3750aa90-2a1b-4ecd-a310-9b5727eb2515",
+      "alias": "Buyer C",
+      "lang": "pcm",
+      "state": null,
+      "status": "invited",
+      "raw_status": "invited",
+      "best_offer_ngn": null,
+      "our_ask_ngn": null,
+      "rounds": 0,
+      "simulated": true,
+      "paused": false,
+      "trail": [],
+      "messages": [
+       {
+        "dir": "out",
+        "text": "How far. I be Ọjà, AI assistant wey dey help sell 20 bag of corn for Zaria. Wetin be your best price per bag?",
+        "lang": "pcm",
+        "at": "2026-12-11T18:57:01.940065+00:00",
+        "gloss": "Hello. I'm Ọjà, an AI assistant helping sell 20 bags of maize in Zaria. What's your best price per bag?",
+        "voice": false
+       }
+      ]
+     },
+     {
+      "id": "2ada6131-86cd-4b50-b2b7-02fa55098722",
+      "alias": "Buyer D",
+      "lang": "ha",
+      "state": null,
+      "status": "countered",
+      "raw_status": "countered",
+      "best_offer_ngn": 28000,
+      "our_ask_ngn": 36000,
+      "rounds": 1,
+      "simulated": true,
+      "paused": false,
+      "trail": [
+       28000
+      ],
+      "messages": [
+       {
+        "dir": "out",
+        "text": "Sannu. Ni ne Ọjà, mataimaki na AI da ke taimaka wa sayar da masara buhu 20 a Zaria. Nawa ne mafi kyawun farashinka a kowane buhu?",
+        "lang": "ha",
+        "at": "2026-12-11T18:57:01.948277+00:00",
+        "gloss": "Hello. I'm Ọjà, an AI assistant helping sell 20 bags of maize in Zaria. What's your best price per bag?",
+        "voice": false
+       },
+       {
+        "dir": "in",
+        "text": "Zan biya ₦560,000 duka buhunan.",
+        "lang": "ha",
+        "at": "2026-12-11T18:57:02.068547+00:00",
+        "gloss": "I'll pay ₦560,000 for all the bags.",
+        "voice": false
+       },
+       {
+        "dir": "out",
+        "text": "Na gode. Za mu iya karɓar ₦36,000 a kowane buhu.",
+        "lang": "ha",
+        "at": "2026-12-11T18:57:02.092636+00:00",
+        "gloss": "Thank you. We can do ₦36,000 per bag.",
+        "voice": false
+       }
+      ]
+     },
+     {
+      "id": "380b9da5-4843-469f-9f84-f4bd7cbccc0e",
+      "alias": "Buyer E",
+      "lang": "en",
+      "state": null,
+      "status": "declined",
+      "raw_status": "declined",
+      "best_offer_ngn": null,
+      "our_ask_ngn": null,
+      "rounds": 0,
+      "simulated": true,
+      "paused": false,
+      "trail": [],
+      "messages": [
+       {
+        "dir": "out",
+        "text": "Hello. I'm Ọjà, an AI assistant helping sell 20 bags of maize in Zaria. What's your best price per bag?",
+        "lang": "en",
+        "at": "2026-12-11T18:57:01.955240+00:00",
+        "gloss": "Hello. I'm Ọjà, an AI assistant helping sell 20 bags of maize in Zaria. What's your best price per bag?",
+        "voice": false
+       },
+       {
+        "dir": "in",
+        "text": "stop",
+        "lang": "en",
+        "at": "2026-12-11T18:57:02.161664+00:00",
+        "gloss": "stop",
+        "voice": false
+       }
+      ]
+     },
+     {
+      "id": "53d0ecf6-d5f8-47fc-9d7c-ec6d001fc8da",
+      "alias": "Buyer F",
+      "lang": "yo",
+      "state": null,
+      "status": "invited",
+      "raw_status": "invited",
+      "best_offer_ngn": null,
+      "our_ask_ngn": null,
+      "rounds": 0,
+      "simulated": true,
+      "paused": false,
+      "trail": [],
+      "messages": [
+       {
+        "dir": "out",
+        "text": "Ẹ kú àsìkò yìí. Èmi ni Ọjà, olùrànlọ́wọ́ AI tí ń bá ta àgbàdo 20 àpò ní Zaria. Kí ni iye tó dára jù tí ẹ lè san fún àpò kan?",
+        "lang": "yo",
+        "at": "2026-12-11T18:57:01.962126+00:00",
+        "gloss": "Hello. I'm Ọjà, an AI assistant helping sell 20 bags of maize in Zaria. What's your best price per bag?",
+        "voice": false
+       }
+      ]
+     }
+    ],
+    "best": {
+     "thread_id": "c62feb77-1167-4a32-a60b-10be50e4e7da",
+     "alias": "Buyer A",
+     "amount_ngn": 28500,
+     "vs_floor_pct": -5.0,
+     "first_offer_ngn": 27000,
+     "uplift_pct": 5.6
+    },
+    "deal": null,
+    "simulated": true,
+    "timeline": [
+     {
+      "id": 5,
+      "at": "2026-12-11T18:57:01.908239+00:00",
+      "node": "match",
+      "text": "Matched 6 buyers · opening ask ₦36,000",
+      "thread": null
+     },
+     {
+      "id": 13,
+      "at": "2026-12-11T18:57:02.016408+00:00",
+      "node": "offer_recorded",
+      "text": "Buyer B offered ₦27,000",
+      "thread": "Buyer B"
+     },
+     {
+      "id": 15,
+      "at": "2026-12-11T18:57:02.041582+00:00",
+      "node": "strategy",
+      "text": "Countered Buyer B at ₦36,000",
+      "thread": "Buyer B"
+     },
+     {
+      "id": 18,
+      "at": "2026-12-11T18:57:02.074732+00:00",
+      "node": "offer_recorded",
+      "text": "Buyer D offered ₦28,000 (converted from total)",
+      "thread": "Buyer D"
+     },
+     {
+      "id": 20,
+      "at": "2026-12-11T18:57:02.089308+00:00",
+      "node": "strategy",
+      "text": "Countered Buyer D at ₦36,000",
+      "thread": "Buyer D"
+     },
+     {
+      "id": 23,
+      "at": "2026-12-11T18:57:02.118588+00:00",
+      "node": "offer_recorded",
+      "text": "Buyer A offered ₦28,500",
+      "thread": "Buyer A"
+     },
+     {
+      "id": 25,
+      "at": "2026-12-11T18:57:02.134311+00:00",
+      "node": "strategy",
+      "text": "Countered Buyer A at ₦36,000",
+      "thread": "Buyer A"
+     },
+     {
+      "id": 28,
+      "at": "2026-12-11T18:57:02.171904+00:00",
+      "node": "stop",
+      "text": "Buyer E asked to stop: opted out, no more messages",
+      "thread": "Buyer E"
+     }
+    ]
+   }
+  },
+  {
+   "label": "Pidgin buyer offers ₦29,000",
+   "board": {
+    "listing": {
+     "id": "6fdd8457-6d89-4557-ac3f-c06776357747",
+     "status": "active",
+     "mode": "sell",
+     "commodity": {
+      "id": "maize",
+      "en": "maize",
+      "local": "masara"
+     },
+     "quantity": 20.0,
+     "unit": {
+      "id": "bag_100kg",
+      "en": "bags",
+      "one_en": "bag",
+      "local": "buhu"
+     },
+     "location": "Zaria",
+     "state": "Kaduna",
+     "floor_ngn": 30000,
+     "target_ngn": null,
+     "opening_ask_ngn": 36000,
+     "activated_at": "2026-12-11T18:57:01.439508+00:00",
+     "deadline_at": "2026-12-11T19:00:01.439508+00:00",
+     "owner": {
+      "first_name": "Musa",
+      "lang": "ha"
+     },
+     "source": {
+      "text": "Ina da buhu ashirin na masara a Zaria. Ba zan sayar ƙasa da naira dubu talatin a buhu ba.",
+      "gloss": "I have twenty bags of maize in Zaria. I won't sell for less than thirty thousand naira a bag.",
+      "lang": "ha",
+      "has_audio": false
+     }
+    },
+    "threads": [
+     {
+      "id": "c62feb77-1167-4a32-a60b-10be50e4e7da",
+      "alias": "Buyer A",
+      "lang": "yo",
+      "state": null,
+      "status": "countered",
+      "raw_status": "countered",
+      "best_offer_ngn": 28500,
+      "our_ask_ngn": 36000,
+      "rounds": 1,
+      "simulated": true,
+      "paused": false,
+      "trail": [
+       28500
+      ],
+      "messages": [
+       {
+        "dir": "out",
+        "text": "Ẹ kú àsìkò yìí. Èmi ni Ọjà, olùrànlọ́wọ́ AI tí ń bá ta àgbàdo 20 àpò ní Zaria. Kí ni iye tó dára jù tí ẹ lè san fún àpò kan?",
+        "lang": "yo",
+        "at": "2026-12-11T18:57:01.926050+00:00",
+        "gloss": "Hello. I'm Ọjà, an AI assistant helping sell 20 bags of maize in Zaria. What's your best price per bag?",
+        "voice": false
+       },
+       {
+        "dir": "in",
+        "text": "Màá san ₦28,500 fún àpò kan.",
+        "lang": "yo",
+        "at": "2026-12-11T18:57:02.113246+00:00",
+        "gloss": "I'll pay ₦28,500 a bag.",
+        "voice": false
+       },
+       {
+        "dir": "out",
+        "text": "Ẹ ṣé. A lè gbà ₦36,000 fún àpò kan.",
+        "lang": "yo",
+        "at": "2026-12-11T18:57:02.139100+00:00",
+        "gloss": "Thank you. We can do ₦36,000 per bag.",
+        "voice": false
+       }
+      ]
+     },
+     {
+      "id": "9207394b-a321-4d35-a304-d6399d99b1d6",
+      "alias": "Buyer B",
+      "lang": "ig",
+      "state": null,
+      "status": "countered",
+      "raw_status": "countered",
+      "best_offer_ngn": 27000,
+      "our_ask_ngn": 36000,
+      "rounds": 1,
+      "simulated": true,
+      "paused": false,
+      "trail": [
+       27000
+      ],
+      "messages": [
+       {
+        "dir": "out",
+        "text": "Ndewo. Abụ m Ọjà, onye enyemaka AI na-enyere aka ire ọka akpa 20 na Zaria. Kedu ọnụahịa kacha mma ị ga-akwụ otu akpa?",
+        "lang": "ig",
+        "at": "2026-12-11T18:57:01.933614+00:00",
+        "gloss": "Hello. I'm Ọjà, an AI assistant helping sell 20 bags of maize in Zaria. What's your best price per bag?",
+        "voice": false
+       },
+       {
+        "dir": "in",
+        "text": "Enwere m ike ịkwụ ₦27,000 otu akpa.",
+        "lang": "ig",
+        "at": "2026-12-11T18:57:02.005473+00:00",
+        "gloss": "I can pay ₦27,000 a bag.",
+        "voice": false
+       },
+       {
+        "dir": "out",
+        "text": "Daalụ. Anyị nwere ike ịnabata ₦36,000 otu akpa.",
+        "lang": "ig",
+        "at": "2026-12-11T18:57:02.047255+00:00",
+        "gloss": "Thank you. We can do ₦36,000 per bag.",
+        "voice": false
+       }
+      ]
+     },
+     {
+      "id": "3750aa90-2a1b-4ecd-a310-9b5727eb2515",
+      "alias": "Buyer C",
+      "lang": "pcm",
+      "state": null,
+      "status": "best",
+      "raw_status": "countered",
+      "best_offer_ngn": 29000,
+      "our_ask_ngn": 36000,
+      "rounds": 1,
+      "simulated": true,
+      "paused": false,
+      "trail": [
+       29000
+      ],
+      "messages": [
+       {
+        "dir": "out",
+        "text": "How far. I be Ọjà, AI assistant wey dey help sell 20 bag of corn for Zaria. Wetin be your best price per bag?",
+        "lang": "pcm",
+        "at": "2026-12-11T18:57:01.940065+00:00",
+        "gloss": "Hello. I'm Ọjà, an AI assistant helping sell 20 bags of maize in Zaria. What's your best price per bag?",
+        "voice": false
+       },
+       {
+        "dir": "in",
+        "text": "I fit pay ₦29,000 per bag.",
+        "lang": "en",
+        "at": "2026-12-11T18:57:02.193416+00:00",
+        "gloss": "I can pay ₦29,000 a bag.",
+        "voice": false
+       },
+       {
+        "dir": "out",
+        "text": "Thank you. We fit do ₦36,000 per bag.",
+        "lang": "pcm",
+        "at": "2026-12-11T18:57:02.227223+00:00",
+        "gloss": "Thank you. We can do ₦36,000 per bag.",
+        "voice": false
+       }
+      ]
+     },
+     {
+      "id": "2ada6131-86cd-4b50-b2b7-02fa55098722",
+      "alias": "Buyer D",
+      "lang": "ha",
+      "state": null,
+      "status": "countered",
+      "raw_status": "countered",
+      "best_offer_ngn": 28000,
+      "our_ask_ngn": 36000,
+      "rounds": 1,
+      "simulated": true,
+      "paused": false,
+      "trail": [
+       28000
+      ],
+      "messages": [
+       {
+        "dir": "out",
+        "text": "Sannu. Ni ne Ọjà, mataimaki na AI da ke taimaka wa sayar da masara buhu 20 a Zaria. Nawa ne mafi kyawun farashinka a kowane buhu?",
+        "lang": "ha",
+        "at": "2026-12-11T18:57:01.948277+00:00",
+        "gloss": "Hello. I'm Ọjà, an AI assistant helping sell 20 bags of maize in Zaria. What's your best price per bag?",
+        "voice": false
+       },
+       {
+        "dir": "in",
+        "text": "Zan biya ₦560,000 duka buhunan.",
+        "lang": "ha",
+        "at": "2026-12-11T18:57:02.068547+00:00",
+        "gloss": "I'll pay ₦560,000 for all the bags.",
+        "voice": false
+       },
+       {
+        "dir": "out",
+        "text": "Na gode. Za mu iya karɓar ₦36,000 a kowane buhu.",
+        "lang": "ha",
+        "at": "2026-12-11T18:57:02.092636+00:00",
+        "gloss": "Thank you. We can do ₦36,000 per bag.",
+        "voice": false
+       }
+      ]
+     },
+     {
+      "id": "380b9da5-4843-469f-9f84-f4bd7cbccc0e",
+      "alias": "Buyer E",
+      "lang": "en",
+      "state": null,
+      "status": "declined",
+      "raw_status": "declined",
+      "best_offer_ngn": null,
+      "our_ask_ngn": null,
+      "rounds": 0,
+      "simulated": true,
+      "paused": false,
+      "trail": [],
+      "messages": [
+       {
+        "dir": "out",
+        "text": "Hello. I'm Ọjà, an AI assistant helping sell 20 bags of maize in Zaria. What's your best price per bag?",
+        "lang": "en",
+        "at": "2026-12-11T18:57:01.955240+00:00",
+        "gloss": "Hello. I'm Ọjà, an AI assistant helping sell 20 bags of maize in Zaria. What's your best price per bag?",
+        "voice": false
+       },
+       {
+        "dir": "in",
+        "text": "stop",
+        "lang": "en",
+        "at": "2026-12-11T18:57:02.161664+00:00",
+        "gloss": "stop",
+        "voice": false
+       }
+      ]
+     },
+     {
+      "id": "53d0ecf6-d5f8-47fc-9d7c-ec6d001fc8da",
+      "alias": "Buyer F",
+      "lang": "yo",
+      "state": null,
+      "status": "invited",
+      "raw_status": "invited",
+      "best_offer_ngn": null,
+      "our_ask_ngn": null,
+      "rounds": 0,
+      "simulated": true,
+      "paused": false,
+      "trail": [],
+      "messages": [
+       {
+        "dir": "out",
+        "text": "Ẹ kú àsìkò yìí. Èmi ni Ọjà, olùrànlọ́wọ́ AI tí ń bá ta àgbàdo 20 àpò ní Zaria. Kí ni iye tó dára jù tí ẹ lè san fún àpò kan?",
+        "lang": "yo",
+        "at": "2026-12-11T18:57:01.962126+00:00",
+        "gloss": "Hello. I'm Ọjà, an AI assistant helping sell 20 bags of maize in Zaria. What's your best price per bag?",
+        "voice": false
+       }
+      ]
+     }
+    ],
+    "best": {
+     "thread_id": "3750aa90-2a1b-4ecd-a310-9b5727eb2515",
+     "alias": "Buyer C",
+     "amount_ngn": 29000,
+     "vs_floor_pct": -3.3,
+     "first_offer_ngn": 27000,
+     "uplift_pct": 7.4
+    },
+    "deal": null,
+    "simulated": true,
+    "timeline": [
+     {
+      "id": 5,
+      "at": "2026-12-11T18:57:01.908239+00:00",
+      "node": "match",
+      "text": "Matched 6 buyers · opening ask ₦36,000",
+      "thread": null
+     },
+     {
+      "id": 13,
+      "at": "2026-12-11T18:57:02.016408+00:00",
+      "node": "offer_recorded",
+      "text": "Buyer B offered ₦27,000",
+      "thread": "Buyer B"
+     },
+     {
+      "id": 15,
+      "at": "2026-12-11T18:57:02.041582+00:00",
+      "node": "strategy",
+      "text": "Countered Buyer B at ₦36,000",
+      "thread": "Buyer B"
+     },
+     {
+      "id": 18,
+      "at": "2026-12-11T18:57:02.074732+00:00",
+      "node": "offer_recorded",
+      "text": "Buyer D offered ₦28,000 (converted from total)",
+      "thread": "Buyer D"
+     },
+     {
+      "id": 20,
+      "at": "2026-12-11T18:57:02.089308+00:00",
+      "node": "strategy",
+      "text": "Countered Buyer D at ₦36,000",
+      "thread": "Buyer D"
+     },
+     {
+      "id": 23,
+      "at": "2026-12-11T18:57:02.118588+00:00",
+      "node": "offer_recorded",
+      "text": "Buyer A offered ₦28,500",
+      "thread": "Buyer A"
+     },
+     {
+      "id": 25,
+      "at": "2026-12-11T18:57:02.134311+00:00",
+      "node": "strategy",
+      "text": "Countered Buyer A at ₦36,000",
+      "thread": "Buyer A"
+     },
+     {
+      "id": 28,
+      "at": "2026-12-11T18:57:02.171904+00:00",
+      "node": "stop",
+      "text": "Buyer E asked to stop: opted out, no more messages",
+      "thread": "Buyer E"
+     },
+     {
+      "id": 30,
+      "at": "2026-12-11T18:57:02.203227+00:00",
+      "node": "offer_recorded",
+      "text": "Buyer C offered ₦29,000",
+      "thread": "Buyer C"
+     },
+     {
+      "id": 32,
+      "at": "2026-12-11T18:57:02.223490+00:00",
+      "node": "strategy",
+      "text": "Countered Buyer C at ₦36,000",
+      "thread": "Buyer C"
+     }
+    ]
+   }
+  },
+  {
+   "label": "Igbo buyer raises to ₦31,000",
+   "board": {
+    "listing": {
+     "id": "6fdd8457-6d89-4557-ac3f-c06776357747",
+     "status": "active",
+     "mode": "sell",
+     "commodity": {
+      "id": "maize",
+      "en": "maize",
+      "local": "masara"
+     },
+     "quantity": 20.0,
+     "unit": {
+      "id": "bag_100kg",
+      "en": "bags",
+      "one_en": "bag",
+      "local": "buhu"
+     },
+     "location": "Zaria",
+     "state": "Kaduna",
+     "floor_ngn": 30000,
+     "target_ngn": null,
+     "opening_ask_ngn": 36000,
+     "activated_at": "2026-12-11T18:57:01.439508+00:00",
+     "deadline_at": "2026-12-11T19:00:01.439508+00:00",
+     "owner": {
+      "first_name": "Musa",
+      "lang": "ha"
+     },
+     "source": {
+      "text": "Ina da buhu ashirin na masara a Zaria. Ba zan sayar ƙasa da naira dubu talatin a buhu ba.",
+      "gloss": "I have twenty bags of maize in Zaria. I won't sell for less than thirty thousand naira a bag.",
+      "lang": "ha",
+      "has_audio": false
+     }
+    },
+    "threads": [
+     {
+      "id": "c62feb77-1167-4a32-a60b-10be50e4e7da",
+      "alias": "Buyer A",
+      "lang": "yo",
+      "state": null,
+      "status": "countered",
+      "raw_status": "countered",
+      "best_offer_ngn": 28500,
+      "our_ask_ngn": 36000,
+      "rounds": 1,
+      "simulated": true,
+      "paused": false,
+      "trail": [
+       28500
+      ],
+      "messages": [
+       {
+        "dir": "out",
+        "text": "Ẹ kú àsìkò yìí. Èmi ni Ọjà, olùrànlọ́wọ́ AI tí ń bá ta àgbàdo 20 àpò ní Zaria. Kí ni iye tó dára jù tí ẹ lè san fún àpò kan?",
+        "lang": "yo",
+        "at": "2026-12-11T18:57:01.926050+00:00",
+        "gloss": "Hello. I'm Ọjà, an AI assistant helping sell 20 bags of maize in Zaria. What's your best price per bag?",
+        "voice": false
+       },
+       {
+        "dir": "in",
+        "text": "Màá san ₦28,500 fún àpò kan.",
+        "lang": "yo",
+        "at": "2026-12-11T18:57:02.113246+00:00",
+        "gloss": "I'll pay ₦28,500 a bag.",
+        "voice": false
+       },
+       {
+        "dir": "out",
+        "text": "Ẹ ṣé. A lè gbà ₦36,000 fún àpò kan.",
+        "lang": "yo",
+        "at": "2026-12-11T18:57:02.139100+00:00",
+        "gloss": "Thank you. We can do ₦36,000 per bag.",
+        "voice": false
+       }
+      ]
+     },
+     {
+      "id": "9207394b-a321-4d35-a304-d6399d99b1d6",
+      "alias": "Buyer B",
+      "lang": "ig",
+      "state": null,
+      "status": "best",
+      "raw_status": "countered",
+      "best_offer_ngn": 31000,
+      "our_ask_ngn": 36000,
+      "rounds": 2,
+      "simulated": true,
+      "paused": false,
+      "trail": [
+       27000,
+       31000
+      ],
+      "messages": [
+       {
+        "dir": "out",
+        "text": "Ndewo. Abụ m Ọjà, onye enyemaka AI na-enyere aka ire ọka akpa 20 na Zaria. Kedu ọnụahịa kacha mma ị ga-akwụ otu akpa?",
+        "lang": "ig",
+        "at": "2026-12-11T18:57:01.933614+00:00",
+        "gloss": "Hello. I'm Ọjà, an AI assistant helping sell 20 bags of maize in Zaria. What's your best price per bag?",
+        "voice": false
+       },
+       {
+        "dir": "in",
+        "text": "Enwere m ike ịkwụ ₦27,000 otu akpa.",
+        "lang": "ig",
+        "at": "2026-12-11T18:57:02.005473+00:00",
+        "gloss": "I can pay ₦27,000 a bag.",
+        "voice": false
+       },
+       {
+        "dir": "out",
+        "text": "Daalụ. Anyị nwere ike ịnabata ₦36,000 otu akpa.",
+        "lang": "ig",
+        "at": "2026-12-11T18:57:02.047255+00:00",
+        "gloss": "Thank you. We can do ₦36,000 per bag.",
+        "voice": false
+       },
+       {
+        "dir": "in",
+        "text": "Ọ dị mma, ₦31,000 otu akpa.",
+        "lang": "ig",
+        "at": "2026-12-11T18:57:02.250642+00:00",
+        "gloss": "All right, ₦31,000 a bag.",
+        "voice": false
+       },
+       {
+        "dir": "out",
+        "text": "Daalụ. Anyị nwere ike ịnabata ₦36,000 otu akpa.",
+        "lang": "ig",
+        "at": "2026-12-11T18:57:02.282121+00:00",
+        "gloss": "Thank you. We can do ₦36,000 per bag.",
+        "voice": false
+       }
+      ]
+     },
+     {
+      "id": "3750aa90-2a1b-4ecd-a310-9b5727eb2515",
+      "alias": "Buyer C",
+      "lang": "pcm",
+      "state": null,
+      "status": "countered",
+      "raw_status": "countered",
+      "best_offer_ngn": 29000,
+      "our_ask_ngn": 36000,
+      "rounds": 1,
+      "simulated": true,
+      "paused": false,
+      "trail": [
+       29000
+      ],
+      "messages": [
+       {
+        "dir": "out",
+        "text": "How far. I be Ọjà, AI assistant wey dey help sell 20 bag of corn for Zaria. Wetin be your best price per bag?",
+        "lang": "pcm",
+        "at": "2026-12-11T18:57:01.940065+00:00",
+        "gloss": "Hello. I'm Ọjà, an AI assistant helping sell 20 bags of maize in Zaria. What's your best price per bag?",
+        "voice": false
+       },
+       {
+        "dir": "in",
+        "text": "I fit pay ₦29,000 per bag.",
+        "lang": "en",
+        "at": "2026-12-11T18:57:02.193416+00:00",
+        "gloss": "I can pay ₦29,000 a bag.",
+        "voice": false
+       },
+       {
+        "dir": "out",
+        "text": "Thank you. We fit do ₦36,000 per bag.",
+        "lang": "pcm",
+        "at": "2026-12-11T18:57:02.227223+00:00",
+        "gloss": "Thank you. We can do ₦36,000 per bag.",
+        "voice": false
+       }
+      ]
+     },
+     {
+      "id": "2ada6131-86cd-4b50-b2b7-02fa55098722",
+      "alias": "Buyer D",
+      "lang": "ha",
+      "state": null,
+      "status": "countered",
+      "raw_status": "countered",
+      "best_offer_ngn": 28000,
+      "our_ask_ngn": 36000,
+      "rounds": 1,
+      "simulated": true,
+      "paused": false,
+      "trail": [
+       28000
+      ],
+      "messages": [
+       {
+        "dir": "out",
+        "text": "Sannu. Ni ne Ọjà, mataimaki na AI da ke taimaka wa sayar da masara buhu 20 a Zaria. Nawa ne mafi kyawun farashinka a kowane buhu?",
+        "lang": "ha",
+        "at": "2026-12-11T18:57:01.948277+00:00",
+        "gloss": "Hello. I'm Ọjà, an AI assistant helping sell 20 bags of maize in Zaria. What's your best price per bag?",
+        "voice": false
+       },
+       {
+        "dir": "in",
+        "text": "Zan biya ₦560,000 duka buhunan.",
+        "lang": "ha",
+        "at": "2026-12-11T18:57:02.068547+00:00",
+        "gloss": "I'll pay ₦560,000 for all the bags.",
+        "voice": false
+       },
+       {
+        "dir": "out",
+        "text": "Na gode. Za mu iya karɓar ₦36,000 a kowane buhu.",
+        "lang": "ha",
+        "at": "2026-12-11T18:57:02.092636+00:00",
+        "gloss": "Thank you. We can do ₦36,000 per bag.",
+        "voice": false
+       }
+      ]
+     },
+     {
+      "id": "380b9da5-4843-469f-9f84-f4bd7cbccc0e",
+      "alias": "Buyer E",
+      "lang": "en",
+      "state": null,
+      "status": "declined",
+      "raw_status": "declined",
+      "best_offer_ngn": null,
+      "our_ask_ngn": null,
+      "rounds": 0,
+      "simulated": true,
+      "paused": false,
+      "trail": [],
+      "messages": [
+       {
+        "dir": "out",
+        "text": "Hello. I'm Ọjà, an AI assistant helping sell 20 bags of maize in Zaria. What's your best price per bag?",
+        "lang": "en",
+        "at": "2026-12-11T18:57:01.955240+00:00",
+        "gloss": "Hello. I'm Ọjà, an AI assistant helping sell 20 bags of maize in Zaria. What's your best price per bag?",
+        "voice": false
+       },
+       {
+        "dir": "in",
+        "text": "stop",
+        "lang": "en",
+        "at": "2026-12-11T18:57:02.161664+00:00",
+        "gloss": "stop",
+        "voice": false
+       }
+      ]
+     },
+     {
+      "id": "53d0ecf6-d5f8-47fc-9d7c-ec6d001fc8da",
+      "alias": "Buyer F",
+      "lang": "yo",
+      "state": null,
+      "status": "invited",
+      "raw_status": "invited",
+      "best_offer_ngn": null,
+      "our_ask_ngn": null,
+      "rounds": 0,
+      "simulated": true,
+      "paused": false,
+      "trail": [],
+      "messages": [
+       {
+        "dir": "out",
+        "text": "Ẹ kú àsìkò yìí. Èmi ni Ọjà, olùrànlọ́wọ́ AI tí ń bá ta àgbàdo 20 àpò ní Zaria. Kí ni iye tó dára jù tí ẹ lè san fún àpò kan?",
+        "lang": "yo",
+        "at": "2026-12-11T18:57:01.962126+00:00",
+        "gloss": "Hello. I'm Ọjà, an AI assistant helping sell 20 bags of maize in Zaria. What's your best price per bag?",
+        "voice": false
+       }
+      ]
+     }
+    ],
+    "best": {
+     "thread_id": "9207394b-a321-4d35-a304-d6399d99b1d6",
+     "alias": "Buyer B",
+     "amount_ngn": 31000,
+     "vs_floor_pct": 3.3,
+     "first_offer_ngn": 27000,
+     "uplift_pct": 14.8
+    },
+    "deal": null,
+    "simulated": true,
+    "timeline": [
+     {
+      "id": 5,
+      "at": "2026-12-11T18:57:01.908239+00:00",
+      "node": "match",
+      "text": "Matched 6 buyers · opening ask ₦36,000",
+      "thread": null
+     },
+     {
+      "id": 13,
+      "at": "2026-12-11T18:57:02.016408+00:00",
+      "node": "offer_recorded",
+      "text": "Buyer B offered ₦27,000",
+      "thread": "Buyer B"
+     },
+     {
+      "id": 15,
+      "at": "2026-12-11T18:57:02.041582+00:00",
+      "node": "strategy",
+      "text": "Countered Buyer B at ₦36,000",
+      "thread": "Buyer B"
+     },
+     {
+      "id": 18,
+      "at": "2026-12-11T18:57:02.074732+00:00",
+      "node": "offer_recorded",
+      "text": "Buyer D offered ₦28,000 (converted from total)",
+      "thread": "Buyer D"
+     },
+     {
+      "id": 20,
+      "at": "2026-12-11T18:57:02.089308+00:00",
+      "node": "strategy",
+      "text": "Countered Buyer D at ₦36,000",
+      "thread": "Buyer D"
+     },
+     {
+      "id": 23,
+      "at": "2026-12-11T18:57:02.118588+00:00",
+      "node": "offer_recorded",
+      "text": "Buyer A offered ₦28,500",
+      "thread": "Buyer A"
+     },
+     {
+      "id": 25,
+      "at": "2026-12-11T18:57:02.134311+00:00",
+      "node": "strategy",
+      "text": "Countered Buyer A at ₦36,000",
+      "thread": "Buyer A"
+     },
+     {
+      "id": 28,
+      "at": "2026-12-11T18:57:02.171904+00:00",
+      "node": "stop",
+      "text": "Buyer E asked to stop: opted out, no more messages",
+      "thread": "Buyer E"
+     },
+     {
+      "id": 30,
+      "at": "2026-12-11T18:57:02.203227+00:00",
+      "node": "offer_recorded",
+      "text": "Buyer C offered ₦29,000",
+      "thread": "Buyer C"
+     },
+     {
+      "id": 32,
+      "at": "2026-12-11T18:57:02.223490+00:00",
+      "node": "strategy",
+      "text": "Countered Buyer C at ₦36,000",
+      "thread": "Buyer C"
+     },
+     {
+      "id": 35,
+      "at": "2026-12-11T18:57:02.257890+00:00",
+      "node": "offer_recorded",
+      "text": "Buyer B offered ₦31,000",
+      "thread": "Buyer B"
+     },
+     {
+      "id": 37,
+      "at": "2026-12-11T18:57:02.274800+00:00",
+      "node": "strategy",
+      "text": "Countered Buyer B at ₦36,000",
+      "thread": "Buyer B"
+     }
+    ]
+   }
+  },
+  {
+   "label": "Second Yoruba buyer offers ₦30,000",
+   "board": {
+    "listing": {
+     "id": "6fdd8457-6d89-4557-ac3f-c06776357747",
+     "status": "active",
+     "mode": "sell",
+     "commodity": {
+      "id": "maize",
+      "en": "maize",
+      "local": "masara"
+     },
+     "quantity": 20.0,
+     "unit": {
+      "id": "bag_100kg",
+      "en": "bags",
+      "one_en": "bag",
+      "local": "buhu"
+     },
+     "location": "Zaria",
+     "state": "Kaduna",
+     "floor_ngn": 30000,
+     "target_ngn": null,
+     "opening_ask_ngn": 36000,
+     "activated_at": "2026-12-11T18:57:01.439508+00:00",
+     "deadline_at": "2026-12-11T19:00:01.439508+00:00",
+     "owner": {
+      "first_name": "Musa",
+      "lang": "ha"
+     },
+     "source": {
+      "text": "Ina da buhu ashirin na masara a Zaria. Ba zan sayar ƙasa da naira dubu talatin a buhu ba.",
+      "gloss": "I have twenty bags of maize in Zaria. I won't sell for less than thirty thousand naira a bag.",
+      "lang": "ha",
+      "has_audio": false
+     }
+    },
+    "threads": [
+     {
+      "id": "c62feb77-1167-4a32-a60b-10be50e4e7da",
+      "alias": "Buyer A",
+      "lang": "yo",
+      "state": null,
+      "status": "countered",
+      "raw_status": "countered",
+      "best_offer_ngn": 28500,
+      "our_ask_ngn": 36000,
+      "rounds": 1,
+      "simulated": true,
+      "paused": false,
+      "trail": [
+       28500
+      ],
+      "messages": [
+       {
+        "dir": "out",
+        "text": "Ẹ kú àsìkò yìí. Èmi ni Ọjà, olùrànlọ́wọ́ AI tí ń bá ta àgbàdo 20 àpò ní Zaria. Kí ni iye tó dára jù tí ẹ lè san fún àpò kan?",
+        "lang": "yo",
+        "at": "2026-12-11T18:57:01.926050+00:00",
+        "gloss": "Hello. I'm Ọjà, an AI assistant helping sell 20 bags of maize in Zaria. What's your best price per bag?",
+        "voice": false
+       },
+       {
+        "dir": "in",
+        "text": "Màá san ₦28,500 fún àpò kan.",
+        "lang": "yo",
+        "at": "2026-12-11T18:57:02.113246+00:00",
+        "gloss": "I'll pay ₦28,500 a bag.",
+        "voice": false
+       },
+       {
+        "dir": "out",
+        "text": "Ẹ ṣé. A lè gbà ₦36,000 fún àpò kan.",
+        "lang": "yo",
+        "at": "2026-12-11T18:57:02.139100+00:00",
+        "gloss": "Thank you. We can do ₦36,000 per bag.",
+        "voice": false
+       }
+      ]
+     },
+     {
+      "id": "9207394b-a321-4d35-a304-d6399d99b1d6",
+      "alias": "Buyer B",
+      "lang": "ig",
+      "state": null,
+      "status": "best",
+      "raw_status": "countered",
+      "best_offer_ngn": 31000,
+      "our_ask_ngn": 36000,
+      "rounds": 2,
+      "simulated": true,
+      "paused": false,
+      "trail": [
+       27000,
+       31000
+      ],
+      "messages": [
+       {
+        "dir": "out",
+        "text": "Ndewo. Abụ m Ọjà, onye enyemaka AI na-enyere aka ire ọka akpa 20 na Zaria. Kedu ọnụahịa kacha mma ị ga-akwụ otu akpa?",
+        "lang": "ig",
+        "at": "2026-12-11T18:57:01.933614+00:00",
+        "gloss": "Hello. I'm Ọjà, an AI assistant helping sell 20 bags of maize in Zaria. What's your best price per bag?",
+        "voice": false
+       },
+       {
+        "dir": "in",
+        "text": "Enwere m ike ịkwụ ₦27,000 otu akpa.",
+        "lang": "ig",
+        "at": "2026-12-11T18:57:02.005473+00:00",
+        "gloss": "I can pay ₦27,000 a bag.",
+        "voice": false
+       },
+       {
+        "dir": "out",
+        "text": "Daalụ. Anyị nwere ike ịnabata ₦36,000 otu akpa.",
+        "lang": "ig",
+        "at": "2026-12-11T18:57:02.047255+00:00",
+        "gloss": "Thank you. We can do ₦36,000 per bag.",
+        "voice": false
+       },
+       {
+        "dir": "in",
+        "text": "Ọ dị mma, ₦31,000 otu akpa.",
+        "lang": "ig",
+        "at": "2026-12-11T18:57:02.250642+00:00",
+        "gloss": "All right, ₦31,000 a bag.",
+        "voice": false
+       },
+       {
+        "dir": "out",
+        "text": "Daalụ. Anyị nwere ike ịnabata ₦36,000 otu akpa.",
+        "lang": "ig",
+        "at": "2026-12-11T18:57:02.282121+00:00",
+        "gloss": "Thank you. We can do ₦36,000 per bag.",
+        "voice": false
+       }
+      ]
+     },
+     {
+      "id": "3750aa90-2a1b-4ecd-a310-9b5727eb2515",
+      "alias": "Buyer C",
+      "lang": "pcm",
+      "state": null,
+      "status": "countered",
+      "raw_status": "countered",
+      "best_offer_ngn": 29000,
+      "our_ask_ngn": 36000,
+      "rounds": 1,
+      "simulated": true,
+      "paused": false,
+      "trail": [
+       29000
+      ],
+      "messages": [
+       {
+        "dir": "out",
+        "text": "How far. I be Ọjà, AI assistant wey dey help sell 20 bag of corn for Zaria. Wetin be your best price per bag?",
+        "lang": "pcm",
+        "at": "2026-12-11T18:57:01.940065+00:00",
+        "gloss": "Hello. I'm Ọjà, an AI assistant helping sell 20 bags of maize in Zaria. What's your best price per bag?",
+        "voice": false
+       },
+       {
+        "dir": "in",
+        "text": "I fit pay ₦29,000 per bag.",
+        "lang": "en",
+        "at": "2026-12-11T18:57:02.193416+00:00",
+        "gloss": "I can pay ₦29,000 a bag.",
+        "voice": false
+       },
+       {
+        "dir": "out",
+        "text": "Thank you. We fit do ₦36,000 per bag.",
+        "lang": "pcm",
+        "at": "2026-12-11T18:57:02.227223+00:00",
+        "gloss": "Thank you. We can do ₦36,000 per bag.",
+        "voice": false
+       }
+      ]
+     },
+     {
+      "id": "2ada6131-86cd-4b50-b2b7-02fa55098722",
+      "alias": "Buyer D",
+      "lang": "ha",
+      "state": null,
+      "status": "countered",
+      "raw_status": "countered",
+      "best_offer_ngn": 28000,
+      "our_ask_ngn": 36000,
+      "rounds": 1,
+      "simulated": true,
+      "paused": false,
+      "trail": [
+       28000
+      ],
+      "messages": [
+       {
+        "dir": "out",
+        "text": "Sannu. Ni ne Ọjà, mataimaki na AI da ke taimaka wa sayar da masara buhu 20 a Zaria. Nawa ne mafi kyawun farashinka a kowane buhu?",
+        "lang": "ha",
+        "at": "2026-12-11T18:57:01.948277+00:00",
+        "gloss": "Hello. I'm Ọjà, an AI assistant helping sell 20 bags of maize in Zaria. What's your best price per bag?",
+        "voice": false
+       },
+       {
+        "dir": "in",
+        "text": "Zan biya ₦560,000 duka buhunan.",
+        "lang": "ha",
+        "at": "2026-12-11T18:57:02.068547+00:00",
+        "gloss": "I'll pay ₦560,000 for all the bags.",
+        "voice": false
+       },
+       {
+        "dir": "out",
+        "text": "Na gode. Za mu iya karɓar ₦36,000 a kowane buhu.",
+        "lang": "ha",
+        "at": "2026-12-11T18:57:02.092636+00:00",
+        "gloss": "Thank you. We can do ₦36,000 per bag.",
+        "voice": false
+       }
+      ]
+     },
+     {
+      "id": "380b9da5-4843-469f-9f84-f4bd7cbccc0e",
+      "alias": "Buyer E",
+      "lang": "en",
+      "state": null,
+      "status": "declined",
+      "raw_status": "declined",
+      "best_offer_ngn": null,
+      "our_ask_ngn": null,
+      "rounds": 0,
+      "simulated": true,
+      "paused": false,
+      "trail": [],
+      "messages": [
+       {
+        "dir": "out",
+        "text": "Hello. I'm Ọjà, an AI assistant helping sell 20 bags of maize in Zaria. What's your best price per bag?",
+        "lang": "en",
+        "at": "2026-12-11T18:57:01.955240+00:00",
+        "gloss": "Hello. I'm Ọjà, an AI assistant helping sell 20 bags of maize in Zaria. What's your best price per bag?",
+        "voice": false
+       },
+       {
+        "dir": "in",
+        "text": "stop",
+        "lang": "en",
+        "at": "2026-12-11T18:57:02.161664+00:00",
+        "gloss": "stop",
+        "voice": false
+       }
+      ]
+     },
+     {
+      "id": "53d0ecf6-d5f8-47fc-9d7c-ec6d001fc8da",
+      "alias": "Buyer F",
+      "lang": "yo",
+      "state": null,
+      "status": "countered",
+      "raw_status": "countered",
+      "best_offer_ngn": 30000,
+      "our_ask_ngn": 35500,
+      "rounds": 1,
+      "simulated": true,
+      "paused": false,
+      "trail": [
+       30000
+      ],
+      "messages": [
+       {
+        "dir": "out",
+        "text": "Ẹ kú àsìkò yìí. Èmi ni Ọjà, olùrànlọ́wọ́ AI tí ń bá ta àgbàdo 20 àpò ní Zaria. Kí ni iye tó dára jù tí ẹ lè san fún àpò kan?",
+        "lang": "yo",
+        "at": "2026-12-11T18:57:01.962126+00:00",
+        "gloss": "Hello. I'm Ọjà, an AI assistant helping sell 20 bags of maize in Zaria. What's your best price per bag?",
+        "voice": false
+       },
+       {
+        "dir": "in",
+        "text": "₦30,000 ni mo lè san fún àpò kan.",
+        "lang": "yo",
+        "at": "2026-12-11T18:57:02.317098+00:00",
+        "gloss": "₦30,000 a bag is what I can pay.",
+        "voice": false
+       },
+       {
+        "dir": "out",
+        "text": "Olùrà mìíràn ti fún wa ní ₦31,000. Tí ẹ bá lè san ₦35,500 fún àpò kan, tiyín ni.",
+        "lang": "yo",
+        "at": "2026-12-11T18:57:02.358340+00:00",
+        "gloss": "Another buyer has offered ₦31,000. If you can pay ₦35,500 per bag, it's yours.",
+        "voice": false
+       }
+      ]
+     }
+    ],
+    "best": {
+     "thread_id": "9207394b-a321-4d35-a304-d6399d99b1d6",
+     "alias": "Buyer B",
+     "amount_ngn": 31000,
+     "vs_floor_pct": 3.3,
+     "first_offer_ngn": 27000,
+     "uplift_pct": 14.8
+    },
+    "deal": null,
+    "simulated": true,
+    "timeline": [
+     {
+      "id": 5,
+      "at": "2026-12-11T18:57:01.908239+00:00",
+      "node": "match",
+      "text": "Matched 6 buyers · opening ask ₦36,000",
+      "thread": null
+     },
+     {
+      "id": 13,
+      "at": "2026-12-11T18:57:02.016408+00:00",
+      "node": "offer_recorded",
+      "text": "Buyer B offered ₦27,000",
+      "thread": "Buyer B"
+     },
+     {
+      "id": 15,
+      "at": "2026-12-11T18:57:02.041582+00:00",
+      "node": "strategy",
+      "text": "Countered Buyer B at ₦36,000",
+      "thread": "Buyer B"
+     },
+     {
+      "id": 18,
+      "at": "2026-12-11T18:57:02.074732+00:00",
+      "node": "offer_recorded",
+      "text": "Buyer D offered ₦28,000 (converted from total)",
+      "thread": "Buyer D"
+     },
+     {
+      "id": 20,
+      "at": "2026-12-11T18:57:02.089308+00:00",
+      "node": "strategy",
+      "text": "Countered Buyer D at ₦36,000",
+      "thread": "Buyer D"
+     },
+     {
+      "id": 23,
+      "at": "2026-12-11T18:57:02.118588+00:00",
+      "node": "offer_recorded",
+      "text": "Buyer A offered ₦28,500",
+      "thread": "Buyer A"
+     },
+     {
+      "id": 25,
+      "at": "2026-12-11T18:57:02.134311+00:00",
+      "node": "strategy",
+      "text": "Countered Buyer A at ₦36,000",
+      "thread": "Buyer A"
+     },
+     {
+      "id": 28,
+      "at": "2026-12-11T18:57:02.171904+00:00",
+      "node": "stop",
+      "text": "Buyer E asked to stop: opted out, no more messages",
+      "thread": "Buyer E"
+     },
+     {
+      "id": 30,
+      "at": "2026-12-11T18:57:02.203227+00:00",
+      "node": "offer_recorded",
+      "text": "Buyer C offered ₦29,000",
+      "thread": "Buyer C"
+     },
+     {
+      "id": 32,
+      "at": "2026-12-11T18:57:02.223490+00:00",
+      "node": "strategy",
+      "text": "Countered Buyer C at ₦36,000",
+      "thread": "Buyer C"
+     },
+     {
+      "id": 35,
+      "at": "2026-12-11T18:57:02.257890+00:00",
+      "node": "offer_recorded",
+      "text": "Buyer B offered ₦31,000",
+      "thread": "Buyer B"
+     },
+     {
+      "id": 37,
+      "at": "2026-12-11T18:57:02.274800+00:00",
+      "node": "strategy",
+      "text": "Countered Buyer B at ₦36,000",
+      "thread": "Buyer B"
+     },
+     {
+      "id": 40,
+      "at": "2026-12-11T18:57:02.326097+00:00",
+      "node": "offer_recorded",
+      "text": "Buyer F offered ₦30,000",
+      "thread": "Buyer F"
+     },
+     {
+      "id": 42,
+      "at": "2026-12-11T18:57:02.350281+00:00",
+      "node": "strategy",
+      "text": "Countered Buyer F at ₦35,500 using Buyer B's real offer",
+      "thread": "Buyer F"
+     }
+    ]
+   }
+  },
+  {
+   "label": "Yoruba buyer raises to ₦32,000",
+   "board": {
+    "listing": {
+     "id": "6fdd8457-6d89-4557-ac3f-c06776357747",
+     "status": "active",
+     "mode": "sell",
+     "commodity": {
+      "id": "maize",
+      "en": "maize",
+      "local": "masara"
+     },
+     "quantity": 20.0,
+     "unit": {
+      "id": "bag_100kg",
+      "en": "bags",
+      "one_en": "bag",
+      "local": "buhu"
+     },
+     "location": "Zaria",
+     "state": "Kaduna",
+     "floor_ngn": 30000,
+     "target_ngn": null,
+     "opening_ask_ngn": 36000,
+     "activated_at": "2026-12-11T18:57:01.439508+00:00",
+     "deadline_at": "2026-12-11T19:00:01.439508+00:00",
+     "owner": {
+      "first_name": "Musa",
+      "lang": "ha"
+     },
+     "source": {
+      "text": "Ina da buhu ashirin na masara a Zaria. Ba zan sayar ƙasa da naira dubu talatin a buhu ba.",
+      "gloss": "I have twenty bags of maize in Zaria. I won't sell for less than thirty thousand naira a bag.",
+      "lang": "ha",
+      "has_audio": false
+     }
+    },
+    "threads": [
+     {
+      "id": "c62feb77-1167-4a32-a60b-10be50e4e7da",
+      "alias": "Buyer A",
+      "lang": "yo",
+      "state": null,
+      "status": "best",
+      "raw_status": "countered",
+      "best_offer_ngn": 32000,
+      "our_ask_ngn": 35500,
+      "rounds": 2,
+      "simulated": true,
+      "paused": false,
+      "trail": [
+       28500,
+       32000
+      ],
+      "messages": [
+       {
+        "dir": "out",
+        "text": "Ẹ kú àsìkò yìí. Èmi ni Ọjà, olùrànlọ́wọ́ AI tí ń bá ta àgbàdo 20 àpò ní Zaria. Kí ni iye tó dára jù tí ẹ lè san fún àpò kan?",
+        "lang": "yo",
+        "at": "2026-12-11T18:57:01.926050+00:00",
+        "gloss": "Hello. I'm Ọjà, an AI assistant helping sell 20 bags of maize in Zaria. What's your best price per bag?",
+        "voice": false
+       },
+       {
+        "dir": "in",
+        "text": "Màá san ₦28,500 fún àpò kan.",
+        "lang": "yo",
+        "at": "2026-12-11T18:57:02.113246+00:00",
+        "gloss": "I'll pay ₦28,500 a bag.",
+        "voice": false
+       },
+       {
+        "dir": "out",
+        "text": "Ẹ ṣé. A lè gbà ₦36,000 fún àpò kan.",
+        "lang": "yo",
+        "at": "2026-12-11T18:57:02.139100+00:00",
+        "gloss": "Thank you. We can do ₦36,000 per bag.",
+        "voice": false
+       },
+       {
+        "dir": "in",
+        "text": "Ó dáa, màá san ₦32,000.",
+        "lang": "yo",
+        "at": "2026-12-11T18:57:02.389961+00:00",
+        "gloss": "Fine, I'll pay ₦32,000.",
+        "voice": false
+       },
+       {
+        "dir": "out",
+        "text": "Ẹ ṣé. A lè gbà ₦35,500 fún àpò kan.",
+        "lang": "yo",
+        "at": "2026-12-11T18:57:02.447143+00:00",
+        "gloss": "Thank you. We can do ₦35,500 per bag.",
+        "voice": false
+       }
+      ]
+     },
+     {
+      "id": "9207394b-a321-4d35-a304-d6399d99b1d6",
+      "alias": "Buyer B",
+      "lang": "ig",
+      "state": null,
+      "status": "countered",
+      "raw_status": "countered",
+      "best_offer_ngn": 31000,
+      "our_ask_ngn": 36000,
+      "rounds": 2,
+      "simulated": true,
+      "paused": false,
+      "trail": [
+       27000,
+       31000
+      ],
+      "messages": [
+       {
+        "dir": "out",
+        "text": "Ndewo. Abụ m Ọjà, onye enyemaka AI na-enyere aka ire ọka akpa 20 na Zaria. Kedu ọnụahịa kacha mma ị ga-akwụ otu akpa?",
+        "lang": "ig",
+        "at": "2026-12-11T18:57:01.933614+00:00",
+        "gloss": "Hello. I'm Ọjà, an AI assistant helping sell 20 bags of maize in Zaria. What's your best price per bag?",
+        "voice": false
+       },
+       {
+        "dir": "in",
+        "text": "Enwere m ike ịkwụ ₦27,000 otu akpa.",
+        "lang": "ig",
+        "at": "2026-12-11T18:57:02.005473+00:00",
+        "gloss": "I can pay ₦27,000 a bag.",
+        "voice": false
+       },
+       {
+        "dir": "out",
+        "text": "Daalụ. Anyị nwere ike ịnabata ₦36,000 otu akpa.",
+        "lang": "ig",
+        "at": "2026-12-11T18:57:02.047255+00:00",
+        "gloss": "Thank you. We can do ₦36,000 per bag.",
+        "voice": false
+       },
+       {
+        "dir": "in",
+        "text": "Ọ dị mma, ₦31,000 otu akpa.",
+        "lang": "ig",
+        "at": "2026-12-11T18:57:02.250642+00:00",
+        "gloss": "All right, ₦31,000 a bag.",
+        "voice": false
+       },
+       {
+        "dir": "out",
+        "text": "Daalụ. Anyị nwere ike ịnabata ₦36,000 otu akpa.",
+        "lang": "ig",
+        "at": "2026-12-11T18:57:02.282121+00:00",
+        "gloss": "Thank you. We can do ₦36,000 per bag.",
+        "voice": false
+       }
+      ]
+     },
+     {
+      "id": "3750aa90-2a1b-4ecd-a310-9b5727eb2515",
+      "alias": "Buyer C",
+      "lang": "pcm",
+      "state": null,
+      "status": "countered",
+      "raw_status": "countered",
+      "best_offer_ngn": 29000,
+      "our_ask_ngn": 36000,
+      "rounds": 1,
+      "simulated": true,
+      "paused": false,
+      "trail": [
+       29000
+      ],
+      "messages": [
+       {
+        "dir": "out",
+        "text": "How far. I be Ọjà, AI assistant wey dey help sell 20 bag of corn for Zaria. Wetin be your best price per bag?",
+        "lang": "pcm",
+        "at": "2026-12-11T18:57:01.940065+00:00",
+        "gloss": "Hello. I'm Ọjà, an AI assistant helping sell 20 bags of maize in Zaria. What's your best price per bag?",
+        "voice": false
+       },
+       {
+        "dir": "in",
+        "text": "I fit pay ₦29,000 per bag.",
+        "lang": "en",
+        "at": "2026-12-11T18:57:02.193416+00:00",
+        "gloss": "I can pay ₦29,000 a bag.",
+        "voice": false
+       },
+       {
+        "dir": "out",
+        "text": "Thank you. We fit do ₦36,000 per bag.",
+        "lang": "pcm",
+        "at": "2026-12-11T18:57:02.227223+00:00",
+        "gloss": "Thank you. We can do ₦36,000 per bag.",
+        "voice": false
+       }
+      ]
+     },
+     {
+      "id": "2ada6131-86cd-4b50-b2b7-02fa55098722",
+      "alias": "Buyer D",
+      "lang": "ha",
+      "state": null,
+      "status": "countered",
+      "raw_status": "countered",
+      "best_offer_ngn": 28000,
+      "our_ask_ngn": 36000,
+      "rounds": 1,
+      "simulated": true,
+      "paused": false,
+      "trail": [
+       28000
+      ],
+      "messages": [
+       {
+        "dir": "out",
+        "text": "Sannu. Ni ne Ọjà, mataimaki na AI da ke taimaka wa sayar da masara buhu 20 a Zaria. Nawa ne mafi kyawun farashinka a kowane buhu?",
+        "lang": "ha",
+        "at": "2026-12-11T18:57:01.948277+00:00",
+        "gloss": "Hello. I'm Ọjà, an AI assistant helping sell 20 bags of maize in Zaria. What's your best price per bag?",
+        "voice": false
+       },
+       {
+        "dir": "in",
+        "text": "Zan biya ₦560,000 duka buhunan.",
+        "lang": "ha",
+        "at": "2026-12-11T18:57:02.068547+00:00",
+        "gloss": "I'll pay ₦560,000 for all the bags.",
+        "voice": false
+       },
+       {
+        "dir": "out",
+        "text": "Na gode. Za mu iya karɓar ₦36,000 a kowane buhu.",
+        "lang": "ha",
+        "at": "2026-12-11T18:57:02.092636+00:00",
+        "gloss": "Thank you. We can do ₦36,000 per bag.",
+        "voice": false
+       }
+      ]
+     },
+     {
+      "id": "380b9da5-4843-469f-9f84-f4bd7cbccc0e",
+      "alias": "Buyer E",
+      "lang": "en",
+      "state": null,
+      "status": "declined",
+      "raw_status": "declined",
+      "best_offer_ngn": null,
+      "our_ask_ngn": null,
+      "rounds": 0,
+      "simulated": true,
+      "paused": false,
+      "trail": [],
+      "messages": [
+       {
+        "dir": "out",
+        "text": "Hello. I'm Ọjà, an AI assistant helping sell 20 bags of maize in Zaria. What's your best price per bag?",
+        "lang": "en",
+        "at": "2026-12-11T18:57:01.955240+00:00",
+        "gloss": "Hello. I'm Ọjà, an AI assistant helping sell 20 bags of maize in Zaria. What's your best price per bag?",
+        "voice": false
+       },
+       {
+        "dir": "in",
+        "text": "stop",
+        "lang": "en",
+        "at": "2026-12-11T18:57:02.161664+00:00",
+        "gloss": "stop",
+        "voice": false
+       }
+      ]
+     },
+     {
+      "id": "53d0ecf6-d5f8-47fc-9d7c-ec6d001fc8da",
+      "alias": "Buyer F",
+      "lang": "yo",
+      "state": null,
+      "status": "countered",
+      "raw_status": "countered",
+      "best_offer_ngn": 30000,
+      "our_ask_ngn": 35500,
+      "rounds": 1,
+      "simulated": true,
+      "paused": false,
+      "trail": [
+       30000
+      ],
+      "messages": [
+       {
+        "dir": "out",
+        "text": "Ẹ kú àsìkò yìí. Èmi ni Ọjà, olùrànlọ́wọ́ AI tí ń bá ta àgbàdo 20 àpò ní Zaria. Kí ni iye tó dára jù tí ẹ lè san fún àpò kan?",
+        "lang": "yo",
+        "at": "2026-12-11T18:57:01.962126+00:00",
+        "gloss": "Hello. I'm Ọjà, an AI assistant helping sell 20 bags of maize in Zaria. What's your best price per bag?",
+        "voice": false
+       },
+       {
+        "dir": "in",
+        "text": "₦30,000 ni mo lè san fún àpò kan.",
+        "lang": "yo",
+        "at": "2026-12-11T18:57:02.317098+00:00",
+        "gloss": "₦30,000 a bag is what I can pay.",
+        "voice": false
+       },
+       {
+        "dir": "out",
+        "text": "Olùrà mìíràn ti fún wa ní ₦31,000. Tí ẹ bá lè san ₦35,500 fún àpò kan, tiyín ni.",
+        "lang": "yo",
+        "at": "2026-12-11T18:57:02.358340+00:00",
+        "gloss": "Another buyer has offered ₦31,000. If you can pay ₦35,500 per bag, it's yours.",
+        "voice": false
+       }
+      ]
+     }
+    ],
+    "best": {
+     "thread_id": "c62feb77-1167-4a32-a60b-10be50e4e7da",
+     "alias": "Buyer A",
+     "amount_ngn": 32000,
+     "vs_floor_pct": 6.7,
+     "first_offer_ngn": 27000,
+     "uplift_pct": 18.5
+    },
+    "deal": null,
+    "simulated": true,
+    "timeline": [
+     {
+      "id": 5,
+      "at": "2026-12-11T18:57:01.908239+00:00",
+      "node": "match",
+      "text": "Matched 6 buyers · opening ask ₦36,000",
+      "thread": null
+     },
+     {
+      "id": 13,
+      "at": "2026-12-11T18:57:02.016408+00:00",
+      "node": "offer_recorded",
+      "text": "Buyer B offered ₦27,000",
+      "thread": "Buyer B"
+     },
+     {
+      "id": 15,
+      "at": "2026-12-11T18:57:02.041582+00:00",
+      "node": "strategy",
+      "text": "Countered Buyer B at ₦36,000",
+      "thread": "Buyer B"
+     },
+     {
+      "id": 18,
+      "at": "2026-12-11T18:57:02.074732+00:00",
+      "node": "offer_recorded",
+      "text": "Buyer D offered ₦28,000 (converted from total)",
+      "thread": "Buyer D"
+     },
+     {
+      "id": 20,
+      "at": "2026-12-11T18:57:02.089308+00:00",
+      "node": "strategy",
+      "text": "Countered Buyer D at ₦36,000",
+      "thread": "Buyer D"
+     },
+     {
+      "id": 23,
+      "at": "2026-12-11T18:57:02.118588+00:00",
+      "node": "offer_recorded",
+      "text": "Buyer A offered ₦28,500",
+      "thread": "Buyer A"
+     },
+     {
+      "id": 25,
+      "at": "2026-12-11T18:57:02.134311+00:00",
+      "node": "strategy",
+      "text": "Countered Buyer A at ₦36,000",
+      "thread": "Buyer A"
+     },
+     {
+      "id": 28,
+      "at": "2026-12-11T18:57:02.171904+00:00",
+      "node": "stop",
+      "text": "Buyer E asked to stop: opted out, no more messages",
+      "thread": "Buyer E"
+     },
+     {
+      "id": 30,
+      "at": "2026-12-11T18:57:02.203227+00:00",
+      "node": "offer_recorded",
+      "text": "Buyer C offered ₦29,000",
+      "thread": "Buyer C"
+     },
+     {
+      "id": 32,
+      "at": "2026-12-11T18:57:02.223490+00:00",
+      "node": "strategy",
+      "text": "Countered Buyer C at ₦36,000",
+      "thread": "Buyer C"
+     },
+     {
+      "id": 35,
+      "at": "2026-12-11T18:57:02.257890+00:00",
+      "node": "offer_recorded",
+      "text": "Buyer B offered ₦31,000",
+      "thread": "Buyer B"
+     },
+     {
+      "id": 37,
+      "at": "2026-12-11T18:57:02.274800+00:00",
+      "node": "strategy",
+      "text": "Countered Buyer B at ₦36,000",
+      "thread": "Buyer B"
+     },
+     {
+      "id": 40,
+      "at": "2026-12-11T18:57:02.326097+00:00",
+      "node": "offer_recorded",
+      "text": "Buyer F offered ₦30,000",
+      "thread": "Buyer F"
+     },
+     {
+      "id": 42,
+      "at": "2026-12-11T18:57:02.350281+00:00",
+      "node": "strategy",
+      "text": "Countered Buyer F at ₦35,500 using Buyer B's real offer",
+      "thread": "Buyer F"
+     },
+     {
+      "id": 45,
+      "at": "2026-12-11T18:57:02.398091+00:00",
+      "node": "offer_recorded",
+      "text": "Buyer A offered ₦32,000",
+      "thread": "Buyer A"
+     },
+     {
+      "id": 47,
+      "at": "2026-12-11T18:57:02.421161+00:00",
+      "node": "strategy",
+      "text": "Countered Buyer A at ₦35,500",
+      "thread": "Buyer A"
+     }
+    ]
+   }
+  },
+  {
+   "label": "Pidgin buyer raises to ₦33,000",
+   "board": {
+    "listing": {
+     "id": "6fdd8457-6d89-4557-ac3f-c06776357747",
+     "status": "active",
+     "mode": "sell",
+     "commodity": {
+      "id": "maize",
+      "en": "maize",
+      "local": "masara"
+     },
+     "quantity": 20.0,
+     "unit": {
+      "id": "bag_100kg",
+      "en": "bags",
+      "one_en": "bag",
+      "local": "buhu"
+     },
+     "location": "Zaria",
+     "state": "Kaduna",
+     "floor_ngn": 30000,
+     "target_ngn": null,
+     "opening_ask_ngn": 36000,
+     "activated_at": "2026-12-11T18:57:01.439508+00:00",
+     "deadline_at": "2026-12-11T19:00:01.439508+00:00",
+     "owner": {
+      "first_name": "Musa",
+      "lang": "ha"
+     },
+     "source": {
+      "text": "Ina da buhu ashirin na masara a Zaria. Ba zan sayar ƙasa da naira dubu talatin a buhu ba.",
+      "gloss": "I have twenty bags of maize in Zaria. I won't sell for less than thirty thousand naira a bag.",
+      "lang": "ha",
+      "has_audio": false
+     }
+    },
+    "threads": [
+     {
+      "id": "c62feb77-1167-4a32-a60b-10be50e4e7da",
+      "alias": "Buyer A",
+      "lang": "yo",
+      "state": null,
+      "status": "countered",
+      "raw_status": "countered",
+      "best_offer_ngn": 32000,
+      "our_ask_ngn": 35500,
+      "rounds": 2,
+      "simulated": true,
+      "paused": false,
+      "trail": [
+       28500,
+       32000
+      ],
+      "messages": [
+       {
+        "dir": "out",
+        "text": "Ẹ kú àsìkò yìí. Èmi ni Ọjà, olùrànlọ́wọ́ AI tí ń bá ta àgbàdo 20 àpò ní Zaria. Kí ni iye tó dára jù tí ẹ lè san fún àpò kan?",
+        "lang": "yo",
+        "at": "2026-12-11T18:57:01.926050+00:00",
+        "gloss": "Hello. I'm Ọjà, an AI assistant helping sell 20 bags of maize in Zaria. What's your best price per bag?",
+        "voice": false
+       },
+       {
+        "dir": "in",
+        "text": "Màá san ₦28,500 fún àpò kan.",
+        "lang": "yo",
+        "at": "2026-12-11T18:57:02.113246+00:00",
+        "gloss": "I'll pay ₦28,500 a bag.",
+        "voice": false
+       },
+       {
+        "dir": "out",
+        "text": "Ẹ ṣé. A lè gbà ₦36,000 fún àpò kan.",
+        "lang": "yo",
+        "at": "2026-12-11T18:57:02.139100+00:00",
+        "gloss": "Thank you. We can do ₦36,000 per bag.",
+        "voice": false
+       },
+       {
+        "dir": "in",
+        "text": "Ó dáa, màá san ₦32,000.",
+        "lang": "yo",
+        "at": "2026-12-11T18:57:02.389961+00:00",
+        "gloss": "Fine, I'll pay ₦32,000.",
+        "voice": false
+       },
+       {
+        "dir": "out",
+        "text": "Ẹ ṣé. A lè gbà ₦35,500 fún àpò kan.",
+        "lang": "yo",
+        "at": "2026-12-11T18:57:02.447143+00:00",
+        "gloss": "Thank you. We can do ₦35,500 per bag.",
+        "voice": false
+       }
+      ]
+     },
+     {
+      "id": "9207394b-a321-4d35-a304-d6399d99b1d6",
+      "alias": "Buyer B",
+      "lang": "ig",
+      "state": null,
+      "status": "countered",
+      "raw_status": "countered",
+      "best_offer_ngn": 31000,
+      "our_ask_ngn": 36000,
+      "rounds": 2,
+      "simulated": true,
+      "paused": false,
+      "trail": [
+       27000,
+       31000
+      ],
+      "messages": [
+       {
+        "dir": "out",
+        "text": "Ndewo. Abụ m Ọjà, onye enyemaka AI na-enyere aka ire ọka akpa 20 na Zaria. Kedu ọnụahịa kacha mma ị ga-akwụ otu akpa?",
+        "lang": "ig",
+        "at": "2026-12-11T18:57:01.933614+00:00",
+        "gloss": "Hello. I'm Ọjà, an AI assistant helping sell 20 bags of maize in Zaria. What's your best price per bag?",
+        "voice": false
+       },
+       {
+        "dir": "in",
+        "text": "Enwere m ike ịkwụ ₦27,000 otu akpa.",
+        "lang": "ig",
+        "at": "2026-12-11T18:57:02.005473+00:00",
+        "gloss": "I can pay ₦27,000 a bag.",
+        "voice": false
+       },
+       {
+        "dir": "out",
+        "text": "Daalụ. Anyị nwere ike ịnabata ₦36,000 otu akpa.",
+        "lang": "ig",
+        "at": "2026-12-11T18:57:02.047255+00:00",
+        "gloss": "Thank you. We can do ₦36,000 per bag.",
+        "voice": false
+       },
+       {
+        "dir": "in",
+        "text": "Ọ dị mma, ₦31,000 otu akpa.",
+        "lang": "ig",
+        "at": "2026-12-11T18:57:02.250642+00:00",
+        "gloss": "All right, ₦31,000 a bag.",
+        "voice": false
+       },
+       {
+        "dir": "out",
+        "text": "Daalụ. Anyị nwere ike ịnabata ₦36,000 otu akpa.",
+        "lang": "ig",
+        "at": "2026-12-11T18:57:02.282121+00:00",
+        "gloss": "Thank you. We can do ₦36,000 per bag.",
+        "voice": false
+       }
+      ]
+     },
+     {
+      "id": "3750aa90-2a1b-4ecd-a310-9b5727eb2515",
+      "alias": "Buyer C",
+      "lang": "pcm",
+      "state": null,
+      "status": "best",
+      "raw_status": "countered",
+      "best_offer_ngn": 33000,
+      "our_ask_ngn": 35000,
+      "rounds": 2,
+      "simulated": true,
+      "paused": false,
+      "trail": [
+       29000,
+       33000
+      ],
+      "messages": [
+       {
+        "dir": "out",
+        "text": "How far. I be Ọjà, AI assistant wey dey help sell 20 bag of corn for Zaria. Wetin be your best price per bag?",
+        "lang": "pcm",
+        "at": "2026-12-11T18:57:01.940065+00:00",
+        "gloss": "Hello. I'm Ọjà, an AI assistant helping sell 20 bags of maize in Zaria. What's your best price per bag?",
+        "voice": false
+       },
+       {
+        "dir": "in",
+        "text": "I fit pay ₦29,000 per bag.",
+        "lang": "en",
+        "at": "2026-12-11T18:57:02.193416+00:00",
+        "gloss": "I can pay ₦29,000 a bag.",
+        "voice": false
+       },
+       {
+        "dir": "out",
+        "text": "Thank you. We fit do ₦36,000 per bag.",
+        "lang": "pcm",
+        "at": "2026-12-11T18:57:02.227223+00:00",
+        "gloss": "Thank you. We can do ₦36,000 per bag.",
+        "voice": false
+       },
+       {
+        "dir": "in",
+        "text": "Make we do ₦33,000 abeg.",
+        "lang": "pcm",
+        "at": "2026-12-11T18:57:02.477361+00:00",
+        "gloss": "Let's do ₦33,000, please.",
+        "voice": false
+       },
+       {
+        "dir": "out",
+        "text": "Thank you. We fit do ₦35,000 per bag.",
+        "lang": "pcm",
+        "at": "2026-12-11T18:57:02.514607+00:00",
+        "gloss": "Thank you. We can do ₦35,000 per bag.",
+        "voice": false
+       }
+      ]
+     },
+     {
+      "id": "2ada6131-86cd-4b50-b2b7-02fa55098722",
+      "alias": "Buyer D",
+      "lang": "ha",
+      "state": null,
+      "status": "countered",
+      "raw_status": "countered",
+      "best_offer_ngn": 28000,
+      "our_ask_ngn": 36000,
+      "rounds": 1,
+      "simulated": true,
+      "paused": false,
+      "trail": [
+       28000
+      ],
+      "messages": [
+       {
+        "dir": "out",
+        "text": "Sannu. Ni ne Ọjà, mataimaki na AI da ke taimaka wa sayar da masara buhu 20 a Zaria. Nawa ne mafi kyawun farashinka a kowane buhu?",
+        "lang": "ha",
+        "at": "2026-12-11T18:57:01.948277+00:00",
+        "gloss": "Hello. I'm Ọjà, an AI assistant helping sell 20 bags of maize in Zaria. What's your best price per bag?",
+        "voice": false
+       },
+       {
+        "dir": "in",
+        "text": "Zan biya ₦560,000 duka buhunan.",
+        "lang": "ha",
+        "at": "2026-12-11T18:57:02.068547+00:00",
+        "gloss": "I'll pay ₦560,000 for all the bags.",
+        "voice": false
+       },
+       {
+        "dir": "out",
+        "text": "Na gode. Za mu iya karɓar ₦36,000 a kowane buhu.",
+        "lang": "ha",
+        "at": "2026-12-11T18:57:02.092636+00:00",
+        "gloss": "Thank you. We can do ₦36,000 per bag.",
+        "voice": false
+       }
+      ]
+     },
+     {
+      "id": "380b9da5-4843-469f-9f84-f4bd7cbccc0e",
+      "alias": "Buyer E",
+      "lang": "en",
+      "state": null,
+      "status": "declined",
+      "raw_status": "declined",
+      "best_offer_ngn": null,
+      "our_ask_ngn": null,
+      "rounds": 0,
+      "simulated": true,
+      "paused": false,
+      "trail": [],
+      "messages": [
+       {
+        "dir": "out",
+        "text": "Hello. I'm Ọjà, an AI assistant helping sell 20 bags of maize in Zaria. What's your best price per bag?",
+        "lang": "en",
+        "at": "2026-12-11T18:57:01.955240+00:00",
+        "gloss": "Hello. I'm Ọjà, an AI assistant helping sell 20 bags of maize in Zaria. What's your best price per bag?",
+        "voice": false
+       },
+       {
+        "dir": "in",
+        "text": "stop",
+        "lang": "en",
+        "at": "2026-12-11T18:57:02.161664+00:00",
+        "gloss": "stop",
+        "voice": false
+       }
+      ]
+     },
+     {
+      "id": "53d0ecf6-d5f8-47fc-9d7c-ec6d001fc8da",
+      "alias": "Buyer F",
+      "lang": "yo",
+      "state": null,
+      "status": "countered",
+      "raw_status": "countered",
+      "best_offer_ngn": 30000,
+      "our_ask_ngn": 35500,
+      "rounds": 1,
+      "simulated": true,
+      "paused": false,
+      "trail": [
+       30000
+      ],
+      "messages": [
+       {
+        "dir": "out",
+        "text": "Ẹ kú àsìkò yìí. Èmi ni Ọjà, olùrànlọ́wọ́ AI tí ń bá ta àgbàdo 20 àpò ní Zaria. Kí ni iye tó dára jù tí ẹ lè san fún àpò kan?",
+        "lang": "yo",
+        "at": "2026-12-11T18:57:01.962126+00:00",
+        "gloss": "Hello. I'm Ọjà, an AI assistant helping sell 20 bags of maize in Zaria. What's your best price per bag?",
+        "voice": false
+       },
+       {
+        "dir": "in",
+        "text": "₦30,000 ni mo lè san fún àpò kan.",
+        "lang": "yo",
+        "at": "2026-12-11T18:57:02.317098+00:00",
+        "gloss": "₦30,000 a bag is what I can pay.",
+        "voice": false
+       },
+       {
+        "dir": "out",
+        "text": "Olùrà mìíràn ti fún wa ní ₦31,000. Tí ẹ bá lè san ₦35,500 fún àpò kan, tiyín ni.",
+        "lang": "yo",
+        "at": "2026-12-11T18:57:02.358340+00:00",
+        "gloss": "Another buyer has offered ₦31,000. If you can pay ₦35,500 per bag, it's yours.",
+        "voice": false
+       }
+      ]
+     }
+    ],
+    "best": {
+     "thread_id": "3750aa90-2a1b-4ecd-a310-9b5727eb2515",
+     "alias": "Buyer C",
+     "amount_ngn": 33000,
+     "vs_floor_pct": 10.0,
+     "first_offer_ngn": 27000,
+     "uplift_pct": 22.2
+    },
+    "deal": null,
+    "simulated": true,
+    "timeline": [
+     {
+      "id": 5,
+      "at": "2026-12-11T18:57:01.908239+00:00",
+      "node": "match",
+      "text": "Matched 6 buyers · opening ask ₦36,000",
+      "thread": null
+     },
+     {
+      "id": 13,
+      "at": "2026-12-11T18:57:02.016408+00:00",
+      "node": "offer_recorded",
+      "text": "Buyer B offered ₦27,000",
+      "thread": "Buyer B"
+     },
+     {
+      "id": 15,
+      "at": "2026-12-11T18:57:02.041582+00:00",
+      "node": "strategy",
+      "text": "Countered Buyer B at ₦36,000",
+      "thread": "Buyer B"
+     },
+     {
+      "id": 18,
+      "at": "2026-12-11T18:57:02.074732+00:00",
+      "node": "offer_recorded",
+      "text": "Buyer D offered ₦28,000 (converted from total)",
+      "thread": "Buyer D"
+     },
+     {
+      "id": 20,
+      "at": "2026-12-11T18:57:02.089308+00:00",
+      "node": "strategy",
+      "text": "Countered Buyer D at ₦36,000",
+      "thread": "Buyer D"
+     },
+     {
+      "id": 23,
+      "at": "2026-12-11T18:57:02.118588+00:00",
+      "node": "offer_recorded",
+      "text": "Buyer A offered ₦28,500",
+      "thread": "Buyer A"
+     },
+     {
+      "id": 25,
+      "at": "2026-12-11T18:57:02.134311+00:00",
+      "node": "strategy",
+      "text": "Countered Buyer A at ₦36,000",
+      "thread": "Buyer A"
+     },
+     {
+      "id": 28,
+      "at": "2026-12-11T18:57:02.171904+00:00",
+      "node": "stop",
+      "text": "Buyer E asked to stop: opted out, no more messages",
+      "thread": "Buyer E"
+     },
+     {
+      "id": 30,
+      "at": "2026-12-11T18:57:02.203227+00:00",
+      "node": "offer_recorded",
+      "text": "Buyer C offered ₦29,000",
+      "thread": "Buyer C"
+     },
+     {
+      "id": 32,
+      "at": "2026-12-11T18:57:02.223490+00:00",
+      "node": "strategy",
+      "text": "Countered Buyer C at ₦36,000",
+      "thread": "Buyer C"
+     },
+     {
+      "id": 35,
+      "at": "2026-12-11T18:57:02.257890+00:00",
+      "node": "offer_recorded",
+      "text": "Buyer B offered ₦31,000",
+      "thread": "Buyer B"
+     },
+     {
+      "id": 37,
+      "at": "2026-12-11T18:57:02.274800+00:00",
+      "node": "strategy",
+      "text": "Countered Buyer B at ₦36,000",
+      "thread": "Buyer B"
+     },
+     {
+      "id": 40,
+      "at": "2026-12-11T18:57:02.326097+00:00",
+      "node": "offer_recorded",
+      "text": "Buyer F offered ₦30,000",
+      "thread": "Buyer F"
+     },
+     {
+      "id": 42,
+      "at": "2026-12-11T18:57:02.350281+00:00",
+      "node": "strategy",
+      "text": "Countered Buyer F at ₦35,500 using Buyer B's real offer",
+      "thread": "Buyer F"
+     },
+     {
+      "id": 45,
+      "at": "2026-12-11T18:57:02.398091+00:00",
+      "node": "offer_recorded",
+      "text": "Buyer A offered ₦32,000",
+      "thread": "Buyer A"
+     },
+     {
+      "id": 47,
+      "at": "2026-12-11T18:57:02.421161+00:00",
+      "node": "strategy",
+      "text": "Countered Buyer A at ₦35,500",
+      "thread": "Buyer A"
+     },
+     {
+      "id": 50,
+      "at": "2026-12-11T18:57:02.486585+00:00",
+      "node": "offer_recorded",
+      "text": "Buyer C offered ₦33,000",
+      "thread": "Buyer C"
+     },
+     {
+      "id": 52,
+      "at": "2026-12-11T18:57:02.509190+00:00",
+      "node": "strategy",
+      "text": "Countered Buyer C at ₦35,000",
+      "thread": "Buyer C"
+     }
+    ]
+   }
+  },
+  {
+   "label": "Igbo buyer raises to ₦33,500",
+   "board": {
+    "listing": {
+     "id": "6fdd8457-6d89-4557-ac3f-c06776357747",
+     "status": "active",
+     "mode": "sell",
+     "commodity": {
+      "id": "maize",
+      "en": "maize",
+      "local": "masara"
+     },
+     "quantity": 20.0,
+     "unit": {
+      "id": "bag_100kg",
+      "en": "bags",
+      "one_en": "bag",
+      "local": "buhu"
+     },
+     "location": "Zaria",
+     "state": "Kaduna",
+     "floor_ngn": 30000,
+     "target_ngn": null,
+     "opening_ask_ngn": 36000,
+     "activated_at": "2026-12-11T18:57:01.439508+00:00",
+     "deadline_at": "2026-12-11T19:00:01.439508+00:00",
+     "owner": {
+      "first_name": "Musa",
+      "lang": "ha"
+     },
+     "source": {
+      "text": "Ina da buhu ashirin na masara a Zaria. Ba zan sayar ƙasa da naira dubu talatin a buhu ba.",
+      "gloss": "I have twenty bags of maize in Zaria. I won't sell for less than thirty thousand naira a bag.",
+      "lang": "ha",
+      "has_audio": false
+     }
+    },
+    "threads": [
+     {
+      "id": "c62feb77-1167-4a32-a60b-10be50e4e7da",
+      "alias": "Buyer A",
+      "lang": "yo",
+      "state": null,
+      "status": "countered",
+      "raw_status": "countered",
+      "best_offer_ngn": 32000,
+      "our_ask_ngn": 35500,
+      "rounds": 2,
+      "simulated": true,
+      "paused": false,
+      "trail": [
+       28500,
+       32000
+      ],
+      "messages": [
+       {
+        "dir": "out",
+        "text": "Ẹ kú àsìkò yìí. Èmi ni Ọjà, olùrànlọ́wọ́ AI tí ń bá ta àgbàdo 20 àpò ní Zaria. Kí ni iye tó dára jù tí ẹ lè san fún àpò kan?",
+        "lang": "yo",
+        "at": "2026-12-11T18:57:01.926050+00:00",
+        "gloss": "Hello. I'm Ọjà, an AI assistant helping sell 20 bags of maize in Zaria. What's your best price per bag?",
+        "voice": false
+       },
+       {
+        "dir": "in",
+        "text": "Màá san ₦28,500 fún àpò kan.",
+        "lang": "yo",
+        "at": "2026-12-11T18:57:02.113246+00:00",
+        "gloss": "I'll pay ₦28,500 a bag.",
+        "voice": false
+       },
+       {
+        "dir": "out",
+        "text": "Ẹ ṣé. A lè gbà ₦36,000 fún àpò kan.",
+        "lang": "yo",
+        "at": "2026-12-11T18:57:02.139100+00:00",
+        "gloss": "Thank you. We can do ₦36,000 per bag.",
+        "voice": false
+       },
+       {
+        "dir": "in",
+        "text": "Ó dáa, màá san ₦32,000.",
+        "lang": "yo",
+        "at": "2026-12-11T18:57:02.389961+00:00",
+        "gloss": "Fine, I'll pay ₦32,000.",
+        "voice": false
+       },
+       {
+        "dir": "out",
+        "text": "Ẹ ṣé. A lè gbà ₦35,500 fún àpò kan.",
+        "lang": "yo",
+        "at": "2026-12-11T18:57:02.447143+00:00",
+        "gloss": "Thank you. We can do ₦35,500 per bag.",
+        "voice": false
+       }
+      ]
+     },
+     {
+      "id": "9207394b-a321-4d35-a304-d6399d99b1d6",
+      "alias": "Buyer B",
+      "lang": "ig",
+      "state": null,
+      "status": "best",
+      "raw_status": "countered",
+      "best_offer_ngn": 33500,
+      "our_ask_ngn": 34000,
+      "rounds": 3,
+      "simulated": true,
+      "paused": false,
+      "trail": [
+       27000,
+       31000,
+       33500
+      ],
+      "messages": [
+       {
+        "dir": "in",
+        "text": "Enwere m ike ịkwụ ₦27,000 otu akpa.",
+        "lang": "ig",
+        "at": "2026-12-11T18:57:02.005473+00:00",
+        "gloss": "I can pay ₦27,000 a bag.",
+        "voice": false
+       },
+       {
+        "dir": "out",
+        "text": "Daalụ. Anyị nwere ike ịnabata ₦36,000 otu akpa.",
+        "lang": "ig",
+        "at": "2026-12-11T18:57:02.047255+00:00",
+        "gloss": "Thank you. We can do ₦36,000 per bag.",
+        "voice": false
+       },
+       {
+        "dir": "in",
+        "text": "Ọ dị mma, ₦31,000 otu akpa.",
+        "lang": "ig",
+        "at": "2026-12-11T18:57:02.250642+00:00",
+        "gloss": "All right, ₦31,000 a bag.",
+        "voice": false
+       },
+       {
+        "dir": "out",
+        "text": "Daalụ. Anyị nwere ike ịnabata ₦36,000 otu akpa.",
+        "lang": "ig",
+        "at": "2026-12-11T18:57:02.282121+00:00",
+        "gloss": "Thank you. We can do ₦36,000 per bag.",
+        "voice": false
+       },
+       {
+        "dir": "in",
+        "text": "M ga-akwụ ₦33,500.",
+        "lang": "ig",
+        "at": "2026-12-11T18:57:02.542762+00:00",
+        "gloss": "I'll pay ₦33,500.",
+        "voice": false
+       },
+       {
+        "dir": "out",
+        "text": "Daalụ. Anyị nwere ike ịnabata ₦34,000 otu akpa.",
+        "lang": "ig",
+        "at": "2026-12-11T18:57:02.582460+00:00",
+        "gloss": "Thank you. We can do ₦34,000 per bag.",
+        "voice": false
+       }
+      ]
+     },
+     {
+      "id": "3750aa90-2a1b-4ecd-a310-9b5727eb2515",
+      "alias": "Buyer C",
+      "lang": "pcm",
+      "state": null,
+      "status": "countered",
+      "raw_status": "countered",
+      "best_offer_ngn": 33000,
+      "our_ask_ngn": 35000,
+      "rounds": 2,
+      "simulated": true,
+      "paused": false,
+      "trail": [
+       29000,
+       33000
+      ],
+      "messages": [
+       {
+        "dir": "out",
+        "text": "How far. I be Ọjà, AI assistant wey dey help sell 20 bag of corn for Zaria. Wetin be your best price per bag?",
+        "lang": "pcm",
+        "at": "2026-12-11T18:57:01.940065+00:00",
+        "gloss": "Hello. I'm Ọjà, an AI assistant helping sell 20 bags of maize in Zaria. What's your best price per bag?",
+        "voice": false
+       },
+       {
+        "dir": "in",
+        "text": "I fit pay ₦29,000 per bag.",
+        "lang": "en",
+        "at": "2026-12-11T18:57:02.193416+00:00",
+        "gloss": "I can pay ₦29,000 a bag.",
+        "voice": false
+       },
+       {
+        "dir": "out",
+        "text": "Thank you. We fit do ₦36,000 per bag.",
+        "lang": "pcm",
+        "at": "2026-12-11T18:57:02.227223+00:00",
+        "gloss": "Thank you. We can do ₦36,000 per bag.",
+        "voice": false
+       },
+       {
+        "dir": "in",
+        "text": "Make we do ₦33,000 abeg.",
+        "lang": "pcm",
+        "at": "2026-12-11T18:57:02.477361+00:00",
+        "gloss": "Let's do ₦33,000, please.",
+        "voice": false
+       },
+       {
+        "dir": "out",
+        "text": "Thank you. We fit do ₦35,000 per bag.",
+        "lang": "pcm",
+        "at": "2026-12-11T18:57:02.514607+00:00",
+        "gloss": "Thank you. We can do ₦35,000 per bag.",
+        "voice": false
+       }
+      ]
+     },
+     {
+      "id": "2ada6131-86cd-4b50-b2b7-02fa55098722",
+      "alias": "Buyer D",
+      "lang": "ha",
+      "state": null,
+      "status": "countered",
+      "raw_status": "countered",
+      "best_offer_ngn": 28000,
+      "our_ask_ngn": 36000,
+      "rounds": 1,
+      "simulated": true,
+      "paused": false,
+      "trail": [
+       28000
+      ],
+      "messages": [
+       {
+        "dir": "out",
+        "text": "Sannu. Ni ne Ọjà, mataimaki na AI da ke taimaka wa sayar da masara buhu 20 a Zaria. Nawa ne mafi kyawun farashinka a kowane buhu?",
+        "lang": "ha",
+        "at": "2026-12-11T18:57:01.948277+00:00",
+        "gloss": "Hello. I'm Ọjà, an AI assistant helping sell 20 bags of maize in Zaria. What's your best price per bag?",
+        "voice": false
+       },
+       {
+        "dir": "in",
+        "text": "Zan biya ₦560,000 duka buhunan.",
+        "lang": "ha",
+        "at": "2026-12-11T18:57:02.068547+00:00",
+        "gloss": "I'll pay ₦560,000 for all the bags.",
+        "voice": false
+       },
+       {
+        "dir": "out",
+        "text": "Na gode. Za mu iya karɓar ₦36,000 a kowane buhu.",
+        "lang": "ha",
+        "at": "2026-12-11T18:57:02.092636+00:00",
+        "gloss": "Thank you. We can do ₦36,000 per bag.",
+        "voice": false
+       }
+      ]
+     },
+     {
+      "id": "380b9da5-4843-469f-9f84-f4bd7cbccc0e",
+      "alias": "Buyer E",
+      "lang": "en",
+      "state": null,
+      "status": "declined",
+      "raw_status": "declined",
+      "best_offer_ngn": null,
+      "our_ask_ngn": null,
+      "rounds": 0,
+      "simulated": true,
+      "paused": false,
+      "trail": [],
+      "messages": [
+       {
+        "dir": "out",
+        "text": "Hello. I'm Ọjà, an AI assistant helping sell 20 bags of maize in Zaria. What's your best price per bag?",
+        "lang": "en",
+        "at": "2026-12-11T18:57:01.955240+00:00",
+        "gloss": "Hello. I'm Ọjà, an AI assistant helping sell 20 bags of maize in Zaria. What's your best price per bag?",
+        "voice": false
+       },
+       {
+        "dir": "in",
+        "text": "stop",
+        "lang": "en",
+        "at": "2026-12-11T18:57:02.161664+00:00",
+        "gloss": "stop",
+        "voice": false
+       }
+      ]
+     },
+     {
+      "id": "53d0ecf6-d5f8-47fc-9d7c-ec6d001fc8da",
+      "alias": "Buyer F",
+      "lang": "yo",
+      "state": null,
+      "status": "countered",
+      "raw_status": "countered",
+      "best_offer_ngn": 30000,
+      "our_ask_ngn": 35500,
+      "rounds": 1,
+      "simulated": true,
+      "paused": false,
+      "trail": [
+       30000
+      ],
+      "messages": [
+       {
+        "dir": "out",
+        "text": "Ẹ kú àsìkò yìí. Èmi ni Ọjà, olùrànlọ́wọ́ AI tí ń bá ta àgbàdo 20 àpò ní Zaria. Kí ni iye tó dára jù tí ẹ lè san fún àpò kan?",
+        "lang": "yo",
+        "at": "2026-12-11T18:57:01.962126+00:00",
+        "gloss": "Hello. I'm Ọjà, an AI assistant helping sell 20 bags of maize in Zaria. What's your best price per bag?",
+        "voice": false
+       },
+       {
+        "dir": "in",
+        "text": "₦30,000 ni mo lè san fún àpò kan.",
+        "lang": "yo",
+        "at": "2026-12-11T18:57:02.317098+00:00",
+        "gloss": "₦30,000 a bag is what I can pay.",
+        "voice": false
+       },
+       {
+        "dir": "out",
+        "text": "Olùrà mìíràn ti fún wa ní ₦31,000. Tí ẹ bá lè san ₦35,500 fún àpò kan, tiyín ni.",
+        "lang": "yo",
+        "at": "2026-12-11T18:57:02.358340+00:00",
+        "gloss": "Another buyer has offered ₦31,000. If you can pay ₦35,500 per bag, it's yours.",
+        "voice": false
+       }
+      ]
+     }
+    ],
+    "best": {
+     "thread_id": "9207394b-a321-4d35-a304-d6399d99b1d6",
+     "alias": "Buyer B",
+     "amount_ngn": 33500,
+     "vs_floor_pct": 11.7,
+     "first_offer_ngn": 27000,
+     "uplift_pct": 24.1
+    },
+    "deal": null,
+    "simulated": true,
+    "timeline": [
+     {
+      "id": 5,
+      "at": "2026-12-11T18:57:01.908239+00:00",
+      "node": "match",
+      "text": "Matched 6 buyers · opening ask ₦36,000",
+      "thread": null
+     },
+     {
+      "id": 13,
+      "at": "2026-12-11T18:57:02.016408+00:00",
+      "node": "offer_recorded",
+      "text": "Buyer B offered ₦27,000",
+      "thread": "Buyer B"
+     },
+     {
+      "id": 15,
+      "at": "2026-12-11T18:57:02.041582+00:00",
+      "node": "strategy",
+      "text": "Countered Buyer B at ₦36,000",
+      "thread": "Buyer B"
+     },
+     {
+      "id": 18,
+      "at": "2026-12-11T18:57:02.074732+00:00",
+      "node": "offer_recorded",
+      "text": "Buyer D offered ₦28,000 (converted from total)",
+      "thread": "Buyer D"
+     },
+     {
+      "id": 20,
+      "at": "2026-12-11T18:57:02.089308+00:00",
+      "node": "strategy",
+      "text": "Countered Buyer D at ₦36,000",
+      "thread": "Buyer D"
+     },
+     {
+      "id": 23,
+      "at": "2026-12-11T18:57:02.118588+00:00",
+      "node": "offer_recorded",
+      "text": "Buyer A offered ₦28,500",
+      "thread": "Buyer A"
+     },
+     {
+      "id": 25,
+      "at": "2026-12-11T18:57:02.134311+00:00",
+      "node": "strategy",
+      "text": "Countered Buyer A at ₦36,000",
+      "thread": "Buyer A"
+     },
+     {
+      "id": 28,
+      "at": "2026-12-11T18:57:02.171904+00:00",
+      "node": "stop",
+      "text": "Buyer E asked to stop: opted out, no more messages",
+      "thread": "Buyer E"
+     },
+     {
+      "id": 30,
+      "at": "2026-12-11T18:57:02.203227+00:00",
+      "node": "offer_recorded",
+      "text": "Buyer C offered ₦29,000",
+      "thread": "Buyer C"
+     },
+     {
+      "id": 32,
+      "at": "2026-12-11T18:57:02.223490+00:00",
+      "node": "strategy",
+      "text": "Countered Buyer C at ₦36,000",
+      "thread": "Buyer C"
+     },
+     {
+      "id": 35,
+      "at": "2026-12-11T18:57:02.257890+00:00",
+      "node": "offer_recorded",
+      "text": "Buyer B offered ₦31,000",
+      "thread": "Buyer B"
+     },
+     {
+      "id": 37,
+      "at": "2026-12-11T18:57:02.274800+00:00",
+      "node": "strategy",
+      "text": "Countered Buyer B at ₦36,000",
+      "thread": "Buyer B"
+     },
+     {
+      "id": 40,
+      "at": "2026-12-11T18:57:02.326097+00:00",
+      "node": "offer_recorded",
+      "text": "Buyer F offered ₦30,000",
+      "thread": "Buyer F"
+     },
+     {
+      "id": 42,
+      "at": "2026-12-11T18:57:02.350281+00:00",
+      "node": "strategy",
+      "text": "Countered Buyer F at ₦35,500 using Buyer B's real offer",
+      "thread": "Buyer F"
+     },
+     {
+      "id": 45,
+      "at": "2026-12-11T18:57:02.398091+00:00",
+      "node": "offer_recorded",
+      "text": "Buyer A offered ₦32,000",
+      "thread": "Buyer A"
+     },
+     {
+      "id": 47,
+      "at": "2026-12-11T18:57:02.421161+00:00",
+      "node": "strategy",
+      "text": "Countered Buyer A at ₦35,500",
+      "thread": "Buyer A"
+     },
+     {
+      "id": 50,
+      "at": "2026-12-11T18:57:02.486585+00:00",
+      "node": "offer_recorded",
+      "text": "Buyer C offered ₦33,000",
+      "thread": "Buyer C"
+     },
+     {
+      "id": 52,
+      "at": "2026-12-11T18:57:02.509190+00:00",
+      "node": "strategy",
+      "text": "Countered Buyer C at ₦35,000",
+      "thread": "Buyer C"
+     },
+     {
+      "id": 55,
+      "at": "2026-12-11T18:57:02.549997+00:00",
+      "node": "offer_recorded",
+      "text": "Buyer B offered ₦33,500",
+      "thread": "Buyer B"
+     },
+     {
+      "id": 57,
+      "at": "2026-12-11T18:57:02.576411+00:00",
+      "node": "strategy",
+      "text": "Countered Buyer B at ₦34,000",
+      "thread": "Buyer B"
+     }
+    ]
+   }
+  },
+  {
+   "label": "Yoruba buyer raises to ₦34,500",
+   "board": {
+    "listing": {
+     "id": "6fdd8457-6d89-4557-ac3f-c06776357747",
+     "status": "active",
+     "mode": "sell",
+     "commodity": {
+      "id": "maize",
+      "en": "maize",
+      "local": "masara"
+     },
+     "quantity": 20.0,
+     "unit": {
+      "id": "bag_100kg",
+      "en": "bags",
+      "one_en": "bag",
+      "local": "buhu"
+     },
+     "location": "Zaria",
+     "state": "Kaduna",
+     "floor_ngn": 30000,
+     "target_ngn": null,
+     "opening_ask_ngn": 36000,
+     "activated_at": "2026-12-11T18:57:01.439508+00:00",
+     "deadline_at": "2026-12-11T19:00:01.439508+00:00",
+     "owner": {
+      "first_name": "Musa",
+      "lang": "ha"
+     },
+     "source": {
+      "text": "Ina da buhu ashirin na masara a Zaria. Ba zan sayar ƙasa da naira dubu talatin a buhu ba.",
+      "gloss": "I have twenty bags of maize in Zaria. I won't sell for less than thirty thousand naira a bag.",
+      "lang": "ha",
+      "has_audio": false
+     }
+    },
+    "threads": [
+     {
+      "id": "c62feb77-1167-4a32-a60b-10be50e4e7da",
+      "alias": "Buyer A",
+      "lang": "yo",
+      "state": null,
+      "status": "best",
+      "raw_status": "offer_made",
+      "best_offer_ngn": 34500,
+      "our_ask_ngn": 35500,
+      "rounds": 3,
+      "simulated": true,
+      "paused": false,
+      "trail": [
+       28500,
+       32000,
+       34500
+      ],
+      "messages": [
+       {
+        "dir": "in",
+        "text": "Màá san ₦28,500 fún àpò kan.",
+        "lang": "yo",
+        "at": "2026-12-11T18:57:02.113246+00:00",
+        "gloss": "I'll pay ₦28,500 a bag.",
+        "voice": false
+       },
+       {
+        "dir": "out",
+        "text": "Ẹ ṣé. A lè gbà ₦36,000 fún àpò kan.",
+        "lang": "yo",
+        "at": "2026-12-11T18:57:02.139100+00:00",
+        "gloss": "Thank you. We can do ₦36,000 per bag.",
+        "voice": false
+       },
+       {
+        "dir": "in",
+        "text": "Ó dáa, màá san ₦32,000.",
+        "lang": "yo",
+        "at": "2026-12-11T18:57:02.389961+00:00",
+        "gloss": "Fine, I'll pay ₦32,000.",
+        "voice": false
+       },
+       {
+        "dir": "out",
+        "text": "Ẹ ṣé. A lè gbà ₦35,500 fún àpò kan.",
+        "lang": "yo",
+        "at": "2026-12-11T18:57:02.447143+00:00",
+        "gloss": "Thank you. We can do ₦35,500 per bag.",
+        "voice": false
+       },
+       {
+        "dir": "in",
+        "text": "Ó dáa, màá san ₦34,500.",
+        "lang": "yo",
+        "at": "2026-12-11T18:57:02.616309+00:00",
+        "gloss": "Fine, I'll pay ₦34,500.",
+        "voice": false
+       },
+       {
+        "dir": "out",
+        "text": "Ẹ ṣé. Ẹ jẹ́ kí n padà sọ́dọ̀ yín láìpẹ́.",
+        "lang": "yo",
+        "at": "2026-12-11T18:57:02.642724+00:00",
+        "gloss": "Thank you. Let me come back to you shortly.",
+        "voice": false
+       }
+      ]
+     },
+     {
+      "id": "9207394b-a321-4d35-a304-d6399d99b1d6",
+      "alias": "Buyer B",
+      "lang": "ig",
+      "state": null,
+      "status": "countered",
+      "raw_status": "countered",
+      "best_offer_ngn": 33500,
+      "our_ask_ngn": 34000,
+      "rounds": 3,
+      "simulated": true,
+      "paused": false,
+      "trail": [
+       27000,
+       31000,
+       33500
+      ],
+      "messages": [
+       {
+        "dir": "in",
+        "text": "Enwere m ike ịkwụ ₦27,000 otu akpa.",
+        "lang": "ig",
+        "at": "2026-12-11T18:57:02.005473+00:00",
+        "gloss": "I can pay ₦27,000 a bag.",
+        "voice": false
+       },
+       {
+        "dir": "out",
+        "text": "Daalụ. Anyị nwere ike ịnabata ₦36,000 otu akpa.",
+        "lang": "ig",
+        "at": "2026-12-11T18:57:02.047255+00:00",
+        "gloss": "Thank you. We can do ₦36,000 per bag.",
+        "voice": false
+       },
+       {
+        "dir": "in",
+        "text": "Ọ dị mma, ₦31,000 otu akpa.",
+        "lang": "ig",
+        "at": "2026-12-11T18:57:02.250642+00:00",
+        "gloss": "All right, ₦31,000 a bag.",
+        "voice": false
+       },
+       {
+        "dir": "out",
+        "text": "Daalụ. Anyị nwere ike ịnabata ₦36,000 otu akpa.",
+        "lang": "ig",
+        "at": "2026-12-11T18:57:02.282121+00:00",
+        "gloss": "Thank you. We can do ₦36,000 per bag.",
+        "voice": false
+       },
+       {
+        "dir": "in",
+        "text": "M ga-akwụ ₦33,500.",
+        "lang": "ig",
+        "at": "2026-12-11T18:57:02.542762+00:00",
+        "gloss": "I'll pay ₦33,500.",
+        "voice": false
+       },
+       {
+        "dir": "out",
+        "text": "Daalụ. Anyị nwere ike ịnabata ₦34,000 otu akpa.",
+        "lang": "ig",
+        "at": "2026-12-11T18:57:02.582460+00:00",
+        "gloss": "Thank you. We can do ₦34,000 per bag.",
+        "voice": false
+       }
+      ]
+     },
+     {
+      "id": "3750aa90-2a1b-4ecd-a310-9b5727eb2515",
+      "alias": "Buyer C",
+      "lang": "pcm",
+      "state": null,
+      "status": "countered",
+      "raw_status": "countered",
+      "best_offer_ngn": 33000,
+      "our_ask_ngn": 35000,
+      "rounds": 2,
+      "simulated": true,
+      "paused": false,
+      "trail": [
+       29000,
+       33000
+      ],
+      "messages": [
+       {
+        "dir": "out",
+        "text": "How far. I be Ọjà, AI assistant wey dey help sell 20 bag of corn for Zaria. Wetin be your best price per bag?",
+        "lang": "pcm",
+        "at": "2026-12-11T18:57:01.940065+00:00",
+        "gloss": "Hello. I'm Ọjà, an AI assistant helping sell 20 bags of maize in Zaria. What's your best price per bag?",
+        "voice": false
+       },
+       {
+        "dir": "in",
+        "text": "I fit pay ₦29,000 per bag.",
+        "lang": "en",
+        "at": "2026-12-11T18:57:02.193416+00:00",
+        "gloss": "I can pay ₦29,000 a bag.",
+        "voice": false
+       },
+       {
+        "dir": "out",
+        "text": "Thank you. We fit do ₦36,000 per bag.",
+        "lang": "pcm",
+        "at": "2026-12-11T18:57:02.227223+00:00",
+        "gloss": "Thank you. We can do ₦36,000 per bag.",
+        "voice": false
+       },
+       {
+        "dir": "in",
+        "text": "Make we do ₦33,000 abeg.",
+        "lang": "pcm",
+        "at": "2026-12-11T18:57:02.477361+00:00",
+        "gloss": "Let's do ₦33,000, please.",
+        "voice": false
+       },
+       {
+        "dir": "out",
+        "text": "Thank you. We fit do ₦35,000 per bag.",
+        "lang": "pcm",
+        "at": "2026-12-11T18:57:02.514607+00:00",
+        "gloss": "Thank you. We can do ₦35,000 per bag.",
+        "voice": false
+       }
+      ]
+     },
+     {
+      "id": "2ada6131-86cd-4b50-b2b7-02fa55098722",
+      "alias": "Buyer D",
+      "lang": "ha",
+      "state": null,
+      "status": "countered",
+      "raw_status": "countered",
+      "best_offer_ngn": 28000,
+      "our_ask_ngn": 36000,
+      "rounds": 1,
+      "simulated": true,
+      "paused": false,
+      "trail": [
+       28000
+      ],
+      "messages": [
+       {
+        "dir": "out",
+        "text": "Sannu. Ni ne Ọjà, mataimaki na AI da ke taimaka wa sayar da masara buhu 20 a Zaria. Nawa ne mafi kyawun farashinka a kowane buhu?",
+        "lang": "ha",
+        "at": "2026-12-11T18:57:01.948277+00:00",
+        "gloss": "Hello. I'm Ọjà, an AI assistant helping sell 20 bags of maize in Zaria. What's your best price per bag?",
+        "voice": false
+       },
+       {
+        "dir": "in",
+        "text": "Zan biya ₦560,000 duka buhunan.",
+        "lang": "ha",
+        "at": "2026-12-11T18:57:02.068547+00:00",
+        "gloss": "I'll pay ₦560,000 for all the bags.",
+        "voice": false
+       },
+       {
+        "dir": "out",
+        "text": "Na gode. Za mu iya karɓar ₦36,000 a kowane buhu.",
+        "lang": "ha",
+        "at": "2026-12-11T18:57:02.092636+00:00",
+        "gloss": "Thank you. We can do ₦36,000 per bag.",
+        "voice": false
+       }
+      ]
+     },
+     {
+      "id": "380b9da5-4843-469f-9f84-f4bd7cbccc0e",
+      "alias": "Buyer E",
+      "lang": "en",
+      "state": null,
+      "status": "declined",
+      "raw_status": "declined",
+      "best_offer_ngn": null,
+      "our_ask_ngn": null,
+      "rounds": 0,
+      "simulated": true,
+      "paused": false,
+      "trail": [],
+      "messages": [
+       {
+        "dir": "out",
+        "text": "Hello. I'm Ọjà, an AI assistant helping sell 20 bags of maize in Zaria. What's your best price per bag?",
+        "lang": "en",
+        "at": "2026-12-11T18:57:01.955240+00:00",
+        "gloss": "Hello. I'm Ọjà, an AI assistant helping sell 20 bags of maize in Zaria. What's your best price per bag?",
+        "voice": false
+       },
+       {
+        "dir": "in",
+        "text": "stop",
+        "lang": "en",
+        "at": "2026-12-11T18:57:02.161664+00:00",
+        "gloss": "stop",
+        "voice": false
+       }
+      ]
+     },
+     {
+      "id": "53d0ecf6-d5f8-47fc-9d7c-ec6d001fc8da",
+      "alias": "Buyer F",
+      "lang": "yo",
+      "state": null,
+      "status": "countered",
+      "raw_status": "countered",
+      "best_offer_ngn": 30000,
+      "our_ask_ngn": 35500,
+      "rounds": 1,
+      "simulated": true,
+      "paused": false,
+      "trail": [
+       30000
+      ],
+      "messages": [
+       {
+        "dir": "out",
+        "text": "Ẹ kú àsìkò yìí. Èmi ni Ọjà, olùrànlọ́wọ́ AI tí ń bá ta àgbàdo 20 àpò ní Zaria. Kí ni iye tó dára jù tí ẹ lè san fún àpò kan?",
+        "lang": "yo",
+        "at": "2026-12-11T18:57:01.962126+00:00",
+        "gloss": "Hello. I'm Ọjà, an AI assistant helping sell 20 bags of maize in Zaria. What's your best price per bag?",
+        "voice": false
+       },
+       {
+        "dir": "in",
+        "text": "₦30,000 ni mo lè san fún àpò kan.",
+        "lang": "yo",
+        "at": "2026-12-11T18:57:02.317098+00:00",
+        "gloss": "₦30,000 a bag is what I can pay.",
+        "voice": false
+       },
+       {
+        "dir": "out",
+        "text": "Olùrà mìíràn ti fún wa ní ₦31,000. Tí ẹ bá lè san ₦35,500 fún àpò kan, tiyín ni.",
+        "lang": "yo",
+        "at": "2026-12-11T18:57:02.358340+00:00",
+        "gloss": "Another buyer has offered ₦31,000. If you can pay ₦35,500 per bag, it's yours.",
+        "voice": false
+       }
+      ]
+     }
+    ],
+    "best": {
+     "thread_id": "c62feb77-1167-4a32-a60b-10be50e4e7da",
+     "alias": "Buyer A",
+     "amount_ngn": 34500,
+     "vs_floor_pct": 15.0,
+     "first_offer_ngn": 27000,
+     "uplift_pct": 27.8
+    },
+    "deal": null,
+    "simulated": true,
+    "timeline": [
+     {
+      "id": 5,
+      "at": "2026-12-11T18:57:01.908239+00:00",
+      "node": "match",
+      "text": "Matched 6 buyers · opening ask ₦36,000",
+      "thread": null
+     },
+     {
+      "id": 13,
+      "at": "2026-12-11T18:57:02.016408+00:00",
+      "node": "offer_recorded",
+      "text": "Buyer B offered ₦27,000",
+      "thread": "Buyer B"
+     },
+     {
+      "id": 15,
+      "at": "2026-12-11T18:57:02.041582+00:00",
+      "node": "strategy",
+      "text": "Countered Buyer B at ₦36,000",
+      "thread": "Buyer B"
+     },
+     {
+      "id": 18,
+      "at": "2026-12-11T18:57:02.074732+00:00",
+      "node": "offer_recorded",
+      "text": "Buyer D offered ₦28,000 (converted from total)",
+      "thread": "Buyer D"
+     },
+     {
+      "id": 20,
+      "at": "2026-12-11T18:57:02.089308+00:00",
+      "node": "strategy",
+      "text": "Countered Buyer D at ₦36,000",
+      "thread": "Buyer D"
+     },
+     {
+      "id": 23,
+      "at": "2026-12-11T18:57:02.118588+00:00",
+      "node": "offer_recorded",
+      "text": "Buyer A offered ₦28,500",
+      "thread": "Buyer A"
+     },
+     {
+      "id": 25,
+      "at": "2026-12-11T18:57:02.134311+00:00",
+      "node": "strategy",
+      "text": "Countered Buyer A at ₦36,000",
+      "thread": "Buyer A"
+     },
+     {
+      "id": 28,
+      "at": "2026-12-11T18:57:02.171904+00:00",
+      "node": "stop",
+      "text": "Buyer E asked to stop: opted out, no more messages",
+      "thread": "Buyer E"
+     },
+     {
+      "id": 30,
+      "at": "2026-12-11T18:57:02.203227+00:00",
+      "node": "offer_recorded",
+      "text": "Buyer C offered ₦29,000",
+      "thread": "Buyer C"
+     },
+     {
+      "id": 32,
+      "at": "2026-12-11T18:57:02.223490+00:00",
+      "node": "strategy",
+      "text": "Countered Buyer C at ₦36,000",
+      "thread": "Buyer C"
+     },
+     {
+      "id": 35,
+      "at": "2026-12-11T18:57:02.257890+00:00",
+      "node": "offer_recorded",
+      "text": "Buyer B offered ₦31,000",
+      "thread": "Buyer B"
+     },
+     {
+      "id": 37,
+      "at": "2026-12-11T18:57:02.274800+00:00",
+      "node": "strategy",
+      "text": "Countered Buyer B at ₦36,000",
+      "thread": "Buyer B"
+     },
+     {
+      "id": 40,
+      "at": "2026-12-11T18:57:02.326097+00:00",
+      "node": "offer_recorded",
+      "text": "Buyer F offered ₦30,000",
+      "thread": "Buyer F"
+     },
+     {
+      "id": 42,
+      "at": "2026-12-11T18:57:02.350281+00:00",
+      "node": "strategy",
+      "text": "Countered Buyer F at ₦35,500 using Buyer B's real offer",
+      "thread": "Buyer F"
+     },
+     {
+      "id": 45,
+      "at": "2026-12-11T18:57:02.398091+00:00",
+      "node": "offer_recorded",
+      "text": "Buyer A offered ₦32,000",
+      "thread": "Buyer A"
+     },
+     {
+      "id": 47,
+      "at": "2026-12-11T18:57:02.421161+00:00",
+      "node": "strategy",
+      "text": "Countered Buyer A at ₦35,500",
+      "thread": "Buyer A"
+     },
+     {
+      "id": 50,
+      "at": "2026-12-11T18:57:02.486585+00:00",
+      "node": "offer_recorded",
+      "text": "Buyer C offered ₦33,000",
+      "thread": "Buyer C"
+     },
+     {
+      "id": 52,
+      "at": "2026-12-11T18:57:02.509190+00:00",
+      "node": "strategy",
+      "text": "Countered Buyer C at ₦35,000",
+      "thread": "Buyer C"
+     },
+     {
+      "id": 55,
+      "at": "2026-12-11T18:57:02.549997+00:00",
+      "node": "offer_recorded",
+      "text": "Buyer B offered ₦33,500",
+      "thread": "Buyer B"
+     },
+     {
+      "id": 57,
+      "at": "2026-12-11T18:57:02.576411+00:00",
+      "node": "strategy",
+      "text": "Countered Buyer B at ₦34,000",
+      "thread": "Buyer B"
+     },
+     {
+      "id": 60,
+      "at": "2026-12-11T18:57:02.624322+00:00",
+      "node": "offer_recorded",
+      "text": "Buyer A offered ₦34,500",
+      "thread": "Buyer A"
+     },
+     {
+      "id": 62,
+      "at": "2026-12-11T18:57:02.637975+00:00",
+      "node": "strategy",
+      "text": "Holding Buyer A: their offer meets our ask",
+      "thread": "Buyer A"
+     }
+    ]
+   }
+  },
+  {
+   "label": "deadline: confirm with the best buyer",
+   "board": {
+    "listing": {
+     "id": "6fdd8457-6d89-4557-ac3f-c06776357747",
+     "status": "closing",
+     "mode": "sell",
+     "commodity": {
+      "id": "maize",
+      "en": "maize",
+      "local": "masara"
+     },
+     "quantity": 20.0,
+     "unit": {
+      "id": "bag_100kg",
+      "en": "bags",
+      "one_en": "bag",
+      "local": "buhu"
+     },
+     "location": "Zaria",
+     "state": "Kaduna",
+     "floor_ngn": 30000,
+     "target_ngn": null,
+     "opening_ask_ngn": 36000,
+     "activated_at": "2026-12-11T18:57:01.439508+00:00",
+     "deadline_at": "2026-12-11T19:00:01.439508+00:00",
+     "owner": {
+      "first_name": "Musa",
+      "lang": "ha"
+     },
+     "source": {
+      "text": "Ina da buhu ashirin na masara a Zaria. Ba zan sayar ƙasa da naira dubu talatin a buhu ba.",
+      "gloss": "I have twenty bags of maize in Zaria. I won't sell for less than thirty thousand naira a bag.",
+      "lang": "ha",
+      "has_audio": false
+     }
+    },
+    "threads": [
+     {
+      "id": "c62feb77-1167-4a32-a60b-10be50e4e7da",
+      "alias": "Buyer A",
+      "lang": "yo",
+      "state": null,
+      "status": "confirming",
+      "raw_status": "offer_made",
+      "best_offer_ngn": 34500,
+      "our_ask_ngn": 35500,
+      "rounds": 3,
+      "simulated": true,
+      "paused": false,
+      "trail": [
+       28500,
+       32000,
+       34500
+      ],
+      "messages": [
+       {
+        "dir": "out",
+        "text": "Ẹ ṣé. A lè gbà ₦36,000 fún àpò kan.",
+        "lang": "yo",
+        "at": "2026-12-11T18:57:02.139100+00:00",
+        "gloss": "Thank you. We can do ₦36,000 per bag.",
+        "voice": false
+       },
+       {
+        "dir": "in",
+        "text": "Ó dáa, màá san ₦32,000.",
+        "lang": "yo",
+        "at": "2026-12-11T18:57:02.389961+00:00",
+        "gloss": "Fine, I'll pay ₦32,000.",
+        "voice": false
+       },
+       {
+        "dir": "out",
+        "text": "Ẹ ṣé. A lè gbà ₦35,500 fún àpò kan.",
+        "lang": "yo",
+        "at": "2026-12-11T18:57:02.447143+00:00",
+        "gloss": "Thank you. We can do ₦35,500 per bag.",
+        "voice": false
+       },
+       {
+        "dir": "in",
+        "text": "Ó dáa, màá san ₦34,500.",
+        "lang": "yo",
+        "at": "2026-12-11T18:57:02.616309+00:00",
+        "gloss": "Fine, I'll pay ₦34,500.",
+        "voice": false
+       },
+       {
+        "dir": "out",
+        "text": "Ẹ ṣé. Ẹ jẹ́ kí n padà sọ́dọ̀ yín láìpẹ́.",
+        "lang": "yo",
+        "at": "2026-12-11T18:57:02.642724+00:00",
+        "gloss": "Thank you. Let me come back to you shortly.",
+        "voice": false
+       },
+       {
+        "dir": "out",
+        "text": "Ìdúnàá: àgbàdo 20 àpò ní ₦34,500 fún àpò kan, ẹ máa wá gbé e láàrin ọjọ́ méjì. Ṣé bẹ́ẹ̀ ni?",
+        "lang": "yo",
+        "at": "2026-12-11T18:57:02.673494+00:00",
+        "gloss": "Deal: 20 bags of maize at ₦34,500 per bag, you pick up láàrin ọjọ́ méjì. Correct?",
+        "voice": false
+       }
+      ]
+     },
+     {
+      "id": "9207394b-a321-4d35-a304-d6399d99b1d6",
+      "alias": "Buyer B",
+      "lang": "ig",
+      "state": null,
+      "status": "countered",
+      "raw_status": "countered",
+      "best_offer_ngn": 33500,
+      "our_ask_ngn": 34000,
+      "rounds": 3,
+      "simulated": true,
+      "paused": false,
+      "trail": [
+       27000,
+       31000,
+       33500
+      ],
+      "messages": [
+       {
+        "dir": "in",
+        "text": "Enwere m ike ịkwụ ₦27,000 otu akpa.",
+        "lang": "ig",
+        "at": "2026-12-11T18:57:02.005473+00:00",
+        "gloss": "I can pay ₦27,000 a bag.",
+        "voice": false
+       },
+       {
+        "dir": "out",
+        "text": "Daalụ. Anyị nwere ike ịnabata ₦36,000 otu akpa.",
+        "lang": "ig",
+        "at": "2026-12-11T18:57:02.047255+00:00",
+        "gloss": "Thank you. We can do ₦36,000 per bag.",
+        "voice": false
+       },
+       {
+        "dir": "in",
+        "text": "Ọ dị mma, ₦31,000 otu akpa.",
+        "lang": "ig",
+        "at": "2026-12-11T18:57:02.250642+00:00",
+        "gloss": "All right, ₦31,000 a bag.",
+        "voice": false
+       },
+       {
+        "dir": "out",
+        "text": "Daalụ. Anyị nwere ike ịnabata ₦36,000 otu akpa.",
+        "lang": "ig",
+        "at": "2026-12-11T18:57:02.282121+00:00",
+        "gloss": "Thank you. We can do ₦36,000 per bag.",
+        "voice": false
+       },
+       {
+        "dir": "in",
+        "text": "M ga-akwụ ₦33,500.",
+        "lang": "ig",
+        "at": "2026-12-11T18:57:02.542762+00:00",
+        "gloss": "I'll pay ₦33,500.",
+        "voice": false
+       },
+       {
+        "dir": "out",
+        "text": "Daalụ. Anyị nwere ike ịnabata ₦34,000 otu akpa.",
+        "lang": "ig",
+        "at": "2026-12-11T18:57:02.582460+00:00",
+        "gloss": "Thank you. We can do ₦34,000 per bag.",
+        "voice": false
+       }
+      ]
+     },
+     {
+      "id": "3750aa90-2a1b-4ecd-a310-9b5727eb2515",
+      "alias": "Buyer C",
+      "lang": "pcm",
+      "state": null,
+      "status": "countered",
+      "raw_status": "countered",
+      "best_offer_ngn": 33000,
+      "our_ask_ngn": 35000,
+      "rounds": 2,
+      "simulated": true,
+      "paused": false,
+      "trail": [
+       29000,
+       33000
+      ],
+      "messages": [
+       {
+        "dir": "out",
+        "text": "How far. I be Ọjà, AI assistant wey dey help sell 20 bag of corn for Zaria. Wetin be your best price per bag?",
+        "lang": "pcm",
+        "at": "2026-12-11T18:57:01.940065+00:00",
+        "gloss": "Hello. I'm Ọjà, an AI assistant helping sell 20 bags of maize in Zaria. What's your best price per bag?",
+        "voice": false
+       },
+       {
+        "dir": "in",
+        "text": "I fit pay ₦29,000 per bag.",
+        "lang": "en",
+        "at": "2026-12-11T18:57:02.193416+00:00",
+        "gloss": "I can pay ₦29,000 a bag.",
+        "voice": false
+       },
+       {
+        "dir": "out",
+        "text": "Thank you. We fit do ₦36,000 per bag.",
+        "lang": "pcm",
+        "at": "2026-12-11T18:57:02.227223+00:00",
+        "gloss": "Thank you. We can do ₦36,000 per bag.",
+        "voice": false
+       },
+       {
+        "dir": "in",
+        "text": "Make we do ₦33,000 abeg.",
+        "lang": "pcm",
+        "at": "2026-12-11T18:57:02.477361+00:00",
+        "gloss": "Let's do ₦33,000, please.",
+        "voice": false
+       },
+       {
+        "dir": "out",
+        "text": "Thank you. We fit do ₦35,000 per bag.",
+        "lang": "pcm",
+        "at": "2026-12-11T18:57:02.514607+00:00",
+        "gloss": "Thank you. We can do ₦35,000 per bag.",
+        "voice": false
+       }
+      ]
+     },
+     {
+      "id": "2ada6131-86cd-4b50-b2b7-02fa55098722",
+      "alias": "Buyer D",
+      "lang": "ha",
+      "state": null,
+      "status": "countered",
+      "raw_status": "countered",
+      "best_offer_ngn": 28000,
+      "our_ask_ngn": 36000,
+      "rounds": 1,
+      "simulated": true,
+      "paused": false,
+      "trail": [
+       28000
+      ],
+      "messages": [
+       {
+        "dir": "out",
+        "text": "Sannu. Ni ne Ọjà, mataimaki na AI da ke taimaka wa sayar da masara buhu 20 a Zaria. Nawa ne mafi kyawun farashinka a kowane buhu?",
+        "lang": "ha",
+        "at": "2026-12-11T18:57:01.948277+00:00",
+        "gloss": "Hello. I'm Ọjà, an AI assistant helping sell 20 bags of maize in Zaria. What's your best price per bag?",
+        "voice": false
+       },
+       {
+        "dir": "in",
+        "text": "Zan biya ₦560,000 duka buhunan.",
+        "lang": "ha",
+        "at": "2026-12-11T18:57:02.068547+00:00",
+        "gloss": "I'll pay ₦560,000 for all the bags.",
+        "voice": false
+       },
+       {
+        "dir": "out",
+        "text": "Na gode. Za mu iya karɓar ₦36,000 a kowane buhu.",
+        "lang": "ha",
+        "at": "2026-12-11T18:57:02.092636+00:00",
+        "gloss": "Thank you. We can do ₦36,000 per bag.",
+        "voice": false
+       }
+      ]
+     },
+     {
+      "id": "380b9da5-4843-469f-9f84-f4bd7cbccc0e",
+      "alias": "Buyer E",
+      "lang": "en",
+      "state": null,
+      "status": "declined",
+      "raw_status": "declined",
+      "best_offer_ngn": null,
+      "our_ask_ngn": null,
+      "rounds": 0,
+      "simulated": true,
+      "paused": false,
+      "trail": [],
+      "messages": [
+       {
+        "dir": "out",
+        "text": "Hello. I'm Ọjà, an AI assistant helping sell 20 bags of maize in Zaria. What's your best price per bag?",
+        "lang": "en",
+        "at": "2026-12-11T18:57:01.955240+00:00",
+        "gloss": "Hello. I'm Ọjà, an AI assistant helping sell 20 bags of maize in Zaria. What's your best price per bag?",
+        "voice": false
+       },
+       {
+        "dir": "in",
+        "text": "stop",
+        "lang": "en",
+        "at": "2026-12-11T18:57:02.161664+00:00",
+        "gloss": "stop",
+        "voice": false
+       }
+      ]
+     },
+     {
+      "id": "53d0ecf6-d5f8-47fc-9d7c-ec6d001fc8da",
+      "alias": "Buyer F",
+      "lang": "yo",
+      "state": null,
+      "status": "countered",
+      "raw_status": "countered",
+      "best_offer_ngn": 30000,
+      "our_ask_ngn": 35500,
+      "rounds": 1,
+      "simulated": true,
+      "paused": false,
+      "trail": [
+       30000
+      ],
+      "messages": [
+       {
+        "dir": "out",
+        "text": "Ẹ kú àsìkò yìí. Èmi ni Ọjà, olùrànlọ́wọ́ AI tí ń bá ta àgbàdo 20 àpò ní Zaria. Kí ni iye tó dára jù tí ẹ lè san fún àpò kan?",
+        "lang": "yo",
+        "at": "2026-12-11T18:57:01.962126+00:00",
+        "gloss": "Hello. I'm Ọjà, an AI assistant helping sell 20 bags of maize in Zaria. What's your best price per bag?",
+        "voice": false
+       },
+       {
+        "dir": "in",
+        "text": "₦30,000 ni mo lè san fún àpò kan.",
+        "lang": "yo",
+        "at": "2026-12-11T18:57:02.317098+00:00",
+        "gloss": "₦30,000 a bag is what I can pay.",
+        "voice": false
+       },
+       {
+        "dir": "out",
+        "text": "Olùrà mìíràn ti fún wa ní ₦31,000. Tí ẹ bá lè san ₦35,500 fún àpò kan, tiyín ni.",
+        "lang": "yo",
+        "at": "2026-12-11T18:57:02.358340+00:00",
+        "gloss": "Another buyer has offered ₦31,000. If you can pay ₦35,500 per bag, it's yours.",
+        "voice": false
+       }
+      ]
+     }
+    ],
+    "best": {
+     "thread_id": "c62feb77-1167-4a32-a60b-10be50e4e7da",
+     "alias": "Buyer A",
+     "amount_ngn": 34500,
+     "vs_floor_pct": 15.0,
+     "first_offer_ngn": 27000,
+     "uplift_pct": 27.8
+    },
+    "deal": null,
+    "simulated": true,
+    "timeline": [
+     {
+      "id": 5,
+      "at": "2026-12-11T18:57:01.908239+00:00",
+      "node": "match",
+      "text": "Matched 6 buyers · opening ask ₦36,000",
+      "thread": null
+     },
+     {
+      "id": 13,
+      "at": "2026-12-11T18:57:02.016408+00:00",
+      "node": "offer_recorded",
+      "text": "Buyer B offered ₦27,000",
+      "thread": "Buyer B"
+     },
+     {
+      "id": 15,
+      "at": "2026-12-11T18:57:02.041582+00:00",
+      "node": "strategy",
+      "text": "Countered Buyer B at ₦36,000",
+      "thread": "Buyer B"
+     },
+     {
+      "id": 18,
+      "at": "2026-12-11T18:57:02.074732+00:00",
+      "node": "offer_recorded",
+      "text": "Buyer D offered ₦28,000 (converted from total)",
+      "thread": "Buyer D"
+     },
+     {
+      "id": 20,
+      "at": "2026-12-11T18:57:02.089308+00:00",
+      "node": "strategy",
+      "text": "Countered Buyer D at ₦36,000",
+      "thread": "Buyer D"
+     },
+     {
+      "id": 23,
+      "at": "2026-12-11T18:57:02.118588+00:00",
+      "node": "offer_recorded",
+      "text": "Buyer A offered ₦28,500",
+      "thread": "Buyer A"
+     },
+     {
+      "id": 25,
+      "at": "2026-12-11T18:57:02.134311+00:00",
+      "node": "strategy",
+      "text": "Countered Buyer A at ₦36,000",
+      "thread": "Buyer A"
+     },
+     {
+      "id": 28,
+      "at": "2026-12-11T18:57:02.171904+00:00",
+      "node": "stop",
+      "text": "Buyer E asked to stop: opted out, no more messages",
+      "thread": "Buyer E"
+     },
+     {
+      "id": 30,
+      "at": "2026-12-11T18:57:02.203227+00:00",
+      "node": "offer_recorded",
+      "text": "Buyer C offered ₦29,000",
+      "thread": "Buyer C"
+     },
+     {
+      "id": 32,
+      "at": "2026-12-11T18:57:02.223490+00:00",
+      "node": "strategy",
+      "text": "Countered Buyer C at ₦36,000",
+      "thread": "Buyer C"
+     },
+     {
+      "id": 35,
+      "at": "2026-12-11T18:57:02.257890+00:00",
+      "node": "offer_recorded",
+      "text": "Buyer B offered ₦31,000",
+      "thread": "Buyer B"
+     },
+     {
+      "id": 37,
+      "at": "2026-12-11T18:57:02.274800+00:00",
+      "node": "strategy",
+      "text": "Countered Buyer B at ₦36,000",
+      "thread": "Buyer B"
+     },
+     {
+      "id": 40,
+      "at": "2026-12-11T18:57:02.326097+00:00",
+      "node": "offer_recorded",
+      "text": "Buyer F offered ₦30,000",
+      "thread": "Buyer F"
+     },
+     {
+      "id": 42,
+      "at": "2026-12-11T18:57:02.350281+00:00",
+      "node": "strategy",
+      "text": "Countered Buyer F at ₦35,500 using Buyer B's real offer",
+      "thread": "Buyer F"
+     },
+     {
+      "id": 45,
+      "at": "2026-12-11T18:57:02.398091+00:00",
+      "node": "offer_recorded",
+      "text": "Buyer A offered ₦32,000",
+      "thread": "Buyer A"
+     },
+     {
+      "id": 47,
+      "at": "2026-12-11T18:57:02.421161+00:00",
+      "node": "strategy",
+      "text": "Countered Buyer A at ₦35,500",
+      "thread": "Buyer A"
+     },
+     {
+      "id": 50,
+      "at": "2026-12-11T18:57:02.486585+00:00",
+      "node": "offer_recorded",
+      "text": "Buyer C offered ₦33,000",
+      "thread": "Buyer C"
+     },
+     {
+      "id": 52,
+      "at": "2026-12-11T18:57:02.509190+00:00",
+      "node": "strategy",
+      "text": "Countered Buyer C at ₦35,000",
+      "thread": "Buyer C"
+     },
+     {
+      "id": 55,
+      "at": "2026-12-11T18:57:02.549997+00:00",
+      "node": "offer_recorded",
+      "text": "Buyer B offered ₦33,500",
+      "thread": "Buyer B"
+     },
+     {
+      "id": 57,
+      "at": "2026-12-11T18:57:02.576411+00:00",
+      "node": "strategy",
+      "text": "Countered Buyer B at ₦34,000",
+      "thread": "Buyer B"
+     },
+     {
+      "id": 60,
+      "at": "2026-12-11T18:57:02.624322+00:00",
+      "node": "offer_recorded",
+      "text": "Buyer A offered ₦34,500",
+      "thread": "Buyer A"
+     },
+     {
+      "id": 62,
+      "at": "2026-12-11T18:57:02.637975+00:00",
+      "node": "strategy",
+      "text": "Holding Buyer A: their offer meets our ask",
+      "thread": "Buyer A"
+     },
+     {
+      "id": 64,
+      "at": "2026-12-11T18:57:02.667456+00:00",
+      "node": "market_decide",
+      "text": "Market decision: close (deadline, best offer above floor)",
+      "thread": null
+     },
+     {
+      "id": 65,
+      "at": "2026-12-11T18:57:02.667477+00:00",
+      "node": "close_begin",
+      "text": "Asked Buyer A to confirm ₦34,500",
+      "thread": "Buyer A"
+     }
+    ]
+   }
+  },
+  {
+   "label": "deal closed",
+   "board": {
+    "listing": {
+     "id": "6fdd8457-6d89-4557-ac3f-c06776357747",
+     "status": "closed_won",
+     "mode": "sell",
+     "commodity": {
+      "id": "maize",
+      "en": "maize",
+      "local": "masara"
+     },
+     "quantity": 20.0,
+     "unit": {
+      "id": "bag_100kg",
+      "en": "bags",
+      "one_en": "bag",
+      "local": "buhu"
+     },
+     "location": "Zaria",
+     "state": "Kaduna",
+     "floor_ngn": 30000,
+     "target_ngn": null,
+     "opening_ask_ngn": 36000,
+     "activated_at": "2026-12-11T18:57:01.439508+00:00",
+     "deadline_at": "2026-12-11T19:00:01.439508+00:00",
+     "owner": {
+      "first_name": "Musa",
+      "lang": "ha"
+     },
+     "source": {
+      "text": "Ina da buhu ashirin na masara a Zaria. Ba zan sayar ƙasa da naira dubu talatin a buhu ba.",
+      "gloss": "I have twenty bags of maize in Zaria. I won't sell for less than thirty thousand naira a bag.",
+      "lang": "ha",
+      "has_audio": false
+     }
+    },
+    "threads": [
+     {
+      "id": "c62feb77-1167-4a32-a60b-10be50e4e7da",
+      "alias": "Buyer A",
+      "lang": "yo",
+      "state": null,
+      "status": "won",
+      "raw_status": "accepted",
+      "best_offer_ngn": 34500,
+      "our_ask_ngn": 35500,
+      "rounds": 3,
+      "simulated": true,
+      "paused": false,
+      "trail": [
+       28500,
+       32000,
+       34500
+      ],
+      "messages": [
+       {
+        "dir": "in",
+        "text": "Ó dáa, màá san ₦32,000.",
+        "lang": "yo",
+        "at": "2026-12-11T18:57:02.389961+00:00",
+        "gloss": "Fine, I'll pay ₦32,000.",
+        "voice": false
+       },
+       {
+        "dir": "out",
+        "text": "Ẹ ṣé. A lè gbà ₦35,500 fún àpò kan.",
+        "lang": "yo",
+        "at": "2026-12-11T18:57:02.447143+00:00",
+        "gloss": "Thank you. We can do ₦35,500 per bag.",
+        "voice": false
+       },
+       {
+        "dir": "in",
+        "text": "Ó dáa, màá san ₦34,500.",
+        "lang": "yo",
+        "at": "2026-12-11T18:57:02.616309+00:00",
+        "gloss": "Fine, I'll pay ₦34,500.",
+        "voice": false
+       },
+       {
+        "dir": "out",
+        "text": "Ẹ ṣé. Ẹ jẹ́ kí n padà sọ́dọ̀ yín láìpẹ́.",
+        "lang": "yo",
+        "at": "2026-12-11T18:57:02.642724+00:00",
+        "gloss": "Thank you. Let me come back to you shortly.",
+        "voice": false
+       },
+       {
+        "dir": "out",
+        "text": "Ìdúnàá: àgbàdo 20 àpò ní ₦34,500 fún àpò kan, ẹ máa wá gbé e láàrin ọjọ́ méjì. Ṣé bẹ́ẹ̀ ni?",
+        "lang": "yo",
+        "at": "2026-12-11T18:57:02.673494+00:00",
+        "gloss": "Deal: 20 bags of maize at ₦34,500 per bag, you pick up láàrin ọjọ́ méjì. Correct?",
+        "voice": false
+       },
+       {
+        "dir": "out",
+        "text": "Ó ti parí ní ₦34,500 fún àpò kan! A ó fi ìwé ìdúnàá ránṣẹ́ sí yín báyìí.",
+        "lang": "yo",
+        "at": "2026-12-11T18:57:03.796650+00:00",
+        "gloss": "Deal done at ₦34,500 per bag! Sending you the deal sheet now.",
+        "voice": false
+       }
+      ]
+     },
+     {
+      "id": "9207394b-a321-4d35-a304-d6399d99b1d6",
+      "alias": "Buyer B",
+      "lang": "ig",
+      "state": null,
+      "status": "released",
+      "raw_status": "released",
+      "best_offer_ngn": 33500,
+      "our_ask_ngn": 34000,
+      "rounds": 3,
+      "simulated": true,
+      "paused": false,
+      "trail": [
+       27000,
+       31000,
+       33500
+      ],
+      "messages": [
+       {
+        "dir": "out",
+        "text": "Daalụ. Anyị nwere ike ịnabata ₦36,000 otu akpa.",
+        "lang": "ig",
+        "at": "2026-12-11T18:57:02.047255+00:00",
+        "gloss": "Thank you. We can do ₦36,000 per bag.",
+        "voice": false
+       },
+       {
+        "dir": "in",
+        "text": "Ọ dị mma, ₦31,000 otu akpa.",
+        "lang": "ig",
+        "at": "2026-12-11T18:57:02.250642+00:00",
+        "gloss": "All right, ₦31,000 a bag.",
+        "voice": false
+       },
+       {
+        "dir": "out",
+        "text": "Daalụ. Anyị nwere ike ịnabata ₦36,000 otu akpa.",
+        "lang": "ig",
+        "at": "2026-12-11T18:57:02.282121+00:00",
+        "gloss": "Thank you. We can do ₦36,000 per bag.",
+        "voice": false
+       },
+       {
+        "dir": "in",
+        "text": "M ga-akwụ ₦33,500.",
+        "lang": "ig",
+        "at": "2026-12-11T18:57:02.542762+00:00",
+        "gloss": "I'll pay ₦33,500.",
+        "voice": false
+       },
+       {
+        "dir": "out",
+        "text": "Daalụ. Anyị nwere ike ịnabata ₦34,000 otu akpa.",
+        "lang": "ig",
+        "at": "2026-12-11T18:57:02.582460+00:00",
+        "gloss": "Thank you. We can do ₦34,000 per bag.",
+        "voice": false
+       },
+       {
+        "dir": "out",
+        "text": "Daalụ nke ukwuu. Oge a, anyị achọtala onye ọzọ. Anyị ga-akpọtụrụ gị ọzọ.",
+        "lang": "ig",
+        "at": "2026-12-11T18:57:03.803499+00:00",
+        "gloss": "Thank you very much. This time another buyer took it. We'll reach out next time.",
+        "voice": false
+       }
+      ]
+     },
+     {
+      "id": "3750aa90-2a1b-4ecd-a310-9b5727eb2515",
+      "alias": "Buyer C",
+      "lang": "pcm",
+      "state": null,
+      "status": "released",
+      "raw_status": "released",
+      "best_offer_ngn": 33000,
+      "our_ask_ngn": 35000,
+      "rounds": 2,
+      "simulated": true,
+      "paused": false,
+      "trail": [
+       29000,
+       33000
+      ],
+      "messages": [
+       {
+        "dir": "out",
+        "text": "How far. I be Ọjà, AI assistant wey dey help sell 20 bag of corn for Zaria. Wetin be your best price per bag?",
+        "lang": "pcm",
+        "at": "2026-12-11T18:57:01.940065+00:00",
+        "gloss": "Hello. I'm Ọjà, an AI assistant helping sell 20 bags of maize in Zaria. What's your best price per bag?",
+        "voice": false
+       },
+       {
+        "dir": "in",
+        "text": "I fit pay ₦29,000 per bag.",
+        "lang": "en",
+        "at": "2026-12-11T18:57:02.193416+00:00",
+        "gloss": "I can pay ₦29,000 a bag.",
+        "voice": false
+       },
+       {
+        "dir": "out",
+        "text": "Thank you. We fit do ₦36,000 per bag.",
+        "lang": "pcm",
+        "at": "2026-12-11T18:57:02.227223+00:00",
+        "gloss": "Thank you. We can do ₦36,000 per bag.",
+        "voice": false
+       },
+       {
+        "dir": "in",
+        "text": "Make we do ₦33,000 abeg.",
+        "lang": "pcm",
+        "at": "2026-12-11T18:57:02.477361+00:00",
+        "gloss": "Let's do ₦33,000, please.",
+        "voice": false
+       },
+       {
+        "dir": "out",
+        "text": "Thank you. We fit do ₦35,000 per bag.",
+        "lang": "pcm",
+        "at": "2026-12-11T18:57:02.514607+00:00",
+        "gloss": "Thank you. We can do ₦35,000 per bag.",
+        "voice": false
+       },
+       {
+        "dir": "out",
+        "text": "Thank you well well. This time, another buyer don take am. We go reach you next time.",
+        "lang": "pcm",
+        "at": "2026-12-11T18:57:03.807946+00:00",
+        "gloss": "Thank you very much. This time another buyer took it. We'll reach out next time.",
+        "voice": false
+       }
+      ]
+     },
+     {
+      "id": "2ada6131-86cd-4b50-b2b7-02fa55098722",
+      "alias": "Buyer D",
+      "lang": "ha",
+      "state": null,
+      "status": "released",
+      "raw_status": "released",
+      "best_offer_ngn": 28000,
+      "our_ask_ngn": 36000,
+      "rounds": 1,
+      "simulated": true,
+      "paused": false,
+      "trail": [
+       28000
+      ],
+      "messages": [
+       {
+        "dir": "out",
+        "text": "Sannu. Ni ne Ọjà, mataimaki na AI da ke taimaka wa sayar da masara buhu 20 a Zaria. Nawa ne mafi kyawun farashinka a kowane buhu?",
+        "lang": "ha",
+        "at": "2026-12-11T18:57:01.948277+00:00",
+        "gloss": "Hello. I'm Ọjà, an AI assistant helping sell 20 bags of maize in Zaria. What's your best price per bag?",
+        "voice": false
+       },
+       {
+        "dir": "in",
+        "text": "Zan biya ₦560,000 duka buhunan.",
+        "lang": "ha",
+        "at": "2026-12-11T18:57:02.068547+00:00",
+        "gloss": "I'll pay ₦560,000 for all the bags.",
+        "voice": false
+       },
+       {
+        "dir": "out",
+        "text": "Na gode. Za mu iya karɓar ₦36,000 a kowane buhu.",
+        "lang": "ha",
+        "at": "2026-12-11T18:57:02.092636+00:00",
+        "gloss": "Thank you. We can do ₦36,000 per bag.",
+        "voice": false
+       },
+       {
+        "dir": "out",
+        "text": "Na gode sosai. A wannan karon, mun samu wani mai saye. Za mu tuntuɓe ka nan gaba.",
+        "lang": "ha",
+        "at": "2026-12-11T18:57:03.813579+00:00",
+        "gloss": "Thank you very much. This time another buyer took it. We'll reach out next time.",
+        "voice": false
+       }
+      ]
+     },
+     {
+      "id": "380b9da5-4843-469f-9f84-f4bd7cbccc0e",
+      "alias": "Buyer E",
+      "lang": "en",
+      "state": null,
+      "status": "declined",
+      "raw_status": "declined",
+      "best_offer_ngn": null,
+      "our_ask_ngn": null,
+      "rounds": 0,
+      "simulated": true,
+      "paused": false,
+      "trail": [],
+      "messages": [
+       {
+        "dir": "out",
+        "text": "Hello. I'm Ọjà, an AI assistant helping sell 20 bags of maize in Zaria. What's your best price per bag?",
+        "lang": "en",
+        "at": "2026-12-11T18:57:01.955240+00:00",
+        "gloss": "Hello. I'm Ọjà, an AI assistant helping sell 20 bags of maize in Zaria. What's your best price per bag?",
+        "voice": false
+       },
+       {
+        "dir": "in",
+        "text": "stop",
+        "lang": "en",
+        "at": "2026-12-11T18:57:02.161664+00:00",
+        "gloss": "stop",
+        "voice": false
+       }
+      ]
+     },
+     {
+      "id": "53d0ecf6-d5f8-47fc-9d7c-ec6d001fc8da",
+      "alias": "Buyer F",
+      "lang": "yo",
+      "state": null,
+      "status": "released",
+      "raw_status": "released",
+      "best_offer_ngn": 30000,
+      "our_ask_ngn": 35500,
+      "rounds": 1,
+      "simulated": true,
+      "paused": false,
+      "trail": [
+       30000
+      ],
+      "messages": [
+       {
+        "dir": "out",
+        "text": "Ẹ kú àsìkò yìí. Èmi ni Ọjà, olùrànlọ́wọ́ AI tí ń bá ta àgbàdo 20 àpò ní Zaria. Kí ni iye tó dára jù tí ẹ lè san fún àpò kan?",
+        "lang": "yo",
+        "at": "2026-12-11T18:57:01.962126+00:00",
+        "gloss": "Hello. I'm Ọjà, an AI assistant helping sell 20 bags of maize in Zaria. What's your best price per bag?",
+        "voice": false
+       },
+       {
+        "dir": "in",
+        "text": "₦30,000 ni mo lè san fún àpò kan.",
+        "lang": "yo",
+        "at": "2026-12-11T18:57:02.317098+00:00",
+        "gloss": "₦30,000 a bag is what I can pay.",
+        "voice": false
+       },
+       {
+        "dir": "out",
+        "text": "Olùrà mìíràn ti fún wa ní ₦31,000. Tí ẹ bá lè san ₦35,500 fún àpò kan, tiyín ni.",
+        "lang": "yo",
+        "at": "2026-12-11T18:57:02.358340+00:00",
+        "gloss": "Another buyer has offered ₦31,000. If you can pay ₦35,500 per bag, it's yours.",
+        "voice": false
+       },
+       {
+        "dir": "out",
+        "text": "Ẹ ṣé gan-an. Ní àkókò yìí, a ti rí olùrà mìíràn. A ó kàn sí yín nígbà mìíràn.",
+        "lang": "yo",
+        "at": "2026-12-11T18:57:03.819853+00:00",
+        "gloss": "Thank you very much. This time another buyer took it. We'll reach out next time.",
+        "voice": false
+       }
+      ]
+     }
+    ],
+    "best": {
+     "thread_id": "c62feb77-1167-4a32-a60b-10be50e4e7da",
+     "alias": "Buyer A",
+     "amount_ngn": 34500,
+     "vs_floor_pct": 15.0,
+     "first_offer_ngn": 27000,
+     "uplift_pct": 27.8
+    },
+    "deal": {
+     "price_ngn": 34500,
+     "total_ngn": 690000,
+     "quantity": 20.0,
+     "alias": "Buyer A",
+     "has_sheet": true,
+     "uplift_pct": 27.8,
+     "vs_floor_pct": 15.0
+    },
+    "simulated": true,
+    "timeline": [
+     {
+      "id": 5,
+      "at": "2026-12-11T18:57:01.908239+00:00",
+      "node": "match",
+      "text": "Matched 6 buyers · opening ask ₦36,000",
+      "thread": null
+     },
+     {
+      "id": 13,
+      "at": "2026-12-11T18:57:02.016408+00:00",
+      "node": "offer_recorded",
+      "text": "Buyer B offered ₦27,000",
+      "thread": "Buyer B"
+     },
+     {
+      "id": 15,
+      "at": "2026-12-11T18:57:02.041582+00:00",
+      "node": "strategy",
+      "text": "Countered Buyer B at ₦36,000",
+      "thread": "Buyer B"
+     },
+     {
+      "id": 18,
+      "at": "2026-12-11T18:57:02.074732+00:00",
+      "node": "offer_recorded",
+      "text": "Buyer D offered ₦28,000 (converted from total)",
+      "thread": "Buyer D"
+     },
+     {
+      "id": 20,
+      "at": "2026-12-11T18:57:02.089308+00:00",
+      "node": "strategy",
+      "text": "Countered Buyer D at ₦36,000",
+      "thread": "Buyer D"
+     },
+     {
+      "id": 23,
+      "at": "2026-12-11T18:57:02.118588+00:00",
+      "node": "offer_recorded",
+      "text": "Buyer A offered ₦28,500",
+      "thread": "Buyer A"
+     },
+     {
+      "id": 25,
+      "at": "2026-12-11T18:57:02.134311+00:00",
+      "node": "strategy",
+      "text": "Countered Buyer A at ₦36,000",
+      "thread": "Buyer A"
+     },
+     {
+      "id": 28,
+      "at": "2026-12-11T18:57:02.171904+00:00",
+      "node": "stop",
+      "text": "Buyer E asked to stop: opted out, no more messages",
+      "thread": "Buyer E"
+     },
+     {
+      "id": 30,
+      "at": "2026-12-11T18:57:02.203227+00:00",
+      "node": "offer_recorded",
+      "text": "Buyer C offered ₦29,000",
+      "thread": "Buyer C"
+     },
+     {
+      "id": 32,
+      "at": "2026-12-11T18:57:02.223490+00:00",
+      "node": "strategy",
+      "text": "Countered Buyer C at ₦36,000",
+      "thread": "Buyer C"
+     },
+     {
+      "id": 35,
+      "at": "2026-12-11T18:57:02.257890+00:00",
+      "node": "offer_recorded",
+      "text": "Buyer B offered ₦31,000",
+      "thread": "Buyer B"
+     },
+     {
+      "id": 37,
+      "at": "2026-12-11T18:57:02.274800+00:00",
+      "node": "strategy",
+      "text": "Countered Buyer B at ₦36,000",
+      "thread": "Buyer B"
+     },
+     {
+      "id": 40,
+      "at": "2026-12-11T18:57:02.326097+00:00",
+      "node": "offer_recorded",
+      "text": "Buyer F offered ₦30,000",
+      "thread": "Buyer F"
+     },
+     {
+      "id": 42,
+      "at": "2026-12-11T18:57:02.350281+00:00",
+      "node": "strategy",
+      "text": "Countered Buyer F at ₦35,500 using Buyer B's real offer",
+      "thread": "Buyer F"
+     },
+     {
+      "id": 45,
+      "at": "2026-12-11T18:57:02.398091+00:00",
+      "node": "offer_recorded",
+      "text": "Buyer A offered ₦32,000",
+      "thread": "Buyer A"
+     },
+     {
+      "id": 47,
+      "at": "2026-12-11T18:57:02.421161+00:00",
+      "node": "strategy",
+      "text": "Countered Buyer A at ₦35,500",
+      "thread": "Buyer A"
+     },
+     {
+      "id": 50,
+      "at": "2026-12-11T18:57:02.486585+00:00",
+      "node": "offer_recorded",
+      "text": "Buyer C offered ₦33,000",
+      "thread": "Buyer C"
+     },
+     {
+      "id": 52,
+      "at": "2026-12-11T18:57:02.509190+00:00",
+      "node": "strategy",
+      "text": "Countered Buyer C at ₦35,000",
+      "thread": "Buyer C"
+     },
+     {
+      "id": 55,
+      "at": "2026-12-11T18:57:02.549997+00:00",
+      "node": "offer_recorded",
+      "text": "Buyer B offered ₦33,500",
+      "thread": "Buyer B"
+     },
+     {
+      "id": 57,
+      "at": "2026-12-11T18:57:02.576411+00:00",
+      "node": "strategy",
+      "text": "Countered Buyer B at ₦34,000",
+      "thread": "Buyer B"
+     },
+     {
+      "id": 60,
+      "at": "2026-12-11T18:57:02.624322+00:00",
+      "node": "offer_recorded",
+      "text": "Buyer A offered ₦34,500",
+      "thread": "Buyer A"
+     },
+     {
+      "id": 62,
+      "at": "2026-12-11T18:57:02.637975+00:00",
+      "node": "strategy",
+      "text": "Holding Buyer A: their offer meets our ask",
+      "thread": "Buyer A"
+     },
+     {
+      "id": 64,
+      "at": "2026-12-11T18:57:02.667456+00:00",
+      "node": "market_decide",
+      "text": "Market decision: close (deadline, best offer above floor)",
+      "thread": null
+     },
+     {
+      "id": 65,
+      "at": "2026-12-11T18:57:02.667477+00:00",
+      "node": "close_begin",
+      "text": "Asked Buyer A to confirm ₦34,500",
+      "thread": "Buyer A"
+     },
+     {
+      "id": 67,
+      "at": "2026-12-11T18:57:03.784826+00:00",
+      "node": "deal_closed",
+      "text": "Deal closed with Buyer A: ₦34,500 each, total ₦690,000",
+      "thread": "Buyer A"
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -29,7 +29,7 @@ def cost_usd(model: str, usage: Any) -> float:
     pin, pout = PRICE_PER_MTOK.get(model, (0.0, 0.0))
     inp = (usage.input_tokens + (usage.cache_creation_input_tokens or 0) * 1.25
            + (usage.cache_read_input_tokens or 0) * 0.1)
-    return round((inp * pin + usage.output_tokens * pout) / 1e6, 6)
+    return round(float(inp * pin + usage.output_tokens * pout) / 1e6, 6)
 
 
 async def parse(model: str, system: str, user: str, schema: type[Any], effort: str = "low",

@@ -1,0 +1,161 @@
+@import "tailwindcss";
+
+/* Ọjà · Thermal Receipt Roll world.
+   Ground: the dark lacquered stall counter. Surfaces: thermal paper strips.
+   Ink: faded violet-grey thermal print. Deep green prints only the lead and the winner. */
+@theme {
+  --color-counter: #1e1a17;
+  --color-counter-2: #2a2420;
+  --color-counter-line: #3b332d;
+  --color-counter-ink: #ece6dc;
+  --color-counter-mute: #b5aa9b;
+  --color-paper: #f1f0ec;
+  --color-paper-2: #e4e2dc;
+  --color-paper-shade: #d6d3cb;
+  --color-ink: #3a3946;
+  --color-ink-mute: #575563;
+  --color-ink-faint: #64626f;
+  --color-lead: #0f5a3a;
+  --color-lead-2: #137049;
+  --color-lead-paper: #0f5a3a;
+  --color-alert: #b3261e;
+  --font-sans: var(--font-noto-sans), system-ui, sans-serif;
+  --font-mono: var(--font-noto-mono), ui-monospace, monospace;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  background: var(--color-counter);
+  color: var(--color-counter-ink);
+  font-family: var(--font-sans);
+  font-feature-settings: "tnum" 1;
+}
+
+::selection {
+  background: var(--color-lead);
+  color: #ffffff;
+}
+
+:focus-visible {
+  outline: 2px solid #7fd1a8;
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-counter-line) transparent;
+}
+
+a {
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+
+/* ---- thermal paper ---- */
+.paper {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.6) inset,
+    0 10px 24px -8px rgba(0, 0, 0, 0.55),
+    0 2px 4px rgba(0, 0, 0, 0.35);
+}
+.paper ::selection {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+/* torn zigzag bottom edge: a mask, not a polygon */
+.torn-bottom {
+  --tooth: 9px;
+  -webkit-mask:
+    linear-gradient(#000 0 0) top / 100% calc(100% - var(--tooth)) no-repeat,
+    conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / calc(var(--tooth) * 2) var(--tooth) repeat-x;
+  mask:
+    linear-gradient(#000 0 0) top / 100% calc(100% - var(--tooth)) no-repeat,
+    conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / calc(var(--tooth) * 2) var(--tooth) repeat-x;
+  padding-bottom: calc(var(--tooth) + 0.5rem);
+}
+.torn-top {
+  --tooth: 7px;
+  -webkit-mask:
+    linear-gradient(#000 0 0) bottom / 100% calc(100% - var(--tooth)) no-repeat,
+    conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / calc(var(--tooth) * 2) var(--tooth) repeat-x;
+  mask:
+    linear-gradient(#000 0 0) bottom / 100% calc(100% - var(--tooth)) no-repeat,
+    conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / calc(var(--tooth) * 2) var(--tooth) repeat-x;
+  padding-top: calc(var(--tooth) + 0.5rem);
+}
+.rule-dashed {
+  background-image: linear-gradient(to right, currentColor 50%, transparent 0);
+  background-size: 8px 1px;
+  background-repeat: repeat-x;
+  height: 1px;
+}
+.print {
+  font-family: var(--font-mono);
+  letter-spacing: -0.01em;
+}
+/* the roller the paper hangs from */
+.roller {
+  background: linear-gradient(180deg, #4a413a 0%, #2b2420 55%, #171310 100%);
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.5);
+}
+
+/* a newly printed line: the paper feeds down a few px, the ink comes in */
+@keyframes feed {
+  from {
+    transform: translateY(-6px);
+    opacity: 0;
+    filter: blur(1.2px);
+  }
+  to {
+    transform: none;
+    opacity: 1;
+    filter: none;
+  }
+}
+.feed-in {
+  animation: feed 420ms var(--ease-out-expo) both;
+}
+@keyframes figure-in {
+  from {
+    opacity: 0.35;
+    filter: blur(2px);
+  }
+  to {
+    opacity: 1;
+    filter: none;
+  }
+}
+.figure-in {
+  animation: figure-in 600ms var(--ease-out-expo) both;
+}
+@keyframes rise {
+  from {
+    transform: translateY(24px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+.rise-in {
+  animation: rise 700ms var(--ease-out-expo) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .feed-in,
+  .figure-in,
+  .rise-in {
+    animation: none;
+  }
+  * {
+    scroll-behavior: auto !important;
+    transition-duration: 0s !important;
+  }
+}
