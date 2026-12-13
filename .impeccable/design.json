@@ -1,313 +1,300 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-13T08:46:44+00:00",
+  "generatedAt": "2026-12-13T10:59:11.823300+00:00",
   "title": "Design System: Ọjà",
   "extensions": {
     "colorMeta": {
-      "counter": {
+      "field": {
         "role": "neutral",
-        "displayName": "Lacquered Counter",
+        "displayName": "Pale Field",
+        "canonical": "#f3f5ef",
         "tonalRamp": [
-          "#080606",
-          "#0d0c0a",
-          "#14110f",
-          "#1a1614",
-          "#4b4845",
-          "#83817f",
-          "#bcbab9",
-          "#e8e8e8"
-        ],
-        "cssVar": "--color-counter"
+          "#20231a",
+          "#3b412f",
+          "#596444",
+          "#7b8c5a",
+          "#9baa7d",
+          "#bcc4ab",
+          "#dbded3",
+          "#f3f4f1"
+        ]
       },
-      "counter-raised": {
+      "surface": {
         "role": "neutral",
-        "displayName": "Raised Counter",
+        "displayName": "Card White",
+        "canonical": "#ffffff",
         "tonalRamp": [
-          "#0a0908",
-          "#13100e",
-          "#1b1715",
-          "#241f1b",
-          "#55504d",
-          "#8a8784",
-          "#bfbdbc",
-          "#eae9e9"
-        ],
-        "cssVar": "--color-counter-2"
+          "#1f1f1f",
+          "#383838",
+          "#545454",
+          "#737373",
+          "#949494",
+          "#b8b8b8",
+          "#d9d9d9",
+          "#f2f2f2"
+        ]
       },
-      "counter-line": {
+      "surface-2": {
         "role": "neutral",
-        "displayName": "Counter Seam",
+        "displayName": "Soft Field",
+        "canonical": "#f0f2ec",
         "tonalRamp": [
-          "#0f0d0b",
-          "#1b1714",
-          "#26211d",
-          "#322b26",
-          "#625c57",
-          "#938f8c",
-          "#c4c2c0",
-          "#ebebea"
-        ],
-        "cssVar": "--color-counter-line"
+          "#20221b",
+          "#3b3f31",
+          "#586147",
+          "#7a875e",
+          "#9aa682",
+          "#bbc2ad",
+          "#daddd4",
+          "#f3f3f1"
+        ]
       },
-      "counter-ink": {
+      "surface-3": {
         "role": "neutral",
-        "displayName": "Counter Chalk",
+        "displayName": "Furrow",
+        "canonical": "#e6e9e1",
         "tonalRamp": [
-          "#3b3a37",
-          "#6a6763",
-          "#99968f",
-          "#c9c4bb",
-          "#f0ebe3",
-          "#f5f1ec",
-          "#f9f8f4",
-          "#fdfcfc"
-        ],
-        "cssVar": "--color-counter-ink"
+          "#1f211c",
+          "#3a3e32",
+          "#575f4a",
+          "#778362",
+          "#98a385",
+          "#bac0af",
+          "#dadcd5",
+          "#f2f3f1"
+        ]
       },
-      "counter-mute": {
+      "line": {
         "role": "neutral",
-        "displayName": "Counter Dust",
+        "displayName": "Hairline",
+        "canonical": "#e1e5dc",
         "tonalRamp": [
-          "#2d2a27",
-          "#514c46",
-          "#766e65",
-          "#9a9084",
-          "#c4bbaf",
-          "#d6d0c8",
-          "#e9e6e1",
-          "#f8f6f5"
-        ],
-        "cssVar": "--color-counter-mute"
+          "#1f211c",
+          "#393e32",
+          "#555e4a",
+          "#758363",
+          "#96a285",
+          "#b8c0b0",
+          "#d9dcd5",
+          "#f2f3f1"
+        ]
       },
-      "paper": {
+      "line-strong": {
         "role": "neutral",
-        "displayName": "Thermal Paper",
+        "displayName": "Hairline Strong",
+        "canonical": "#c9cfc3",
         "tonalRamp": [
-          "#3c3c3b",
-          "#6c6c6a",
-          "#9d9c99",
-          "#cdccc9",
-          "#f4f3f0",
-          "#f7f7f5",
-          "#fbfaf9",
-          "#fefefd"
-        ],
-        "cssVar": "--color-paper"
+          "#1f211d",
+          "#383c34",
+          "#545c4d",
+          "#737f67",
+          "#949f89",
+          "#b8beb2",
+          "#d9dbd6",
+          "#f2f3f2"
+        ]
       },
-      "paper-released": {
+      "ink": {
         "role": "neutral",
-        "displayName": "Released Paper",
+        "displayName": "Field Ink",
+        "canonical": "#10261a",
         "tonalRamp": [
-          "#393837",
-          "#676663",
-          "#94938f",
-          "#c2c0bb",
-          "#e9e8e3",
-          "#f0efec",
-          "#f7f6f4",
-          "#fcfcfc"
-        ],
-        "cssVar": "--color-paper-2"
+          "#17261e",
+          "#284837",
+          "#387052",
+          "#479f6f",
+          "#6cbc90",
+          "#a2ceb6",
+          "#cfe2d8",
+          "#f0f5f2"
+        ]
       },
-      "paper-shade": {
+      "ink-mute": {
         "role": "neutral",
-        "displayName": "Paper Shade",
+        "displayName": "Field Ink Mute",
+        "canonical": "#4a5a50",
         "tonalRamp": [
-          "#363533",
-          "#605f5b",
-          "#8b8984",
-          "#b6b3ad",
-          "#dedcd5",
-          "#e8e7e2",
-          "#f3f2ef",
-          "#fbfbfa"
-        ],
-        "cssVar": "--color-paper-shade"
+          "#1d201e",
+          "#343c37",
+          "#4d5b52",
+          "#687d70",
+          "#8a9d92",
+          "#b2bdb6",
+          "#d6dbd8",
+          "#f2f3f2"
+        ]
       },
-      "thermal-ink": {
+      "ink-faint": {
         "role": "neutral",
-        "displayName": "Thermal Ink",
+        "displayName": "Field Ink Faint",
+        "canonical": "#5f6d64",
         "tonalRamp": [
-          "#0e0e12",
-          "#1a1a1f",
-          "#26252e",
-          "#31303c",
-          "#61616b",
-          "#939299",
-          "#c4c4c8",
-          "#ebebec"
-        ],
-        "cssVar": "--color-ink"
+          "#1d201e",
+          "#353b37",
+          "#4f5953",
+          "#6b7a71",
+          "#8d9b92",
+          "#b4bbb7",
+          "#d7dad8",
+          "#f2f3f2"
+        ]
       },
-      "thermal-ink-mute": {
-        "role": "neutral",
-        "displayName": "Faded Ink",
-        "tonalRamp": [
-          "#161519",
-          "#27262d",
-          "#393740",
-          "#4a4854",
-          "#797782",
-          "#a3a2a9",
-          "#cdccd0",
-          "#eeeeef"
-        ],
-        "cssVar": "--color-ink-mute"
-      },
-      "thermal-ink-faint": {
-        "role": "neutral",
-        "displayName": "Ghost Ink",
-        "tonalRamp": [
-          "#19181c",
-          "#2d2c32",
-          "#414048",
-          "#55535e",
-          "#83818c",
-          "#aaa9b0",
-          "#d0d0d4",
-          "#f0eff1"
-        ],
-        "cssVar": "--color-ink-faint"
-      },
-      "lead": {
+      "lime": {
         "role": "primary",
-        "displayName": "Market Leaf Green",
+        "displayName": "Field Lime",
+        "canonical": "#c9f158",
         "tonalRamp": [
-          "#04160e",
-          "#07281a",
-          "#0a3a26",
-          "#0d4c31",
-          "#3f7b61",
-          "#7ba493",
-          "#b7cec4",
-          "#e7eeeb"
-        ],
-        "cssVar": "--color-lead"
+          "#262e10",
+          "#485917",
+          "#708e1a",
+          "#9ece17",
+          "#bbe641",
+          "#cde58a",
+          "#e2edc5",
+          "#f5f8ed"
+        ]
       },
-      "lead-hover": {
+      "lime-2": {
         "role": "primary",
-        "displayName": "Fresh Leaf",
+        "displayName": "Ripe Lime",
+        "canonical": "#b8e23f",
         "tonalRamp": [
-          "#051c12",
-          "#093221",
-          "#0c492f",
-          "#105f3e",
-          "#428d6d",
-          "#7db09b",
-          "#b8d4c8",
-          "#e7f1ed"
-        ],
-        "cssVar": "--color-lead-2"
+          "#252c11",
+          "#46551b",
+          "#6d8722",
+          "#9ac323",
+          "#b7dc4c",
+          "#cbe090",
+          "#e1eac7",
+          "#f5f7ee"
+        ]
       },
-      "lead-on-counter": {
+      "lime-ink": {
         "role": "primary",
-        "displayName": "Pale Leaf",
+        "displayName": "Lime Shadow",
+        "canonical": "#1d3a0c",
         "tonalRamp": [
-          "#24362c",
-          "#40604f",
-          "#5d8b72",
-          "#7ab696",
-          "#a5dec0",
-          "#c1e8d4",
-          "#ddf3e7",
-          "#f4fbf7"
-        ],
-        "note": "literal value in source, not a theme variable"
+          "#1c2a13",
+          "#31521f",
+          "#488127",
+          "#60ba2b",
+          "#83d454",
+          "#aedb94",
+          "#d5e8c9",
+          "#f1f6ee"
+        ]
+      },
+      "leaf": {
+        "role": "primary",
+        "displayName": "Leaf Green",
+        "canonical": "#12452b",
+        "tonalRamp": [
+          "#14291e",
+          "#214f38",
+          "#2c7c53",
+          "#33b272",
+          "#5bcd93",
+          "#98d7b7",
+          "#cbe7d8",
+          "#eef6f2"
+        ]
+      },
+      "leaf-2": {
+        "role": "primary",
+        "displayName": "Leaf Green Lit",
+        "canonical": "#195a39",
+        "tonalRamp": [
+          "#15291e",
+          "#224e38",
+          "#2d7b54",
+          "#35b072",
+          "#5dcb93",
+          "#99d6b7",
+          "#cbe6d9",
+          "#eff6f2"
+        ]
       },
       "alert": {
         "role": "tertiary",
         "displayName": "Guard Red",
+        "canonical": "#b3261e",
         "tonalRamp": [
-          "#2d0a08",
-          "#51110d",
-          "#741914",
-          "#98201a",
-          "#c2514b",
-          "#d58883",
-          "#e8bebc",
-          "#f7e9e8"
-        ],
-        "cssVar": "--color-alert"
+          "#2b1312",
+          "#541f1c",
+          "#852923",
+          "#c02e25",
+          "#da564e",
+          "#de9591",
+          "#eacac8",
+          "#f7eeee"
+        ]
       },
-      "alert-on-counter": {
+      "alert-soft": {
         "role": "tertiary",
-        "displayName": "Coral Print",
+        "displayName": "Guard Blush",
+        "canonical": "#fbe9e7",
         "tonalRamp": [
-          "#402d2b",
-          "#73514d",
-          "#a6756f",
-          "#d99991",
-          "#ffc3bc",
-          "#ffd6d1",
-          "#ffe8e6",
-          "#fff8f7"
-        ],
-        "note": "literal value in source, not a theme variable"
-      },
-      "focus-ring": {
-        "role": "neutral",
-        "displayName": "Focus Leaf",
-        "tonalRamp": [
-          "#20342a",
-          "#395e4c",
-          "#53886d",
-          "#6cb28f",
-          "#99dab9",
-          "#b9e6cf",
-          "#d9f1e5",
-          "#f2faf6"
-        ],
-        "note": "literal value in source, not a theme variable"
+          "#2b1412",
+          "#54221c",
+          "#852d23",
+          "#c03525",
+          "#da5c4e",
+          "#de9991",
+          "#eacbc8",
+          "#f7efee"
+        ]
       }
     },
     "typographyMeta": {
       "display": {
         "displayName": "Display",
-        "purpose": "The lot on the board; landing hero at clamp(2.6rem,6vw,4.75rem)/0.98."
+        "purpose": "Landing hero headline, white over the photograph."
+      },
+      "display-accent": {
+        "displayName": "Display accent (serif italic)",
+        "purpose": "Second line of every headline; the board's place line; featured gloss."
       },
       "headline": {
         "displayName": "Headline",
-        "purpose": "Landing section heads."
-      },
-      "wordmark": {
-        "displayName": "Wordmark",
-        "purpose": "Typographic Ọjà mark, with diacritics."
-      },
-      "title": {
-        "displayName": "Roll Title",
-        "purpose": "Buyer alias atop each roll."
-      },
-      "body": {
-        "displayName": "Original Text",
-        "purpose": "Message text in its original language."
-      },
-      "gloss": {
-        "displayName": "English Gloss",
-        "purpose": "Italic English line beneath non-English text."
+        "purpose": "Landing section headings; board lot heading."
       },
       "figure": {
-        "displayName": "Offer Figure",
-        "purpose": "The offer at the foot of each roll; stub (2rem) and Deal Sheet (2.4rem) values."
+        "displayName": "Figure",
+        "purpose": "Sold prices, countdown, Deal Sheet price; tabular."
       },
-      "print": {
-        "displayName": "Print",
-        "purpose": "Receipt key/value rows, offer trail."
+      "title": {
+        "displayName": "Title",
+        "purpose": "Card titles, buyer aliases, tab titles."
       },
-      "print-label": {
-        "displayName": "Print Label",
-        "purpose": "Uppercase field labels naming the value beside them."
+      "body": {
+        "displayName": "Body",
+        "purpose": "Paragraphs; board messages at 13px."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Chips, field labels, metadata, speaker names."
       }
     },
     "shadows": [
       {
-        "name": "hanging-paper",
-        "value": "0 1px 0 rgba(255,255,255,0.6) inset, 0 10px 24px -8px rgba(0,0,0,0.55), 0 2px 4px rgba(0,0,0,0.35)",
-        "purpose": "Every thermal paper strip."
+        "name": "card",
+        "value": "0 1px 2px rgba(16,38,26,0.05), 0 8px 24px -12px rgba(16,38,26,0.18)",
+        "purpose": "Every resting card, active tab, accordion row, white pill CTA."
       },
       {
-        "name": "roller",
-        "value": "0 3px 6px rgba(0,0,0,0.5)",
-        "purpose": "The roller bar (with linear-gradient(180deg,#4a413a,#2b2420 55%,#171310))."
+        "name": "float",
+        "value": "0 2px 6px rgba(16,38,26,0.08), 0 24px 48px -20px rgba(16,38,26,0.35)",
+        "purpose": "Leading and winning buyer cards."
+      },
+      {
+        "name": "glass",
+        "value": "background rgba(255,255,255,0.18); border 1px rgba(255,255,255,0.35); backdrop-filter blur(14px) saturate(1.2)",
+        "purpose": "Frosted surfaces over the photograph only."
+      },
+      {
+        "name": "focus",
+        "value": "outline 2px solid #12452b; outline-offset 3px",
+        "purpose": "Every focusable element."
       }
     ],
     "motion": [
@@ -317,29 +304,29 @@
         "purpose": "All entrances."
       },
       {
-        "name": "feed",
-        "value": "420ms; translateY(-6px)+opacity 0+blur(1.2px) to rest",
-        "purpose": "A new printed line: paper feeds down, ink comes in."
+        "name": "msg-in",
+        "value": "380ms: translateY(4px) + opacity 0 to rest",
+        "purpose": "A new message rises into its buyer card or the decision tape."
       },
       {
         "name": "figure-in",
-        "value": "600ms; opacity .35+blur(2px) to rest",
-        "purpose": "A changed offer figure inks in."
+        "value": "600ms: opacity 0.4 + blur(2px) to rest",
+        "purpose": "A changed price clears into place."
       },
       {
-        "name": "rise",
-        "value": "700ms; translateY(24px)+opacity 0 to rest",
-        "purpose": "Deal Sheet slip arrives at close."
+        "name": "rise-in",
+        "value": "700ms: translateY(16px) + opacity 0 to rest",
+        "purpose": "The Deal Sheet arrives."
       },
       {
-        "name": "won-colour",
-        "value": "700ms colour transition",
-        "purpose": "Winner's roll turning green."
+        "name": "card-state",
+        "value": "700ms background-color, box-shadow",
+        "purpose": "Buyer card moving between resting, lead and won."
       },
       {
         "name": "reduced-motion",
-        "value": "animation:none; transition-duration:0s",
-        "purpose": "All of the above off; tape scrolls instantly."
+        "value": "animations none; transitions 0s",
+        "purpose": "prefers-reduced-motion removes all movement."
       }
     ],
     "breakpoints": [
@@ -348,165 +335,157 @@
         "value": "640px"
       },
       {
+        "name": "md",
+        "value": "768px"
+      },
+      {
         "name": "lg",
         "value": "1024px"
-      }
-    ],
-    "masks": [
-      {
-        "name": "torn-bottom",
-        "value": "9px zigzag via conic-gradient mask"
       },
       {
-        "name": "torn-top",
-        "value": "7px zigzag"
-      },
-      {
-        "name": "rule-dashed",
-        "value": "8px period, 1px, currentColor"
+        "name": "xl",
+        "value": "1280px"
       }
     ]
   },
   "components": [
     {
-      "name": "Primary Button",
+      "name": "Primary Pill Button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "The one action that starts or watches a market; Market Leaf Green.",
-      "html": "<a class=\"ds-btn-primary\" href=\"#\">Watch a recorded market</a>",
-      "css": ".ds-btn-primary{display:inline-flex;align-items:center;gap:8px;background:var(--color-lead,#0f5a3a);color:#fff;padding:12px 20px;border-radius:4px;font:600 16px 'Noto Sans',system-ui,sans-serif;text-decoration:none;transition:background-color .15s} .ds-btn-primary:hover{background:var(--color-lead-2,#137049)} .ds-btn-primary:focus-visible{outline:2px solid #7fd1a8;outline-offset:3px}"
+      "description": "White pill CTA with the lime arrow tile; the one primary action per view.",
+      "html": "<a class=\"ds-btn-primary\" href=\"#\">Watch a recorded market <span class=\"ds-btn-primary__tile\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M7 7h10v10\"/><path d=\"M7 17 17 7\"/></svg></span></a>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;gap:8px;background:#fff;color:var(--color-ink);padding:8px 8px 8px 20px;border-radius:9999px;font:600 15px/1.2 'Noto Sans',system-ui,sans-serif;text-decoration:none;box-shadow:0 1px 2px rgba(16,38,26,.05),0 8px 24px -12px rgba(16,38,26,.18);transition:transform .2s} .ds-btn-primary:hover{transform:translateY(-1px)} .ds-btn-primary:focus-visible{outline:2px solid var(--color-leaf);outline-offset:3px} .ds-btn-primary__tile{display:grid;place-items:center;width:32px;height:32px;border-radius:9999px;background:var(--color-lime);color:var(--color-lime-ink)}"
     },
     {
-      "name": "Secondary Button",
+      "name": "Leaf Button",
       "kind": "button",
-      "refersTo": "button-secondary",
-      "description": "Outline action on the counter.",
-      "html": "<a class=\"ds-btn-secondary\" href=\"#\">Watch a recorded market</a>",
-      "css": ".ds-btn-secondary{display:inline-flex;align-items:center;gap:8px;background:transparent;color:var(--color-counter-ink,#ece6dc);border:1px solid var(--color-counter-line,#3b332d);padding:12px 20px;border-radius:4px;font:600 16px 'Noto Sans',system-ui,sans-serif;text-decoration:none;transition:background-color .15s} .ds-btn-secondary:hover{background:var(--color-counter-2,#2a2420)} .ds-btn-secondary:focus-visible{outline:2px solid #7fd1a8;outline-offset:3px}"
+      "refersTo": "button-leaf",
+      "description": "Solid commit action in the admin.",
+      "html": "<button class=\"ds-btn-leaf\">Open admin</button>",
+      "css": ".ds-btn-leaf{background:var(--color-leaf);color:#fff;border:0;border-radius:9999px;padding:10px 16px;font:600 15px/1.2 'Noto Sans',system-ui,sans-serif;cursor:pointer;transition:background-color .2s} .ds-btn-leaf:hover{background:var(--color-leaf-2)} .ds-btn-leaf:focus-visible{outline:2px solid var(--color-leaf);outline-offset:3px}"
     },
     {
-      "name": "Voice Note Button",
-      "kind": "button",
-      "refersTo": "button-voice",
-      "description": "44px green circle that plays the farmer's voice note; the board's primary action.",
-      "html": "<button class=\"ds-btn-voice\" aria-label=\"Play the farmer's voice note\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polygon points=\"6 3 20 12 6 21 6 3\"/></svg></button>",
-      "css": ".ds-btn-voice{display:grid;place-items:center;width:44px;height:44px;border-radius:9999px;border:0;background:var(--color-lead,#0f5a3a);color:#fff;cursor:pointer;transition:background-color .15s} .ds-btn-voice:hover{background:var(--color-lead-2,#137049)} .ds-btn-voice:focus-visible{outline:2px solid #7fd1a8;outline-offset:3px}"
-    },
-    {
-      "name": "Receipt Roll",
-      "kind": "card",
-      "refersTo": "roll",
-      "description": "One buyer's negotiation printed on a hanging thermal roll; floor line prints its value; lead figure in green.",
-      "html": "<article class=\"ds-roll\"><div class=\"ds-roller\"></div><div class=\"ds-roll-paper\"><header class=\"ds-roll-head\"><h3>Buyer C</h3><span class=\"ds-chip\">PCM</span></header><p class=\"ds-roll-meta\">Pidgin · simulated</p><div class=\"ds-dash\" style=\"opacity:.35\"></div><p class=\"ds-speaker\">ỌJÀ</p><p class=\"ds-msg\" lang=\"pcm\">Thank you. We fit do ₦35,000 per bag.</p><p class=\"ds-gloss\" lang=\"en\">Thank you. We can do ₦35,000 per bag.</p><div class=\"ds-floor\"><div class=\"ds-dash\"></div><span>FLOOR ₦30,000</span></div><p class=\"ds-figure\">₦33,000</p><p class=\"ds-unit\">a bag</p><p class=\"ds-status\">leading offer</p></div></article>",
-      "css": ".ds-roll{width:172px;display:flex;flex-direction:column} .ds-roller{background: linear-gradient(180deg,#4a413a 0%,#2b2420 55%,#171310 100%); box-shadow: 0 3px 6px rgba(0,0,0,.5); height:12px; border-radius:9999px; margin:0 -5px;} .ds-roll-paper{background: var(--color-paper,#f1f0ec); color: var(--color-ink,#3a3946); box-shadow: 0 1px 0 rgba(255,255,255,.6) inset, 0 10px 24px -8px rgba(0,0,0,.55), 0 2px 4px rgba(0,0,0,.35);-webkit-mask: linear-gradient(#000 0 0) top/100% calc(100% - 9px) no-repeat, conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/18px 9px repeat-x; mask: linear-gradient(#000 0 0) top/100% calc(100% - 9px) no-repeat, conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/18px 9px repeat-x; padding-bottom: calc(9px + .5rem);padding:12px 14px calc(9px + .5rem);font-family:'Noto Sans',system-ui,sans-serif} .ds-roll-head{display:flex;justify-content:space-between;align-items:baseline} .ds-roll-head h3{margin:0;font-size:15px;font-weight:700;letter-spacing:-.025em} .ds-chip{font-family: 'Noto Sans Mono', ui-monospace, monospace; letter-spacing:-.01em; font-variant-numeric: tabular-nums;font-size:11px;font-weight:700;border:1px solid rgba(58,57,70,.4);border-radius:3px;padding:1px 6px} .ds-roll-meta{font-family: 'Noto Sans Mono', ui-monospace, monospace; letter-spacing:-.01em; font-variant-numeric: tabular-nums;margin:2px 0 0;font-size:11px;color:var(--color-ink-mute,#575563)} .ds-dash{height:1px; background-image: linear-gradient(to right, currentColor 50%, transparent 0); background-size: 8px 1px; background-repeat: repeat-x;margin-top:10px} .ds-speaker{font-family: 'Noto Sans Mono', ui-monospace, monospace; letter-spacing:-.01em; font-variant-numeric: tabular-nums;margin:10px 0 0;font-size:10px;font-weight:700;letter-spacing:.025em;color:var(--color-ink-faint,#64626f)} .ds-msg{margin:2px 0 0;font-size:13px;line-height:1.375} .ds-gloss{margin:2px 0 0;font-size:11.5px;line-height:1.375;font-style:italic;color:var(--color-ink-mute,#575563)} .ds-floor{display:flex;align-items:center;gap:8px;margin-top:12px} .ds-floor .ds-dash{flex:1;margin:0} .ds-floor span{font-family: 'Noto Sans Mono', ui-monospace, monospace; letter-spacing:-.01em; font-variant-numeric: tabular-nums;font-size:10px;font-weight:700;letter-spacing:.025em} .ds-figure{font-family: 'Noto Sans Mono', ui-monospace, monospace; letter-spacing:-.01em; font-variant-numeric: tabular-nums;margin:6px 0 0;font-size:2rem;line-height:1;font-weight:700;letter-spacing:-.025em;color:var(--color-lead,#0f5a3a)} .ds-unit{font-family: 'Noto Sans Mono', ui-monospace, monospace; letter-spacing:-.01em; font-variant-numeric: tabular-nums;margin:4px 0 0;font-size:11px;color:var(--color-ink-mute,#575563)} .ds-status{font-family: 'Noto Sans Mono', ui-monospace, monospace; letter-spacing:-.01em; font-variant-numeric: tabular-nums;margin:8px 0 0;padding-top:6px;border-top:1px solid rgba(58,57,70,.2);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.025em;color:var(--color-lead,#0f5a3a)}"
-    },
-    {
-      "name": "Won Roll",
-      "kind": "card",
-      "refersTo": "roll-won",
-      "description": "The winner's roll goes solid green with white print.",
-      "html": "<div class=\"ds-won\"><p class=\"ds-won-fig\">₦34,500</p><p class=\"ds-won-status\">WON THE LOT</p></div>",
-      "css": ".ds-won{width:172px;background:var(--color-lead,#0f5a3a);color:#fff;padding:14px;box-shadow:0 10px 24px -8px rgba(0,0,0,.55),0 2px 4px rgba(0,0,0,.35);-webkit-mask: linear-gradient(#000 0 0) top/100% calc(100% - 9px) no-repeat, conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/18px 9px repeat-x; mask: linear-gradient(#000 0 0) top/100% calc(100% - 9px) no-repeat, conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/18px 9px repeat-x; padding-bottom: calc(9px + .5rem);} .ds-won-fig{font-family: 'Noto Sans Mono', ui-monospace, monospace; letter-spacing:-.01em; font-variant-numeric: tabular-nums;margin:0;font-size:2rem;font-weight:700;line-height:1} .ds-won-status{font-family: 'Noto Sans Mono', ui-monospace, monospace; letter-spacing:-.01em; font-variant-numeric: tabular-nums;margin:8px 0 0;padding-top:6px;border-top:1px solid rgba(255,255,255,.4);font-size:11px;font-weight:700;letter-spacing:.025em}"
-    },
-    {
-      "name": "Ticket Stub",
-      "kind": "custom",
-      "refersTo": "ticket-stub",
-      "description": "Countdown stub that always prints a value; the sold price in green at close.",
-      "html": "<div class=\"ds-stub\" role=\"timer\"><p class=\"ds-stub-l\">CLOSES IN</p><p class=\"ds-stub-v\">2:41</p></div>",
-      "css": ".ds-stub{width:192px;background: var(--color-paper,#f1f0ec); color: var(--color-ink,#3a3946); box-shadow: 0 1px 0 rgba(255,255,255,.6) inset, 0 10px 24px -8px rgba(0,0,0,.55), 0 2px 4px rgba(0,0,0,.35);-webkit-mask: linear-gradient(#000 0 0) top/100% calc(100% - 9px) no-repeat, conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/18px 9px repeat-x; mask: linear-gradient(#000 0 0) top/100% calc(100% - 9px) no-repeat, conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/18px 9px repeat-x; padding-bottom: calc(9px + .5rem);border-radius:3px 3px 0 0;padding:10px 16px calc(9px + .5rem)} .ds-stub-l{font-family: 'Noto Sans Mono', ui-monospace, monospace; letter-spacing:-.01em; font-variant-numeric: tabular-nums;margin:0;font-size:11px;font-weight:700;letter-spacing:.025em;color:var(--color-ink-mute,#575563)} .ds-stub-v{font-family: 'Noto Sans Mono', ui-monospace, monospace; letter-spacing:-.01em; font-variant-numeric: tabular-nums;margin:2px 0 0;font-size:2rem;line-height:1;font-weight:700;letter-spacing:-.025em}"
-    },
-    {
-      "name": "Best-Offer Ribbon",
-      "kind": "custom",
-      "refersTo": null,
-      "description": "Full-bleed counter band announcing the lead; price in Pale Leaf mono.",
-      "html": "<div class=\"ds-ribbon\" role=\"status\"><span class=\"ds-rb-main\">Leading: Buyer A at <span class=\"ds-rb-price\">₦34,500</span></span><span class=\"ds-rb-fact\">+15% above the floor</span></div>",
-      "css": ".ds-ribbon{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:baseline;background:var(--color-counter-2,#2a2420);border-block:1px solid var(--color-counter-line,#3b332d);padding:10px 20px;color:var(--color-counter-ink,#ece6dc);font-family:'Noto Sans',system-ui,sans-serif} .ds-rb-main{font-size:15px;font-weight:600} .ds-rb-price{font-family: 'Noto Sans Mono', ui-monospace, monospace; letter-spacing:-.01em; font-variant-numeric: tabular-nums;color:#8fd6b0} .ds-rb-fact{font-size:13px;color:var(--color-counter-mute,#b5aa9b)}"
-    },
-    {
-      "name": "Stamps",
+      "name": "Status Chips",
       "kind": "chip",
-      "refersTo": "stamp-simulated",
-      "description": "SIMULATED stamp on the counter (the board's only red besides guard blocks) and the grey BELOW FLOOR stamp on paper.",
-      "html": "<span class=\"ds-stamp-sim\">SIMULATED · DEMO BUYERS, NOT REAL TRADES</span> <span class=\"ds-stamp-floor\">BELOW FLOOR</span>",
-      "css": ".ds-stamp-sim{font-family: 'Noto Sans Mono', ui-monospace, monospace; letter-spacing:-.01em; font-variant-numeric: tabular-nums;display:inline-block;border:1px solid var(--color-alert,#b3261e);background:rgba(179,38,30,.15);color:#ffb4ab;border-radius:3px;padding:2px 8px;font-size:11.5px;font-weight:700;letter-spacing:.025em} .ds-stamp-floor{font-family: 'Noto Sans Mono', ui-monospace, monospace; letter-spacing:-.01em; font-variant-numeric: tabular-nums;display:inline-block;background:var(--color-paper,#f1f0ec);color:var(--color-ink,#3a3946);border:1px solid currentColor;border-radius:2px;padding:0 4px;font-size:11px;font-weight:700}"
+      "refersTo": "chip",
+      "description": "Dot chip for status facts only; alert tone is the Simulated label.",
+      "html": "<span class=\"ds-chip\"><i></i>Recorded run</span> <span class=\"ds-chip ds-chip--alert\"><i></i>Simulated</span>",
+      "css": ".ds-chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--color-line);background:#fff;color:var(--color-ink);border-radius:9999px;padding:4px 10px;font:500 12px/1.3 'Noto Sans',system-ui,sans-serif} .ds-chip i{width:6px;height:6px;border-radius:9999px;background:var(--color-leaf)} .ds-chip--alert{background:var(--color-alert-soft);border-color:rgba(179,38,30,.3);color:var(--color-alert)} .ds-chip--alert i{background:var(--color-alert)}"
     },
     {
-      "name": "Field on Paper",
-      "kind": "input",
-      "refersTo": "input-on-paper",
-      "description": "Admin sign-in field on a paper strip; border turns green on focus.",
-      "html": "<label class=\"ds-field\"><span>ADMIN TOKEN</span><input type=\"password\" placeholder=\"••••••\"></label>",
-      "css": ".ds-field{display:block;background: var(--color-paper,#f1f0ec); color: var(--color-ink,#3a3946); box-shadow: 0 1px 0 rgba(255,255,255,.6) inset, 0 10px 24px -8px rgba(0,0,0,.55), 0 2px 4px rgba(0,0,0,.35);padding:16px} .ds-field span{font-family: 'Noto Sans Mono', ui-monospace, monospace; letter-spacing:-.01em; font-variant-numeric: tabular-nums;display:block;font-size:11px;font-weight:700;letter-spacing:.025em} .ds-field input{margin-top:4px;width:100%;box-sizing:border-box;background:rgba(255,255,255,.6);border:1px solid rgba(58,57,70,.3);border-radius:3px;padding:8px 12px;color:inherit;outline:none} .ds-field input:focus{border-color:var(--color-lead,#0f5a3a)}"
-    },
-    {
-      "name": "Navigation",
+      "name": "Tab Chip",
       "kind": "nav",
-      "refersTo": null,
-      "description": "Typographic wordmark with a muted context word and one quiet text link.",
-      "html": "<nav class=\"ds-nav\"><span class=\"ds-wm\">Ọjà <small>live market</small></span><a href=\"#\">Watch a market →</a></nav>",
-      "css": ".ds-nav{display:flex;justify-content:space-between;align-items:baseline;background:var(--color-counter,#1e1a17);color:var(--color-counter-ink,#ece6dc);padding:20px;font-family:'Noto Sans',system-ui,sans-serif} .ds-wm{font-size:22px;font-weight:800;letter-spacing:-.025em} .ds-wm small{font-size:13px;font-weight:400;color:var(--color-counter-mute,#b5aa9b);margin-left:10px;letter-spacing:0} .ds-nav a{font-size:14px;color:var(--color-counter-mute,#b5aa9b);text-decoration:none;transition:color .15s} .ds-nav a:hover{color:var(--color-counter-ink,#ece6dc)} .ds-nav a:focus-visible{outline:2px solid #7fd1a8;outline-offset:3px}"
+      "refersTo": "tab-chip",
+      "description": "Icon-tile tab; the active tab is white with a lime icon tile.",
+      "html": "<div class=\"ds-tabs\"><button class=\"ds-tab\" aria-selected=\"false\"><span class=\"ds-tab__ic\"><svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z\"/><path d=\"M19 10v2a7 7 0 0 1-14 0v-2\"/><path d=\"M12 19v3\"/></svg></span><span><b>Speak</b><small>One voice note</small></span></button><button class=\"ds-tab\" aria-selected=\"true\"><span class=\"ds-tab__ic\"><svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2z\"/><path d=\"M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1\"/></svg></span><span><b>Bargain</b><small>Every buyer at once</small></span></button></div>",
+      "css": ".ds-tabs{display:flex;gap:10px} .ds-tab{display:flex;align-items:center;gap:12px;text-align:left;border:1px solid transparent;background:var(--color-surface-2);color:var(--color-ink);border-radius:16px;padding:10px 12px;font-family:'Noto Sans',system-ui,sans-serif;cursor:pointer;transition:background-color .2s} .ds-tab:hover{background:#fff} .ds-tab[aria-selected=true]{background:#fff;border-color:var(--color-line);box-shadow:0 1px 2px rgba(16,38,26,.05),0 8px 24px -12px rgba(16,38,26,.18)} .ds-tab:focus-visible{outline:2px solid var(--color-leaf);outline-offset:3px} .ds-tab__ic{display:grid;place-items:center;width:36px;height:36px;border-radius:12px;background:#fff} .ds-tab[aria-selected=true] .ds-tab__ic{background:var(--color-lime);color:var(--color-lime-ink)} .ds-tab b{display:block;font-size:14.5px;font-weight:600} .ds-tab small{display:block;font-size:12.5px;color:var(--color-ink-mute)}"
+    },
+    {
+      "name": "Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "White 22px card on the field with the soft Card shadow.",
+      "html": "<div class=\"ds-card\"><p class=\"ds-card__t\">Ọjà never touches the money.</p><p class=\"ds-card__b\">The buyer pays the farmer directly at pickup.</p></div>",
+      "css": ".ds-card{background:#fff;border-radius:22px;padding:20px;box-shadow:0 1px 2px rgba(16,38,26,.05),0 8px 24px -12px rgba(16,38,26,.18);font-family:'Noto Sans',system-ui,sans-serif;color:var(--color-ink);max-width:22rem} .ds-card__t{margin:0;font-size:17px;font-weight:600} .ds-card__b{margin:6px 0 0;font-size:14px;line-height:1.6;color:var(--color-ink-mute)}"
+    },
+    {
+      "name": "Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "White field, strong hairline border, leaf border on focus.",
+      "html": "<label class=\"ds-label\">Admin token<input class=\"ds-input\" type=\"password\"></label>",
+      "css": ".ds-label{display:block;font:500 13px/1.4 'Noto Sans',system-ui,sans-serif;color:var(--color-ink)} .ds-input{display:block;width:100%;margin-top:6px;background:#fff;border:1px solid var(--color-line-strong);border-radius:12px;padding:10px 12px;font:400 15px 'Noto Sans',system-ui,sans-serif;outline:none;transition:border-color .2s} .ds-input:focus{border-color:var(--color-leaf)}"
+    },
+    {
+      "name": "Buyer Card",
+      "kind": "custom",
+      "refersTo": "buyer-card",
+      "description": "Signature: one buyer's negotiation; lead wears a lime ring and pill, winner goes leaf green with a lime price.",
+      "html": "<div class=\"ds-buyers\"><article class=\"ds-buyer ds-buyer--lead\"><header><b>Buyer B</b><span class=\"ds-pill\">Leading</span></header><p class=\"ds-meta\">Hausa · Kaduna · simulated</p><p class=\"ds-msg\" lang=\"ha\">Zan bayar ₦52,000.</p><p class=\"ds-gloss\">I will pay ₦52,000.</p><div class=\"ds-floor\"><span class=\"ds-dash\"></span><span>floor ₦48,000</span></div><p class=\"ds-price\">₦52,000</p><p class=\"ds-status\">Leading offer</p></article><article class=\"ds-buyer ds-buyer--won\"><header><b>Buyer D</b><span class=\"ds-pill\">Winner</span></header><p class=\"ds-meta\">Yorùbá · Oyo · simulated</p><p class=\"ds-msg\" lang=\"yo\">Mo gbà.</p><p class=\"ds-gloss\">I accept.</p><div class=\"ds-floor\"><span class=\"ds-dash\"></span><span>floor ₦48,000</span></div><p class=\"ds-price\">₦54,500</p><p class=\"ds-status\">Won the lot</p></article></div>",
+      "css": ".ds-buyers{display:flex;gap:12px;font-family:'Noto Sans',system-ui,sans-serif} .ds-buyer{width:12rem;border-radius:22px;padding:16px;background:#fff;color:var(--color-ink);box-shadow:0 2px 6px rgba(16,38,26,.08),0 24px 48px -20px rgba(16,38,26,.35);transition:background-color .7s,box-shadow .7s} .ds-buyer--lead{box-shadow:0 0 0 2px var(--color-lime-2),0 2px 6px rgba(16,38,26,.08),0 24px 48px -20px rgba(16,38,26,.35)} .ds-buyer--won{background:var(--color-leaf);color:#fff} .ds-buyer header{display:flex;justify-content:space-between;align-items:center;font-size:15px} .ds-pill{background:var(--color-lime);color:var(--color-lime-ink);border-radius:9999px;padding:2px 8px;font-size:11px;font-weight:600} .ds-meta{margin:2px 0 10px;font-size:12px;color:var(--color-ink-mute)} .ds-buyer--won .ds-meta,.ds-buyer--won .ds-gloss{color:rgba(255,255,255,.75)} .ds-msg{margin:0;border:1px solid var(--color-line);border-radius:12px;padding:6px 10px;font-size:13px} .ds-buyer--won .ds-msg{border-color:transparent;background:rgba(255,255,255,.1)} .ds-gloss{margin:2px 0 0;padding:0 10px;font-size:11.5px;font-style:italic;color:var(--color-ink-mute)} .ds-floor{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:11px;font-variant-numeric:tabular-nums;color:var(--color-ink-mute)} .ds-buyer--won .ds-floor{color:rgba(255,255,255,.85)} .ds-dash{flex:1;height:1px;opacity:.5;background:linear-gradient(to right,currentColor 50%,transparent 0) 0 0/8px 1px repeat-x} .ds-price{margin:6px 0 0;font-size:2rem;line-height:1;font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--color-leaf)} .ds-buyer--won .ds-price{color:var(--color-lime)} .ds-status{margin:10px 0 0;padding-top:8px;border-top:1px solid var(--color-line);font-size:12px;font-weight:500;color:var(--color-leaf)} .ds-buyer--won .ds-status{color:#fff;border-color:rgba(255,255,255,.25)}"
+    },
+    {
+      "name": "Glass Pill Nav",
+      "kind": "nav",
+      "refersTo": "",
+      "description": "Frosted pill nav, only over the hero photograph.",
+      "html": "<div class=\"ds-photo\"><nav class=\"ds-glassnav\"><span class=\"ds-glassnav__cur\">Home</span><a href=\"#\">How it works</a><a href=\"#\">Rules</a><a href=\"#\">Live board</a></nav></div>",
+      "css": ".ds-photo{padding:24px;border-radius:28px;background:linear-gradient(160deg,#6d9bc3,#8fb36a 60%,#4c7a2e)} .ds-glassnav{display:inline-flex;gap:4px;padding:4px;border-radius:9999px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);font:400 14px 'Noto Sans',system-ui,sans-serif} .ds-glassnav a,.ds-glassnav__cur{padding:6px 14px;border-radius:9999px;color:rgba(255,255,255,.9);text-decoration:none;transition:background-color .2s} .ds-glassnav a:hover{background:rgba(255,255,255,.15);color:#fff} .ds-glassnav a:focus-visible{outline:2px solid #fff;outline-offset:2px} .ds-glassnav__cur{background:#fff;color:var(--color-ink);font-weight:500}"
     }
   ],
   "narrative": {
-    "northStar": "The Thermal Receipt Roll",
-    "overview": "The page is a dark lacquered stall counter, and every piece of evidence is a strip of thermal paper hanging from it. Each buyer gets a roll that prints the haggle line by line; the farmer's countdown is a ticket stub; the result is a Deal Sheet slip that tears off. Nothing is a dashboard card about the negotiation: the paper is the negotiation, printed in the medium's own monospace, with the original-language words set in Noto Sans and the English gloss in italic underneath.\n\nThe system is quiet by construction. Ink is a faded violet-grey, never black. One colour means something: deep green prints only the leading offer and the winner, whose whole roll turns solid green with white print. Alert red appears on the board only for a guard block and the SIMULATED stamp. Everything else is counter brown, paper white and thermal grey, so the eye goes straight to the one green figure.\n\nDensity is high but legible at projector distance: rolls hang side by side (auto-fill, 9.75rem minimum), each with its offer printed huge at the foot, and one dashed floor line that prints its value crosses every roll at the same height. The landing page and admin console use the same counter, paper and type at a calmer pitch.",
+    "northStar": "Open Field",
+    "overview": "Ọjà is the open field and the clear sky over it: a farmer's market made calm and legible. Soft white cards sit on a pale green-white field; the landing opens on a real photograph of a farmer in his field, and everything after it is daylight, not a dark ops console. The system is light-only (`color-scheme: light`).\n\nDensity is moderate and generous at the edges. Rounded white cards carry one idea each, lifted from the field by a soft green-tinted shadow. Ink is a deep green-black, secondary text a grey-green. One bright accent, lime, is spent sparingly: the logo tile, the primary action's tile, and on the board the buyer who is currently ahead. The winner's card goes deep leaf green with a lime price, the single loudest moment the system has.\n\nHeadlines pair a tight Noto Sans line with a Noto Serif Display italic second line. Figures are Noto Sans in tabular numerals. Icons are Lucide line icons (1.8 stroke) sitting in soft rounded tiles. Motion is a quiet rise: a new message lifts 4px into its card, a new price clears from a slight blur, and reduced motion removes all of it.",
     "keyCharacteristics": [
-      "Dark counter ground, bright paper strips with zigzag torn edges hung from a rounded roller bar.",
-      "Mono print for every number, label and status; Noto Sans for human words in every language.",
-      "Green is scarcity: the lead and the winner only.",
-      "Paper feeds downward; nothing slides sideways.",
-      "Tabular figures everywhere (`tnum` on the root)."
+      "Pale field, white rounded cards, soft green-tinted shadows; light theme only.",
+      "Deep green-black ink; lime is the one accent; leaf green is the winner's colour.",
+      "Sans headline with an italic serif second line.",
+      "Tabular figures for every price, count and clock.",
+      "Frosted glass only over the photograph.",
+      "Original-language text first, English gloss in italic beneath."
     ],
     "rules": [
       {
-        "name": "The One Green Rule",
-        "body": "Green prints only the current lead and the winner (and the primary action that starts a market). If two things are green, one of them is wrong.",
+        "name": "The One Lime Rule",
+        "body": "Among buyer cards, lime marks only the leader and the winner. Elsewhere it is spent on the logo tile and the one primary action tile per view; never as a background wash or decorative fill.",
         "section": "colors"
       },
       {
-        "name": "The Alarm Is Rare Rule",
-        "body": "On the board, red is reserved for guard blocks and the SIMULATED stamp. A decline, a timeout or a below-floor offer is not an alarm; it prints in grey.",
+        "name": "The Leaf Is The Win Rule",
+        "body": "A deal is shown as Leaf Green with a Lime price (the winner's card, the Deal Sheet panel). No other surface goes solid leaf except the admin's commit buttons.",
         "section": "colors"
       },
       {
-        "name": "The Full-Strength Ink Rule",
-        "body": "State is carried by paper tone and wording, never by fading the whole roll. Released rolls switch to Released Paper with ink unchanged; no opacity on paper surfaces.",
+        "name": "The Red Means Stop Rule",
+        "body": "Guard Red is for guard blocks, the Simulated label, and admin errors or destructive actions. A price below the floor is not an alarm; it is a grey \"below floor\" pill on Furrow.",
         "section": "colors"
       },
       {
-        "name": "The Printer Speaks Mono Rule",
-        "body": "Every price, count, clock, status and field label is mono with tabular figures. Human words, in any language, are never mono.",
+        "name": "The Two-Line Headline Rule",
+        "body": "Every headline is a sans statement followed by an italic serif line, the second set as a block. One serif line per headline; serif never appears in body copy except the gloss.",
         "section": "typography"
       },
       {
         "name": "The Original First Rule",
-        "body": "The original-language text is the body; English is the italic gloss beneath it, smaller and muted, tagged `lang=\"en\"`.",
+        "body": "Text in a farmer's or buyer's language is shown first, tagged with its `lang`; the English gloss sits beneath it in italic, muted and smaller. English glosses never replace or precede the original.",
         "section": "typography"
       },
       {
-        "name": "The Only Paper Lifts Rule",
-        "body": "Nothing on the counter casts a shadow except paper and its roller. Panels on the counter separate by a raised tone and a seam line.",
+        "name": "The Tabular Rule",
+        "body": "Every price, count, percentage and clock uses tabular numerals with -0.01em tracking, so figures do not jump as they change.",
+        "section": "typography"
+      },
+      {
+        "name": "The Full Name Rule",
+        "body": "The name is always written Ọjà, with the dot below and the grave accent, in every face and every size.",
+        "section": "typography"
+      },
+      {
+        "name": "The Glass Over Photo Rule",
+        "body": "Frosted glass (white at 18%, 1px white 35% border, 14px blur) is used only over the photograph, where it keeps the nav and secondary CTA legible. On the field, surfaces are solid.",
         "section": "elevation"
       }
     ],
     "dos": [
-      "**Do** hang every piece of evidence (offers, clocks, results) on Thermal Paper from a roller bar, with a torn bottom edge.",
-      "**Do** print every number in Noto Sans Mono with tabular figures, and keep the floor value printed on the floor line.",
-      "**Do** show original-language text first, with the English gloss in italic beneath it.",
-      "**Do** keep released rolls on Released Paper with full-strength ink, and print below-floor offers in Ghost Ink with a BELOW FLOOR stamp.",
-      "**Do** keep an always-present value in the ticket stub.",
-      "**Do** keep reduced motion fully static: no feed, ink-in, rise or colour transitions."
+      "Do keep the field pale (#f3f5ef) and cards white, rounded 22px, with the Card shadow.",
+      "Do write every headline as a Noto Sans line followed by a Noto Serif Display italic line.",
+      "Do set every price, count and clock in tabular numerals.",
+      "Do show original-language text first and its English gloss in italic beneath.",
+      "Do label anything simulated, with the Guard Red \"Simulated\" chip on the board and Deal Sheet and \"simulated\" on each simulated buyer.",
+      "Do draw the floor on every buyer card as a dashed rule with its amount.",
+      "Do turn the winner's card Leaf Green (#12452b) with a Lime price.",
+      "Do credit every photograph: the hero farmer image is owner-supplied and illustrative; the maize photo is Wikimedia Commons, CC BY-SA 4.0, credited in the footer.",
+      "Do use only faces that cover ẹ ọ ṣ ụ ị ṅ ɓ ɗ ƙ and the combining tone marks."
     ],
     "donts": [
-      "**Don't** use green for anything but the lead, the winner and the action that starts a market.",
-      "**Don't** use red on the board for anything but guard blocks and the SIMULATED stamp.",
-      "**Don't** fade a roll with opacity to show it is out; change the paper tone and the status words.",
-      "**Don't** slide anything sideways; paper only feeds down.",
-      "**Don't** use pure black ink or a white page; the ground is the counter and the ink is thermal grey.",
-      "**Don't** set the name without its diacritics (Ọjà), or use a face without full Yorùbá, Igbo and Hausa coverage.",
-      "**Don't** celebrate the win with confetti or bursts; the green roll and the Deal Sheet are the whole win state."
+      "Don't use lime on any buyer card other than the leader's and the winner's, or as a large fill.",
+      "Don't use Guard Red for anything but guard blocks, the Simulated label, and admin errors or destructive actions.",
+      "Don't put frosted glass anywhere but over the photograph.",
+      "Don't set an eyebrow or kicker above a heading; dot chips carry status facts only.",
+      "Don't use hard or offset shadows, or square corners.",
+      "Don't write the name as \"Oja\" or drop its diacritics.",
+      "Don't add a dark theme or a dark dashboard surface."
     ]
   }
 }

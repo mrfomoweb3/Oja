@@ -1,10 +1,12 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { Pause, Play, ShieldAlert } from "lucide-react";
 import type { Board, TimelineItem } from "@/lib/types";
 import { LANG_NAME, clock, langCode, naira, pct } from "@/lib/format";
-import { Roll } from "./Roll";
+import { Chip, Wordmark } from "@/components/site/Brand";
+import { BuyerCard } from "./BuyerCard";
 
 export interface BoardProps {
   board: Board;
@@ -25,23 +27,23 @@ export function LiveBoard({ board, remaining, audioUrl, dealSheetUrl, status, co
   const closed = CLOSED.has(listing.status);
 
   return (
-    <div className={`flex flex-col ${compact ? "gap-4" : "min-h-dvh gap-5 px-5 py-4 lg:px-8"}`}>
+    <div className={`flex flex-col ${compact ? "gap-4" : "mx-auto min-h-dvh max-w-[96rem] gap-4 px-3 py-3 sm:px-5 sm:py-4 lg:px-8"}`}>
       <Header board={board} lot={lot} remaining={remaining} closed={closed} audioUrl={audioUrl} status={status} compact={compact} />
       <Ribbon board={board} />
-      <div className={`grid gap-5 ${compact ? "" : "lg:grid-cols-[minmax(0,1fr)_17rem]"}`}>
+      <div className={`grid gap-4 ${compact ? "" : "lg:grid-cols-[minmax(0,1fr)_19rem]"}`}>
         <section aria-label="Negotiations, one per buyer" className="relative">
           <div
-            className="grid gap-x-3.5 gap-y-6"
+            className="grid gap-3"
             style={{
-              gridTemplateColumns: `repeat(auto-fill, minmax(${compact ? "9.5rem" : "9.75rem"}, 1fr))`,
-              ["--roll-h" as string]: compact ? "23rem" : "clamp(25rem, calc(100dvh - 22rem), 34rem)",
+              gridTemplateColumns: `repeat(auto-fill, minmax(${compact ? "15.5rem" : "9.75rem"}, 1fr))`,
+              ["--roll-h" as string]: compact ? "25.5rem" : "clamp(24rem, calc(100dvh - 24.5rem), 34rem)",
             }}
           >
             {threads.map((t) => (
-              <Roll key={t.id} t={t} floor={listing.floor_ngn} unitOne={listing.unit.one_en} ownerLang={listing.owner.lang} />
+              <BuyerCard key={t.id} t={t} floor={listing.floor_ngn} unitOne={listing.unit.one_en} />
             ))}
             {threads.length === 0 && (
-              <p className="text-counter-mute col-span-full py-16 text-center">
+              <p className="text-ink-mute bg-surface col-span-full rounded-[22px] py-16 text-center">
                 No buyers yet. Ọjà is matching buyers who trade {listing.commodity.en} in {listing.state ?? "this state"}.
               </p>
             )}
@@ -60,7 +62,7 @@ export function LiveBoard({ board, remaining, audioUrl, dealSheetUrl, status, co
           ))}
       </div>
       {!compact && (
-        <footer className="text-counter-mute flex flex-wrap gap-x-6 gap-y-1 pb-2 text-[12px]">
+        <footer className="text-ink-mute flex flex-wrap gap-x-6 gap-y-1 px-1 pb-2 text-[12px]">
           <span>Buyers are anonymised: no names or phone numbers leave the chat.</span>
           <span>Every price is checked in code: never below the floor, never an invented offer.</span>
           <span>Ọjà never handles money.</span>
@@ -96,61 +98,64 @@ function Header({
   const src = listing.source;
   const owner = listing.owner.first_name;
   return (
-    <header className="flex flex-col gap-4">
+    <header className="flex flex-col gap-3">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="flex items-baseline gap-2.5">
-          <span className="text-[22px] font-extrabold tracking-tight">Ọjà</span>
-          <span className="text-counter-mute text-[13px]">live market</span>
-        </p>
-        <div className="flex flex-wrap items-center gap-3">
-          {board.simulated && (
-            <span className="border-alert bg-alert/15 print rounded-[3px] border px-2 py-0.5 text-[11.5px] font-bold tracking-wide text-[#ffb4ab] uppercase">
-              Simulated · demo buyers, not real trades
-            </span>
-          )}
+        {compact ? (
+          <span className="text-ink-mute text-[13px] font-medium">Live market</span>
+        ) : (
+          <Link href="/" aria-label="Ọjà home">
+            <Wordmark size={32} label="live market" />
+          </Link>
+        )}
+        <div className="flex flex-wrap items-center gap-2.5">
+          {board.simulated && <Chip tone="alert">Simulated · demo buyers, not real trades</Chip>}
           {status}
         </div>
       </div>
 
-      <div className="flex flex-wrap items-stretch justify-between gap-x-8 gap-y-4">
-        <div className="min-w-0 basis-full sm:basis-0 sm:flex-1">
-          <h1 className={`${compact ? "text-3xl" : "text-[clamp(2.25rem,4.2vw,3.5rem)]"} leading-[1.02] font-bold tracking-[-0.03em] text-balance`}>
-            {lot}
-            {listing.location ? <span className="text-counter-mute font-semibold"> · {listing.location}</span> : null}
-          </h1>
-          <p className="text-counter-mute mt-2 text-[15px]">
-            <span className="text-counter-ink font-semibold">Floor {naira(listing.floor_ngn)}</span> a {listing.unit.one_en}
-            {listing.opening_ask_ngn ? <> · opening ask {naira(listing.opening_ask_ngn)}</> : null}
-            {owner ? <> · {owner}&rsquo;s lot</> : null}
-            {listing.commodity.local && listing.owner.lang !== "en" ? (
-              <>
-                {" "}
-                · <span lang={listing.owner.lang}>{listing.commodity.local}</span>
-              </>
-            ) : null}
-          </p>
-        </div>
-        <Stub remaining={remaining} closed={closed} status={listing.status} board={board} />
-      </div>
-
-      {src && !compact && (
-        <div className="bg-counter-2 border-counter-line flex max-w-5xl items-start gap-4 rounded-md border px-4 py-3">
-          <VoiceButton url={audioUrl ?? null} hasAudio={src.has_audio} />
-          <div className="min-w-0">
-            <p className="text-counter-mute print text-[11px] font-bold tracking-wide uppercase">
-              {owner ?? "The farmer"}&rsquo;s {src.has_audio ? "voice note" : "message"} · {src.lang ? LANG_NAME[src.lang as keyof typeof LANG_NAME] ?? langCode(src.lang) : ""}
+      <div className={`card flex flex-wrap items-start justify-between gap-x-8 gap-y-4 ${compact ? "p-4" : "p-4 sm:p-5"}`}>
+        <div className="flex min-w-0 basis-full flex-col gap-3.5 sm:basis-0 sm:flex-1">
+          <div>
+            <h1
+              className={`${compact ? "text-[1.75rem]" : "text-[clamp(1.9rem,3.2vw,2.75rem)]"} leading-[1.04] font-semibold tracking-[-0.03em] text-balance`}
+            >
+              {lot}
+              {listing.location ? <span className="accent text-ink-mute block text-[0.92em]">in {listing.location}</span> : null}
+            </h1>
+            <p className="text-ink-mute mt-2 text-[14.5px]">
+              <span className="text-ink num font-semibold">Floor {naira(listing.floor_ngn)}</span> a {listing.unit.one_en}
+              {listing.opening_ask_ngn ? <> · opening ask <span className="num">{naira(listing.opening_ask_ngn)}</span></> : null}
+              {owner ? <> · {owner}&rsquo;s lot</> : null}
+              {listing.commodity.local && listing.owner.lang !== "en" ? (
+                <>
+                  {" "}
+                  · <span lang={listing.owner.lang}>{listing.commodity.local}</span>
+                </>
+              ) : null}
             </p>
-            <p lang={src.lang ?? undefined} className="mt-1 text-[16px] leading-snug">
-              {src.text}
-            </p>
-            {src.gloss && src.lang !== "en" && (
-              <p lang="en" className="text-counter-mute mt-1 text-[14px] leading-snug italic">
-                {src.gloss}
-              </p>
-            )}
           </div>
+          {src && !compact && (
+            <div className="bg-surface-2 flex max-w-4xl items-start gap-3.5 rounded-2xl p-3 sm:p-3.5">
+              <VoiceButton url={audioUrl ?? null} hasAudio={src.has_audio} />
+              <div className="min-w-0">
+                <p className="text-ink-mute text-[12px] font-medium">
+                  {owner ?? "The farmer"}&rsquo;s {src.has_audio ? "voice note" : "message"} ·{" "}
+                  {src.lang ? (LANG_NAME[src.lang as keyof typeof LANG_NAME] ?? langCode(src.lang)) : ""}
+                </p>
+                <p lang={src.lang ?? undefined} className="mt-1 text-[16px] leading-snug">
+                  {src.text}
+                </p>
+                {src.gloss && src.lang !== "en" && (
+                  <p lang="en" className="text-ink-mute mt-1 text-[14px] leading-snug italic">
+                    {src.gloss}
+                  </p>
+                )}
+              </div>
+            </div>
+          )}
         </div>
-      )}
+        <Stub remaining={remaining} closed={closed} status={listing.status} board={board} compact={compact} />
+      </div>
     </header>
   );
 }
@@ -165,7 +170,7 @@ function VoiceButton({ url, hasAudio }: { url: string | null; hasAudio: boolean 
         type="button"
         onClick={() => (playing ? ref.current?.pause() : ref.current?.play())}
         aria-label={playing ? "Pause the farmer's voice note" : "Play the farmer's voice note"}
-        className="bg-lead hover:bg-lead-2 grid size-11 shrink-0 place-items-center rounded-full text-white transition-colors"
+        className="bg-lime text-lime-ink hover:bg-lime-2 grid size-11 shrink-0 place-items-center rounded-full transition-colors"
       >
         {playing ? <Pause size={18} /> : <Play size={18} className="translate-x-px" />}
       </button>
@@ -174,21 +179,39 @@ function VoiceButton({ url, hasAudio }: { url: string | null; hasAudio: boolean 
   );
 }
 
-function Stub({ remaining, closed, status, board }: { remaining: number | null; closed: boolean; status: string; board: Board }) {
-  // Always a printed value, never a glyph: the clock while open, then the price that decided it.
-  const unit = board.listing.unit.one_en;
-  const [label, value] =
-    status === "closed_won" && board.deal
-      ? [`Sold, a ${unit}`, naira(board.deal.price_ngn)]
-      : status === "closing" && board.best
-        ? ["Confirming", naira(board.best.amount_ngn)]
-        : closed
-          ? [{ closed_no_deal: "No deal yet", cancelled: "Cancelled" }[status] ?? "Closed", clock(0)]
-          : ["Closes in", remaining == null ? "··:··" : clock(remaining)];
+function Stub({
+  remaining,
+  closed,
+  status,
+  board,
+  compact,
+}: {
+  remaining: number | null;
+  closed: boolean;
+  status: string;
+  board: Board;
+  compact?: boolean;
+}) {
+  // Always a value, never a glyph: the clock while open, then the price that decided it.
+  const won = status === "closed_won" && board.deal;
+  // Once sold, the price lives on the winner's card and the Deal Sheet; this slot just says the market is over.
+  const [label, value] = won
+    ? ["Market", "Closed"]
+    : status === "closing" && board.best
+      ? ["Confirming", naira(board.best.amount_ngn)]
+      : closed
+        ? [{ closed_no_deal: "No deal yet", cancelled: "Cancelled" }[status] ?? "Closed", clock(0)]
+        : ["Closes in", remaining == null ? "–:–" : clock(remaining)];
   return (
-    <div className="paper torn-bottom w-48 shrink-0 self-start rounded-t-[3px] px-4 pt-2.5" role="timer" aria-live="off">
-      <p className="print text-ink-mute text-[11px] font-bold tracking-wide uppercase">{label}</p>
-      <p className={`print mt-0.5 text-[2rem] leading-none font-bold tracking-tight ${status === "closed_won" ? "text-lead" : ""}`}>{value}</p>
+    <div
+      className={`flex shrink-0 flex-col self-start rounded-2xl ${compact ? "w-44 p-3.5" : "w-52 p-4"} bg-surface-2`}
+      role="timer"
+      aria-live="off"
+    >
+      <p className="text-ink-mute text-[12.5px] font-medium">{label}</p>
+      <p className={`num mt-2 ${compact ? "text-[1.9rem]" : "text-[2.4rem]"} leading-none font-semibold tracking-[-0.03em]`}>
+        {value}
+      </p>
     </div>
   );
 }
@@ -197,39 +220,36 @@ function Ribbon({ board }: { board: Board }) {
   const { best, deal, listing } = board;
   const live = threadsTalking(board);
   return (
-    <div
-      className="border-counter-line bg-counter-2 -mx-5 flex flex-wrap items-baseline gap-x-6 gap-y-1 border-y px-5 py-2.5 lg:-mx-8 lg:px-8"
-      role="status"
-      aria-live="polite"
-    >
+    <div className="bg-surface border-line flex flex-wrap items-center gap-x-5 gap-y-1 rounded-2xl border px-4 py-2.5" role="status" aria-live="polite">
+      <span aria-hidden className={`size-2 shrink-0 rounded-full ${deal || best ? "bg-lime-2" : "bg-line-strong"}`} />
       {deal ? (
         <>
           <span className="text-[15px] font-semibold">
-            Sold to {deal.alias} at <span className="print text-[#8fd6b0]">{naira(deal.price_ngn)}</span> a {listing.unit.one_en}
+            Sold to {deal.alias} at <span className="num text-leaf">{naira(deal.price_ngn)}</span> a {listing.unit.one_en}
           </span>
-          <span className="text-counter-mute print text-[13px]">total {naira(deal.total_ngn)}</span>
-          {deal.vs_floor_pct != null && <span className="text-counter-mute text-[13px]">{pct(deal.vs_floor_pct)} above the floor</span>}
-          {deal.uplift_pct != null && <span className="text-counter-mute text-[13px]">{pct(deal.uplift_pct)} on the first offer</span>}
+          <span className="text-ink-mute num text-[13px]">total {naira(deal.total_ngn)}</span>
+          {deal.vs_floor_pct != null && <span className="text-ink-mute text-[13px]">{pct(deal.vs_floor_pct)} above the floor</span>}
+          {deal.uplift_pct != null && <span className="text-ink-mute text-[13px]">{pct(deal.uplift_pct)} on the first offer</span>}
         </>
       ) : best ? (
         <>
           <span className="text-[15px] font-semibold">
-            Leading: {best.alias} at <span className="print text-[#8fd6b0]">{naira(best.amount_ngn)}</span>
+            Leading: {best.alias} at <span className="num text-leaf">{naira(best.amount_ngn)}</span>
           </span>
           {best.vs_floor_pct != null && (
-            <span className="text-counter-mute text-[13px]">
+            <span className="text-ink-mute text-[13px]">
               {best.vs_floor_pct >= 0 ? `${pct(best.vs_floor_pct)} above the floor` : `${pct(best.vs_floor_pct)} below the floor`}
             </span>
           )}
           {best.uplift_pct != null && best.first_offer_ngn != null && (
-            <span className="text-counter-mute text-[13px]">
+            <span className="text-ink-mute text-[13px]">
               {pct(best.uplift_pct)} on the first offer ({naira(best.first_offer_ngn)})
             </span>
           )}
-          <span className="text-counter-mute text-[13px]">{live}</span>
+          <span className="text-ink-mute text-[13px]">{live}</span>
         </>
       ) : (
-        <span className="text-counter-mute text-[14px]">Waiting for the first offer · {live}</span>
+        <span className="text-ink-mute text-[14px]">Waiting for the first offer · {live}</span>
       )}
     </div>
   );
@@ -251,28 +271,28 @@ function DecisionTape({ items, activatedAt }: { items: TimelineItem[]; activated
     if (el) el.scrollTo({ top: el.scrollHeight, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   }, [items.length]);
   return (
-    <aside aria-label="Decision tape" className="flex min-w-0 flex-col">
-      <div className="roller mx-[-5px] h-3 rounded-full" aria-hidden />
-      <div className="paper torn-bottom flex h-[clamp(25rem,calc(100dvh-22rem),34rem)] flex-col px-3.5 pt-3">
-        <h2 className="print text-[12px] font-bold tracking-wide uppercase">Decision tape</h2>
-        <p className="text-ink-mute mt-0.5 text-[11.5px]">Every move the agent made, and why.</p>
-        <div className="rule-dashed text-ink/35 mt-2" aria-hidden />
-        <ol ref={ref} className="mt-2 flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto pr-1" aria-live="polite">
-          {items.map((e) => {
-            const tone =
-              e.node === "guard_blocked" ? "text-alert font-bold" : e.node === "deal_closed" ? "text-lead font-bold" : e.node === "stop" ? "text-ink" : "text-ink";
-            return (
-              <li key={e.id} className="feed-in flex gap-2 text-[12px] leading-snug">
-                {showTimes && <span className="print text-ink-faint w-9 shrink-0 text-[11px]">{clock((Date.parse(e.at) - (start ?? 0)) / 1000)}</span>}
-                <span className={`min-w-0 ${tone}`}>
-                  {e.node === "guard_blocked" && <ShieldAlert size={12} className="mr-1 inline align-[-1px]" />}
-                  {e.text}
-                </span>
-              </li>
-            );
-          })}
-        </ol>
-      </div>
+    <aside aria-label="Decisions" className="card flex h-[clamp(24rem,calc(100dvh-24.5rem),34rem)] min-w-0 flex-col p-4">
+      <h2 className="text-[16px] font-semibold tracking-[-0.01em]">Every decision</h2>
+      <p className="text-ink-mute mt-0.5 text-[12.5px]">What the agent did, and why.</p>
+      <ol ref={ref} className="border-line mt-3 flex min-h-0 flex-1 flex-col gap-2.5 overflow-y-auto border-t pt-3 pr-1" aria-live="polite">
+        {items.map((e) => {
+          const guard = e.node === "guard_blocked";
+          const closed = e.node === "deal_closed";
+          return (
+            <li key={e.id} className="msg-in flex gap-2.5 text-[12.5px] leading-snug">
+              {showTimes ? (
+                <span className="num text-ink-faint w-9 shrink-0 pt-px text-[11.5px]">{clock((Date.parse(e.at) - (start ?? 0)) / 1000)}</span>
+              ) : (
+                <span aria-hidden className={`mt-1.5 size-1.5 shrink-0 rounded-full ${guard ? "bg-alert" : closed ? "bg-lime-2" : "bg-line-strong"}`} />
+              )}
+              <span className={`min-w-0 ${guard ? "bg-alert-soft text-alert -my-0.5 rounded-lg px-2 py-0.5 font-medium" : closed ? "text-leaf font-semibold" : ""}`}>
+                {guard && <ShieldAlert size={12} className="mr-1 inline align-[-1px]" />}
+                {e.text}
+              </span>
+            </li>
+          );
+        })}
+      </ol>
     </aside>
   );
 }
@@ -295,49 +315,48 @@ function DealSlip({
     return (
       <div className="flex flex-col gap-2">
         <DecisionTape items={timeline} activatedAt={activatedAt ?? null} />
-        <button type="button" onClick={() => setShowTape(false)} className="text-counter-mute hover:text-counter-ink self-start text-[13px] underline">
+        <button type="button" onClick={() => setShowTape(false)} className="text-ink-mute hover:text-ink self-start px-1 text-[13px] underline">
           Back to the Deal Sheet
         </button>
       </div>
     );
   }
   return (
-    <aside aria-label="Deal Sheet" className="rise-in flex min-w-0 flex-col">
-      <div className="roller mx-[-5px] h-3 rounded-full" aria-hidden />
-      <div className="paper torn-bottom flex flex-col px-4 pt-3 pb-8">
-        <h2 className="print text-[12px] font-bold tracking-wide uppercase">Deal Sheet</h2>
-        {board.simulated && <p className="print text-alert mt-1 text-[11.5px] font-bold uppercase">Simulated · not a real trade</p>}
-        <div className="rule-dashed text-ink/35 my-2.5" aria-hidden />
-        <dl className="print flex flex-col gap-1.5 text-[13.5px]">
-          <SlipRow k="Produce" v={listing.commodity.en} />
-          <SlipRow k="Quantity" v={`${deal.quantity} ${listing.unit.en}`} />
-          <SlipRow k="Buyer" v={deal.alias ?? "—"} />
-          {listing.location && <SlipRow k="Pickup" v={listing.location} />}
-        </dl>
-        <div className="rule-dashed text-ink/35 my-2.5" aria-hidden />
-        <p className="print text-ink-mute text-[11px] font-bold tracking-wide uppercase">Price, a {listing.unit.one_en}</p>
-        <p className="print text-lead mt-1 text-[2.4rem] leading-none font-bold tracking-tight">{naira(deal.price_ngn)}</p>
-        <dl className="print mt-2.5 flex flex-col gap-1.5 text-[13.5px]">
-          <SlipRow k="Total" v={naira(deal.total_ngn)} strong />
-          {deal.vs_floor_pct != null && <SlipRow k="Above floor" v={pct(deal.vs_floor_pct)} />}
-          {deal.uplift_pct != null && <SlipRow k="On first offer" v={pct(deal.uplift_pct)} />}
-        </dl>
-        <p className="text-ink-mute mt-3 text-[12px] leading-snug">
-          Sent to the farmer and the buyer in their own languages. The buyer pays at pickup; Ọjà never handles money.
-        </p>
-        {url && (
-          <a href={url} target="_blank" rel="noreferrer" className="group mt-3 flex items-center gap-3">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={url} alt="" className="border-paper-shade h-16 w-12 shrink-0 border object-cover object-top" />
-            <span className="text-ink text-[12.5px] font-semibold group-hover:underline">Open the sheet sent to the farmer</span>
-          </a>
-        )}
-        {timeline && (
-          <button type="button" onClick={() => setShowTape(true)} className="text-ink-mute hover:text-ink mt-3 self-start text-[12.5px] underline">
-            Show the decision tape
-          </button>
-        )}
+    <aside aria-label="Deal Sheet" className="card rise-in flex min-w-0 flex-col p-5">
+      <div className="flex items-center justify-between gap-2">
+        <h2 className="text-[16px] font-semibold tracking-[-0.01em]">Deal Sheet</h2>
+        {board.simulated && <Chip tone="alert">Simulated</Chip>}
       </div>
+      <dl className="border-line mt-3 flex flex-col gap-1.5 border-t pt-3 text-[13.5px]">
+        <SlipRow k="Produce" v={listing.commodity.en} />
+        <SlipRow k="Quantity" v={`${deal.quantity} ${listing.unit.en}`} />
+        <SlipRow k="Buyer" v={deal.alias ?? "—"} />
+        {listing.location && <SlipRow k="Pickup" v={listing.location} />}
+      </dl>
+      <div className="bg-leaf mt-4 rounded-2xl p-4 text-white">
+        <p className="text-[12.5px] text-white/80">Price, a {listing.unit.one_en}</p>
+        <p className="num text-lime mt-1 text-[2.4rem] leading-none font-semibold tracking-[-0.03em]">{naira(deal.price_ngn)}</p>
+      </div>
+      <dl className="mt-3 flex flex-col gap-1.5 text-[13.5px]">
+        <SlipRow k="Total" v={naira(deal.total_ngn)} strong />
+        {deal.vs_floor_pct != null && <SlipRow k="Above floor" v={pct(deal.vs_floor_pct)} />}
+        {deal.uplift_pct != null && <SlipRow k="On first offer" v={pct(deal.uplift_pct)} />}
+      </dl>
+      <p className="text-ink-mute mt-3 text-[12.5px] leading-snug">
+        Sent to the farmer and the buyer in their own languages. The buyer pays at pickup; Ọjà never handles money.
+      </p>
+      {url && (
+        <a href={url} target="_blank" rel="noreferrer" className="group bg-surface-2 mt-3 flex items-center gap-3 rounded-2xl p-2.5">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={url} alt="" className="border-line h-16 w-12 shrink-0 rounded-md border object-cover object-top" />
+          <span className="text-ink text-[13px] font-medium group-hover:underline">Open the sheet sent to the farmer</span>
+        </a>
+      )}
+      {timeline && (
+        <button type="button" onClick={() => setShowTape(true)} className="text-ink-mute hover:text-ink mt-3 self-start text-[13px] underline">
+          Show every decision
+        </button>
+      )}
     </aside>
   );
 }
@@ -346,7 +365,7 @@ function SlipRow({ k, v, strong }: { k: string; v: string; strong?: boolean }) {
   return (
     <div className="flex justify-between gap-3">
       <dt className="text-ink-mute">{k}</dt>
-      <dd className={`text-right ${strong ? "font-bold" : ""}`}>{v}</dd>
+      <dd className={`num text-right ${strong ? "font-semibold" : ""}`}>{v}</dd>
     </div>
   );
 }

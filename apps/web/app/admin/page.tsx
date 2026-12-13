@@ -61,29 +61,29 @@ function Listings({ token, signOut }: { token: string; signOut: () => void }) {
 
   return (
     <main>
-      <h1 className="text-3xl font-bold tracking-tight">Listings</h1>
+      <h1 className="text-3xl font-semibold tracking-[-0.03em]">Listings</h1>
       {error && (
-        <p role="alert" className="border-alert text-[#ffb4ab] mt-3 rounded-[3px] border px-3 py-2 text-[14px]">
+        <p role="alert" className="bg-alert-soft border-alert/30 text-alert mt-3 rounded-xl border px-3 py-2 text-[14px]">
           {error}
         </p>
       )}
       {metrics && <MetricsStrip m={metrics} />}
       {!rows ? (
-        <p className="text-counter-mute mt-6">Loading…</p>
+        <p className="text-ink-mute mt-6">Loading…</p>
       ) : rows.length === 0 ? (
-        <p className="text-counter-mute mt-6">No listings yet.</p>
+        <p className="text-ink-mute mt-6">No listings yet.</p>
       ) : (
-        <div className="mt-6 overflow-x-auto">
+        <div className="card mt-6 overflow-x-auto px-5 py-2">
           <table className="w-full border-collapse text-left text-[14px]">
-            <thead className="text-counter-mute print text-[11px] tracking-wide uppercase">
-              <tr className="border-counter-line border-b">
-                <th className="py-2 pr-4 font-bold">Lot</th>
-                <th className="py-2 pr-4 font-bold">Farmer</th>
-                <th className="py-2 pr-4 font-bold">Floor</th>
-                <th className="py-2 pr-4 font-bold">Buyers</th>
-                <th className="py-2 pr-4 font-bold">Status</th>
-                <th className="py-2 pr-4 font-bold">Deal</th>
-                <th className="py-2 font-bold">
+            <thead className="text-ink-mute text-[12px] font-medium">
+              <tr className="border-line border-b">
+                <th className="py-2 pr-4 font-semibold">Lot</th>
+                <th className="py-2 pr-4 font-semibold">Farmer</th>
+                <th className="py-2 pr-4 font-semibold">Floor</th>
+                <th className="py-2 pr-4 font-semibold">Buyers</th>
+                <th className="py-2 pr-4 font-semibold">Status</th>
+                <th className="py-2 pr-4 font-semibold">Deal</th>
+                <th className="py-2 font-semibold">
                   <span className="sr-only">Actions</span>
                 </th>
               </tr>
@@ -91,25 +91,25 @@ function Listings({ token, signOut }: { token: string; signOut: () => void }) {
             <tbody>
               {rows.map((l) => (
                 <Fragment key={l.id}>
-                  <tr className="border-counter-line hover:bg-counter-2 border-b">
+                  <tr className="border-line hover:bg-surface-2 border-b">
                     <td className="py-2.5 pr-4">
                       <button type="button" onClick={() => toggle(l.id)} aria-expanded={open === l.id} className="text-left font-semibold hover:underline">
                         {l.quantity ?? "?"} {l.unit ?? ""} {l.commodity_id ?? "unknown"}
                       </button>
-                      <span className="text-counter-mute block text-[12px]">{l.location ?? "no location"}</span>
+                      <span className="text-ink-mute block text-[12px]">{l.location ?? "no location"}</span>
                     </td>
                     <td className="py-2.5 pr-4">
-                      {l.owner ?? "—"} <span className="text-counter-mute print text-[11px] uppercase">{l.owner_lang}</span>
+                      {l.owner ?? "—"} <span className="bg-surface-2 text-ink-mute rounded-full px-1.5 py-px text-[11px] font-medium">{l.owner_lang}</span>
                     </td>
-                    <td className="print py-2.5 pr-4">{naira(l.floor_ngn)}</td>
-                    <td className="print py-2.5 pr-4">{l.threads}</td>
-                    <td className="print py-2.5 pr-4 text-[12px]">{l.status}</td>
-                    <td className="print py-2.5 pr-4">{l.deal_price_ngn ? naira(l.deal_price_ngn) : "—"}</td>
+                    <td className="num py-2.5 pr-4">{naira(l.floor_ngn)}</td>
+                    <td className="num py-2.5 pr-4">{l.threads}</td>
+                    <td className="num py-2.5 pr-4 text-[12px]">{l.status}</td>
+                    <td className="num py-2.5 pr-4">{l.deal_price_ngn ? naira(l.deal_price_ngn) : "—"}</td>
                     <td className="py-2.5 whitespace-nowrap">
                       <Link
                         href={`/live/${l.id}?t=${encodeURIComponent(l.share_token)}`}
                         target="_blank"
-                        className="text-counter-mute hover:text-counter-ink mr-4 inline-flex items-center gap-1 text-[13px]"
+                        className="text-ink-mute hover:text-ink mr-4 inline-flex items-center gap-1 text-[13px]"
                       >
                         Board <ExternalLink size={13} />
                       </Link>
@@ -118,7 +118,7 @@ function Listings({ token, signOut }: { token: string; signOut: () => void }) {
                           type="button"
                           disabled={busy === l.id}
                           onClick={() => cancel(l)}
-                          className="text-[13px] text-[#ffb4ab] hover:underline disabled:opacity-50"
+                          className="text-[13px] text-alert hover:underline disabled:opacity-50"
                         >
                           Cancel
                         </button>
@@ -126,24 +126,24 @@ function Listings({ token, signOut }: { token: string; signOut: () => void }) {
                     </td>
                   </tr>
                   {open === l.id && (
-                    <tr className="border-counter-line border-b">
-                      <td colSpan={7} className="bg-counter-2 px-4 py-3">
+                    <tr className="border-line border-b">
+                      <td colSpan={7} className="bg-surface-2 px-4 py-3">
                         {!threads[l.id] ? (
-                          <span className="text-counter-mute">Loading threads…</span>
+                          <span className="text-ink-mute">Loading threads…</span>
                         ) : threads[l.id].length === 0 ? (
-                          <span className="text-counter-mute">No buyers invited.</span>
+                          <span className="text-ink-mute">No buyers invited.</span>
                         ) : (
                           <ul className="flex flex-wrap gap-2">
                             {threads[l.id].map((t) => (
                               <li key={t.id}>
                                 <Link
                                   href={`/admin/threads/${t.id}`}
-                                  className="border-counter-line hover:border-counter-mute inline-flex gap-2 rounded-[3px] border px-2.5 py-1.5 text-[13px]"
+                                  className="border-line hover:border-line-strong inline-flex gap-2 rounded-xl border px-2.5 py-1.5 text-[13px]"
                                 >
                                   <span className="font-semibold">{t.alias}</span>
-                                  <span className="print text-counter-mute">{t.status}</span>
-                                  {t.best_offer_ngn ? <span className="print">{naira(t.best_offer_ngn)}</span> : null}
-                                  {t.paused && <span className="print font-bold text-[#ffb4ab]">paused</span>}
+                                  <span className="num text-ink-mute">{t.status}</span>
+                                  {t.best_offer_ngn ? <span className="num">{naira(t.best_offer_ngn)}</span> : null}
+                                  {t.paused && <span className="num font-semibold text-alert">paused</span>}
                                 </Link>
                               </li>
                             ))}
@@ -166,11 +166,11 @@ function MetricsStrip({ m }: { m: Metrics }) {
   const entries = Object.entries(m).filter(([, v]) => typeof v === "number" || typeof v === "string");
   if (!entries.length) return null;
   return (
-    <dl className="border-counter-line mt-4 flex flex-wrap gap-x-8 gap-y-2 border-y py-3">
+    <dl className="card mt-4 flex flex-wrap gap-x-8 gap-y-2 px-5 py-4">
       {entries.map(([k, v]) => (
         <div key={k}>
-          <dt className="text-counter-mute print text-[11px] tracking-wide uppercase">{k.replaceAll("_", " ")}</dt>
-          <dd className="print text-[17px] font-bold">{typeof v === "number" ? Math.round(v * 10) / 10 : String(v)}</dd>
+          <dt className="text-ink-mute num text-[12px] font-medium">{k.replaceAll("_", " ")}</dt>
+          <dd className="num text-[17px] font-semibold">{typeof v === "number" ? Math.round(v * 10) / 10 : String(v)}</dd>
         </div>
       ))}
     </dl>

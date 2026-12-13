@@ -20,7 +20,7 @@ Ojà is built on the following tools, libraries, data and AI services. All code 
 - Tailwind CSS (v4), MIT
 - lucide-react icons, ISC
 - ESLint, TypeScript, pnpm
-- Noto Sans + Noto Sans Mono (Live Board and site, via `next/font`), SIL Open Font License 1.1
+- Noto Sans + Noto Serif Display Italic (web app, via `next/font`), SIL Open Font License 1.1
 - DejaVu Sans fonts (Deal Sheet; vendored in `apps/api/oja/deals/fonts/` with their licence), Bitstream Vera licence + public domain
 
 ## Platforms
@@ -28,3 +28,7 @@ Ojà is built on the following tools, libraries, data and AI services. All code 
 - Fly.io (API + worker hosting), Supabase (Postgres + Storage), Upstash (Redis), Vercel (web), Sentry (errors)
 
 _To be completed as components land: Mem0, Redis/Upstash, Supabase, Sentry, Langfuse, NBS Selected Food Price Watch data, N-ATLaS (if evaluated)._
+
+## Photos
+- Landing hero: farmer with tomatoes, image supplied by the project team.
+- "Maize cultivation, Kaduna city, Nigeria 05" by Onisp, Wikimedia Commons, CC BY-SA 4.0 (landing rules section; resized). https://commons.wikimedia.org/wiki/File:Maize_cultivation,_Kaduna_city,_Nigeria_05.jpg

@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
-import { Noto_Sans, Noto_Sans_Mono } from "next/font/google";
+import { Noto_Sans, Noto_Serif_Display } from "next/font/google";
 import "./globals.css";
 
 // Noto covers every Yoruba, Igbo and Hausa letter (ẹ ọ ṣ ụ ị ṅ ɓ ɗ ƙ) and the combining tone marks.
-const sans = Noto_Sans({ variable: "--font-noto-sans", subsets: ["latin", "latin-ext"], weight: ["400", "500", "600", "700", "800"] });
-const mono = Noto_Sans_Mono({ variable: "--font-noto-mono", subsets: ["latin", "latin-ext"], weight: ["400", "500", "700"] });
+const sans = Noto_Sans({ variable: "--font-noto-sans", subsets: ["latin", "latin-ext"], weight: ["400", "500", "600", "700"] });
+// The italic second line of each headline.
+const serif = Noto_Serif_Display({ variable: "--font-noto-serif", subsets: ["latin", "latin-ext"], weight: ["400"], style: ["italic"] });
 
 export const metadata: Metadata = {
   title: "Ọjà · one agent that haggles for you, in your language",
@@ -14,7 +15,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${sans.variable} ${mono.variable}`}>
+    <html lang="en" className={`${sans.variable} ${serif.variable}`}>
       <body className="antialiased">{children}</body>
     </html>
   );

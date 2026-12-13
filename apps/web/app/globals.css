@@ -1,54 +1,56 @@
 @import "tailwindcss";
 
-/* Ọjà · Thermal Receipt Roll world.
-   Ground: the dark lacquered stall counter. Surfaces: thermal paper strips.
-   Ink: faded violet-grey thermal print. Deep green prints only the lead and the winner. */
+/* Ọjà · Open Field world.
+   A pale field under white cards; deep green-black ink; lime is the one accent
+   (logo tile, active chip, the lead). The winner's card goes deep green with a lime price. */
 @theme {
-  --color-counter: #1e1a17;
-  --color-counter-2: #2a2420;
-  --color-counter-line: #3b332d;
-  --color-counter-ink: #ece6dc;
-  --color-counter-mute: #b5aa9b;
-  --color-paper: #f1f0ec;
-  --color-paper-2: #e4e2dc;
-  --color-paper-shade: #d6d3cb;
-  --color-ink: #3a3946;
-  --color-ink-mute: #575563;
-  --color-ink-faint: #64626f;
-  --color-lead: #0f5a3a;
-  --color-lead-2: #137049;
-  --color-lead-paper: #0f5a3a;
+  --color-field: #f3f5ef;
+  --color-surface: #ffffff;
+  --color-surface-2: #f0f2ec;
+  --color-surface-3: #e6e9e1;
+  --color-line: #e1e5dc;
+  --color-line-strong: #c9cfc3;
+  --color-ink: #10261a;
+  --color-ink-mute: #4a5a50;
+  --color-ink-faint: #5f6d64;
+  --color-lime: #c9f158;
+  --color-lime-2: #b8e23f;
+  --color-lime-ink: #1d3a0c;
+  --color-leaf: #12452b;
+  --color-leaf-2: #195a39;
   --color-alert: #b3261e;
+  --color-alert-soft: #fbe9e7;
   --font-sans: var(--font-noto-sans), system-ui, sans-serif;
-  --font-mono: var(--font-noto-mono), ui-monospace, monospace;
+  --font-serif: var(--font-noto-serif), Georgia, serif;
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --shadow-card: 0 1px 2px rgba(16, 38, 26, 0.05), 0 8px 24px -12px rgba(16, 38, 26, 0.18);
+  --shadow-float: 0 2px 6px rgba(16, 38, 26, 0.08), 0 24px 48px -20px rgba(16, 38, 26, 0.35);
 }
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 html {
-  background: var(--color-counter);
-  color: var(--color-counter-ink);
+  background: var(--color-field);
+  color: var(--color-ink);
   font-family: var(--font-sans);
-  font-feature-settings: "tnum" 1;
 }
 
 ::selection {
-  background: var(--color-lead);
-  color: #ffffff;
+  background: var(--color-lime);
+  color: var(--color-lime-ink);
 }
 
 :focus-visible {
-  outline: 2px solid #7fd1a8;
+  outline: 2px solid var(--color-leaf);
   outline-offset: 3px;
-  border-radius: 2px;
+  border-radius: 6px;
 }
 
 * {
   scrollbar-width: thin;
-  scrollbar-color: var(--color-counter-line) transparent;
+  scrollbar-color: var(--color-line-strong) transparent;
 }
 
 a {
@@ -56,75 +58,58 @@ a {
   text-decoration-thickness: 1px;
 }
 
-/* ---- thermal paper ---- */
-.paper {
-  background: var(--color-paper);
-  color: var(--color-ink);
-  box-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.6) inset,
-    0 10px 24px -8px rgba(0, 0, 0, 0.55),
-    0 2px 4px rgba(0, 0, 0, 0.35);
+/* prices, counts, clocks */
+.num {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
 }
-.paper ::selection {
-  background: var(--color-ink);
-  color: var(--color-paper);
+
+/* the italic second line of a headline */
+.accent {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
 }
-/* torn zigzag bottom edge: a mask, not a polygon */
-.torn-bottom {
-  --tooth: 9px;
-  -webkit-mask:
-    linear-gradient(#000 0 0) top / 100% calc(100% - var(--tooth)) no-repeat,
-    conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / calc(var(--tooth) * 2) var(--tooth) repeat-x;
-  mask:
-    linear-gradient(#000 0 0) top / 100% calc(100% - var(--tooth)) no-repeat,
-    conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / calc(var(--tooth) * 2) var(--tooth) repeat-x;
-  padding-bottom: calc(var(--tooth) + 0.5rem);
+
+.card {
+  background: var(--color-surface);
+  border-radius: 22px;
+  box-shadow: var(--shadow-card);
 }
-.torn-top {
-  --tooth: 7px;
-  -webkit-mask:
-    linear-gradient(#000 0 0) bottom / 100% calc(100% - var(--tooth)) no-repeat,
-    conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / calc(var(--tooth) * 2) var(--tooth) repeat-x;
-  mask:
-    linear-gradient(#000 0 0) bottom / 100% calc(100% - var(--tooth)) no-repeat,
-    conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / calc(var(--tooth) * 2) var(--tooth) repeat-x;
-  padding-top: calc(var(--tooth) + 0.5rem);
+
+/* frosted glass: only over the photograph, where it keeps the nav legible */
+.glass {
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  backdrop-filter: blur(14px) saturate(1.2);
 }
+
 .rule-dashed {
   background-image: linear-gradient(to right, currentColor 50%, transparent 0);
   background-size: 8px 1px;
   background-repeat: repeat-x;
   height: 1px;
 }
-.print {
-  font-family: var(--font-mono);
-  letter-spacing: -0.01em;
-}
-/* the roller the paper hangs from */
-.roller {
-  background: linear-gradient(180deg, #4a413a 0%, #2b2420 55%, #171310 100%);
-  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.5);
-}
 
-/* a newly printed line: the paper feeds down a few px, the ink comes in */
-@keyframes feed {
+/* a new message rises into its card */
+@keyframes rise-msg {
   from {
-    transform: translateY(-6px);
+    transform: translateY(4px);
     opacity: 0;
-    filter: blur(1.2px);
   }
   to {
     transform: none;
     opacity: 1;
-    filter: none;
   }
 }
-.feed-in {
-  animation: feed 420ms var(--ease-out-expo) both;
+.msg-in {
+  animation: rise-msg 380ms var(--ease-out-expo) both;
 }
 @keyframes figure-in {
   from {
-    opacity: 0.35;
+    opacity: 0.4;
     filter: blur(2px);
   }
   to {
@@ -137,7 +122,7 @@ a {
 }
 @keyframes rise {
   from {
-    transform: translateY(24px);
+    transform: translateY(16px);
     opacity: 0;
   }
   to {
@@ -149,7 +134,7 @@ a {
   animation: rise 700ms var(--ease-out-expo) both;
 }
 @media (prefers-reduced-motion: reduce) {
-  .feed-in,
+  .msg-in,
   .figure-in,
   .rise-in {
     animation: none;

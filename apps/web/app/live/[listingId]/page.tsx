@@ -22,26 +22,26 @@ function Board({ listingId }: { listingId: string }) {
   if (error && !board) {
     return (
       <main className="grid min-h-dvh place-items-center px-6">
-        <div className="paper torn-bottom max-w-md px-6 pt-5">
-          <h1 className="text-xl font-bold">This board can&rsquo;t be opened</h1>
-          <p className="text-ink-mute mt-2 pb-6">{error}</p>
+        <div className="card max-w-md p-6">
+          <h1 className="text-xl font-semibold">This board can&rsquo;t be opened</h1>
+          <p className="text-ink-mute mt-2">{error}</p>
         </div>
       </main>
     );
   }
   if (!board) {
     return (
-      <main className="text-counter-mute grid min-h-dvh place-items-center" aria-busy>
+      <main className="text-ink-mute grid min-h-dvh place-items-center" aria-busy>
         Opening the market…
       </main>
     );
   }
   const q = `?t=${encodeURIComponent(token ?? "")}`;
   const status = (
-    <span className="print text-counter-mute flex items-center gap-2 text-[12px]" role="status">
+    <span className="num text-ink-mute flex items-center gap-2 text-[12px]" role="status">
       <span
         aria-hidden
-        className={`size-2 rounded-full ${conn === "live" ? "bg-counter-ink" : conn === "error" ? "border-counter-mute border bg-transparent" : "bg-counter-mute"}`}
+        className={`size-2 rounded-full ${conn === "live" ? "bg-lime-2" : conn === "error" ? "border-line-strong border bg-transparent" : "bg-line-strong"}`}
       />
       {CONN_TEXT[conn]}
     </span>

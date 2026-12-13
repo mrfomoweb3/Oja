@@ -38,22 +38,25 @@ export function ReplayBoard({ compact }: { compact?: boolean }) {
     }
   }, [data, compact, setIndex, setPlaying]);
 
-  if (failed) return <p className="text-counter-mute p-8">The recorded replay could not be loaded.</p>;
-  if (!frame) return <p className="text-counter-mute p-8" aria-busy>Loading the replay…</p>;
+  if (failed) return <p className="text-ink-mute p-8">The recorded replay could not be loaded.</p>;
+  if (!frame) return <p className="text-ink-mute p-8" aria-busy>Loading the replay…</p>;
 
   // The recording ran on a 3-minute demo clock, compressed here: tie the stub to frame position.
   const activeFrames = data!.frames.filter((f) => f.board.listing.status === "active").length;
   const remaining = frame.board.listing.status === "active" ? Math.round(180 * (1 - index / Math.max(1, activeFrames))) : null;
 
   const controls = (
-    <div className="flex items-center gap-1.5">
-      <span className="text-counter-mute print mr-1 hidden text-[12px] sm:inline">
+    <div className="bg-surface border-line flex items-center gap-1 rounded-full border p-1">
+      <span className="text-ink-mute num px-2 text-[12px] sm:hidden" aria-hidden>
+        {index + 1}/{count}
+      </span>
+      <span className="text-ink-mute num hidden px-2 text-[12px] sm:inline">
         Recorded replay · {index + 1}/{count}
       </span>
       <CtlButton label="Previous step" onClick={() => setIndex(Math.max(0, index - 1))}>
         <SkipBack size={15} />
       </CtlButton>
-      <CtlButton label={playing ? "Pause the replay" : "Play the replay"} onClick={() => setPlaying(!playing)}>
+      <CtlButton primary label={playing ? "Pause the replay" : "Play the replay"} onClick={() => setPlaying(!playing)}>
         {playing ? <Pause size={15} /> : <Play size={15} />}
       </CtlButton>
       <CtlButton label="Next step" onClick={() => setIndex(Math.min(count - 1, index + 1))}>
@@ -73,7 +76,7 @@ export function ReplayBoard({ compact }: { compact?: boolean }) {
         compact={compact}
       />
       <p
-        className={`text-counter-mute print border-counter-line border-t text-[12px] ${compact ? "mt-4 pt-2" : "mx-5 mb-4 pt-2 lg:mx-8"}`}
+        className={`text-ink-mute text-[12.5px] leading-relaxed ${compact ? "mt-4 px-1" : "mx-auto max-w-[96rem] px-4 pb-5 sm:px-6 lg:px-9"}`}
         aria-live={reduced ? "off" : "polite"}
       >
         Step {index + 1}: {frame.label}. {data!.note} Buyers are scripted; every reply, guard and price came from the real engine.
@@ -82,14 +85,14 @@ export function ReplayBoard({ compact }: { compact?: boolean }) {
   );
 }
 
-function CtlButton({ label, onClick, children }: { label: string; onClick: () => void; children: React.ReactNode }) {
+function CtlButton({ label, onClick, children, primary }: { label: string; onClick: () => void; children: React.ReactNode; primary?: boolean }) {
   return (
     <button
       type="button"
       onClick={onClick}
       aria-label={label}
       title={label}
-      className="border-counter-line hover:bg-counter-2 text-counter-ink grid size-8 place-items-center rounded-[4px] border transition-colors"
+      className={`grid size-8 place-items-center rounded-full transition-colors ${primary ? "bg-lime text-lime-ink hover:bg-lime-2" : "text-ink hover:bg-surface-2"}`}
     >
       {children}
     </button>
