@@ -18,6 +18,25 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y ffmpeg
       - run: uv sync --python 3.12
       - run: uv run ruff check .
-      - run: uv run mypy oja/language oja/agent
+      - run: uv run mypy oja
       - run: uv run pytest -q
       - run: uv run python -m oja.eval.run --set ../../data/eval/core.jsonl --numbers-only --min-money 0.9
+
+  web:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: apps/web } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with: { version: 10 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: pnpm, cache-dependency-path: apps/web/pnpm-lock.yaml }
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm build
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t oja-api apps/api

@@ -11,7 +11,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from ..config import settings
 from ..db.models import Listing
 from ..db.session import session_scope
-from ..storage import LocalStorage, Storage
+from ..storage import Storage, make_storage
 
 
 async def get_session() -> AsyncIterator[AsyncSession]:
@@ -20,7 +20,7 @@ async def get_session() -> AsyncIterator[AsyncSession]:
 
 
 def get_storage() -> Storage:
-    return LocalStorage()
+    return make_storage()
 
 
 def is_admin(authorization: str | None) -> bool:

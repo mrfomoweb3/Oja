@@ -10,6 +10,8 @@ Ojà is built on the following tools, libraries, data and AI services. All code 
 - FastAPI, Pydantic, pydantic-settings, Uvicorn, HTTPX, PyYAML
 - SQLAlchemy, Alembic, asyncpg, PostgreSQL
 - structlog
+- sentry-sdk (error reporting, optional), MIT
+- urllib3 (sentry-sdk dependency), MIT
 - Hypothesis, pytest, Ruff, mypy, uv
 - ffmpeg (audio conversion)
 - arq (Redis job queue for timers), MIT
@@ -23,5 +25,6 @@ Ojà is built on the following tools, libraries, data and AI services. All code 
 
 ## Platforms
 - Telegram Bot API
+- Fly.io (API + worker hosting), Supabase (Postgres + Storage), Upstash (Redis), Vercel (web), Sentry (errors)
 
 _To be completed as components land: Mem0, Redis/Upstash, Supabase, Sentry, Langfuse, NBS Selected Food Price Watch data, N-ATLaS (if evaluated)._

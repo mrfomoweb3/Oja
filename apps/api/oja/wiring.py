@@ -14,7 +14,7 @@ from .language import speech
 from .language.render import ClaudeRenderer
 from .language.speech import Transcript
 from .language.understand import ClaudeUnderstander
-from .storage import LocalStorage
+from .storage import make_storage
 
 
 class SpitchSpeech:
@@ -27,7 +27,7 @@ class SpitchSpeech:
 
 @lru_cache
 def agent_deps() -> AgentDeps:
-    return router.deps_with_market(AgentDeps(renderer=ClaudeRenderer(), storage=LocalStorage()))
+    return router.deps_with_market(AgentDeps(renderer=ClaudeRenderer(), storage=make_storage()))
 
 
 @lru_cache
@@ -40,7 +40,7 @@ def services() -> Services:
         adapter=TelegramAdapter(s.telegram_bot_token, s.telegram_webhook_secret_token),
         speech=SpitchSpeech(),
         understander=ClaudeUnderstander(),
-        storage=LocalStorage(),
+        storage=make_storage(),
         on_understood=lambda session, user, msg, res, outbox: router.on_understood(session, user, msg, res, outbox, deps),
         on_button=lambda session, user, data, outbox: router.on_button(session, user, data, outbox, deps),
         tts=lambda text, lang: speech.synthesize(text, lang),

@@ -295,11 +295,12 @@ async def dispatch(session: AsyncSession, services: Services, ev: InboundEvent) 
     )
     session.add(msg)
     await session.flush()
-    session.add(AgentEvent(node="understand", decision={
+    understood = AgentEvent(node="understand", decision={
         "message_id": str(msg.id), "kind": intent.kind if intent else None,
         "readback_reasons": result.readback_reasons, "prompt_version": result.prompt_version,
         "llm_ms": result.llm_ms, "stt_ms": result.stt_ms,
-    }, cost_usd=result.llm_cost_usd))
+    }, cost_usd=result.llm_cost_usd)
+    session.add(understood)
 
     replies: list[Reply] = []
     detected = intent.language_detected if intent else None
@@ -309,6 +310,8 @@ async def dispatch(session: AsyncSession, services: Services, ev: InboundEvent) 
         replies += await services.on_understood(session, user, msg, result, outbox)
     else:
         replies.append(Reply(t("received", user.preferred_language)))
+    if msg.listing_id is not None:  # count the understanding cost against the listing (cost guard, §16)
+        understood.listing_id, understood.thread_id = msg.listing_id, msg.thread_id
     await session.flush()
     await send(services, ev, replies, user.preferred_language, outbox, session=session, user=user)
 

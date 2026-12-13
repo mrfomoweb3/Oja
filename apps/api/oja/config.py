@@ -2,12 +2,21 @@
 
 from __future__ import annotations
 
+import os
 from functools import lru_cache
 from pathlib import Path
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
-ROOT = Path(__file__).resolve().parents[3]
+
+def project_root(here: Path) -> Path:
+    """The repo root in a checkout (apps/api/oja/config.py), the app dir in a container (/app/oja/config.py)."""
+    if os.environ.get("OJA_ROOT"):
+        return Path(os.environ["OJA_ROOT"])
+    return here.parents[3] if len(here.parents) > 3 else here.parents[1]
+
+
+ROOT = project_root(Path(__file__).resolve())
 
 
 class Settings(BaseSettings):
@@ -15,12 +24,13 @@ class Settings(BaseSettings):
 
     app_env: str = "development"
     demo_mode: bool = True
+    sentry_dsn: str = ""  # errors only; empty = off
     public_base_url: str = ""
     database_url: str = "postgresql+asyncpg://oja:oja@localhost:5432/oja"
     redis_url: str = "redis://localhost:6379/0"
-    scheduler_backend: str = "inprocess"
+    scheduler_backend: str = "inprocess"  # "arq" in deployment (Redis + worker)
     admin_api_token: str = ""  # bearer token for /api/admin/*, /api/threads/* (admin console)
-    web_origin: str = "http://localhost:3000"  # CORS for the Next.js app  # "arq" in deployment (Redis + worker)
+    web_origin: str = "http://localhost:3000"  # CORS for the Next.js app
     telegram_bot_token: str = ""
     telegram_webhook_secret_path: str = ""
     telegram_webhook_secret_token: str = ""
@@ -34,6 +44,11 @@ class Settings(BaseSettings):
     number_speech_style_ha: str = "native"
     number_speech_style_ig: str = "trader"
     max_cost_usd_per_listing: float = 0.50
+    # storage: Supabase Storage (private bucket) when both are set, else local disk
+    supabase_url: str = ""
+    supabase_service_key: str = ""
+    storage_bucket: str = "oja-private"
+    storage_dir: str = ""  # local storage root; default <repo>/data/storage
 
     def number_style(self, lang: str) -> str:
         return {"yo": self.number_speech_style_yo, "ha": self.number_speech_style_ha,

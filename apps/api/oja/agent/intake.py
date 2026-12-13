@@ -28,6 +28,7 @@ from ..language.validate import SANITY_HIGH, SANITY_LOW
 from ..market.reference_prices import get_reference_price
 from ..outbox import Outbox
 from .acts import Act, ActKind
+from .budget import renderer_for
 from .deps import AgentDeps
 from .guards import GuardContext
 from .policy import Mode, Policy
@@ -48,7 +49,8 @@ def _owner_ctx(listing: Listing | None) -> GuardContext:
 
 async def say_to_owner(act: Act, user: User, listing: Listing | None, deps: IntakeDeps, session: AsyncSession,
                        buttons: list[list[Button]] | None = None) -> Reply:
-    r = await render(act, user.preferred_language, _owner_ctx(listing), deps.renderer,  # type: ignore[arg-type]
+    renderer = await renderer_for(session, listing, deps.renderer)
+    r = await render(act, user.preferred_language, _owner_ctx(listing), renderer,  # type: ignore[arg-type]
                      honorific=user.honorific)
     session.add(AgentEvent(listing_id=listing.id if listing else None, node="render",
                            decision={"act": act.act, "source": r.source, "violations": r.violations},

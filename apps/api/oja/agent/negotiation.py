@@ -42,6 +42,7 @@ from ..market.matching import match_buyers, match_vendors
 from ..market.reference_prices import get_reference_price
 from ..outbox import Outbox
 from .acts import Act, ActReferences
+from .budget import renderer_for
 from .deps import AgentDeps
 from .guards import PRICE_ACTS, GuardContext, GuardViolation, LedgerOffer, guard_act, is_stop_message
 from .intake import say_to_owner
@@ -112,7 +113,8 @@ async def send_act(session: AsyncSession, listing: Listing, thread: Thread, buye
     lang: Lang = buyer.preferred_language  # type: ignore[assignment]
     try:
         guard_act(act, ctx)
-        r = await render(act, lang, ctx, deps.renderer, honorific=buyer.honorific)
+        r = await render(act, lang, ctx, await renderer_for(session, listing, deps.renderer),
+                         honorific=buyer.honorific)
     except GuardViolation as e:
         _event(session, "guard_blocked", listing, thread, rule=e.rule, detail=e.detail,
                act=act.model_dump(mode="json", exclude_none=True))
