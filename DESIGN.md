@@ -176,7 +176,7 @@ A daylight palette: green-white surfaces, green-black ink, one lime accent, one 
 - **Card White** (surface): Cards, chips, the active tab, primary pill buttons.
 - **Soft Field** (surface-2): Inset panels inside cards (the farmer's message, the countdown stub, fact lists), inactive tabs, released buyer cards, Ọjà's own message bubbles.
 - **Furrow** (surface-3): The tray behind the embedded board and the "below floor" pill.
-- **Hairline** (line) and **Hairline Strong** (line-strong): Dividers, card rules, inbound message bubble borders, input borders, idle dots, scrollbars.
+- **Hairline** (line) and **Hairline Strong** (line-strong): Dividers, card rules, inbound message bubble borders, input borders, idle dots, scrollbars of panels that scroll inside the page (never the page itself, which keeps the system scrollbar).
 - **Field Ink** (ink): All primary text and headings.
 - **Field Ink Mute** (ink-mute): Secondary text, labels, captions, the italic gloss.
 - **Field Ink Faint** (ink-faint): Speaker names over messages, timestamps, empty prices. Still 5:1 on white; never lighter.

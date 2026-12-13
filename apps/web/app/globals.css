@@ -48,7 +48,9 @@ html {
   border-radius: 6px;
 }
 
-* {
+/* Thin scrollbars for scrolling panels inside the page only. Setting these on the page
+   itself makes Chrome draw a permanent scrollbar instead of the system's auto-hiding one. */
+*:not(html) {
   scrollbar-width: thin;
   scrollbar-color: var(--color-line-strong) transparent;
 }
