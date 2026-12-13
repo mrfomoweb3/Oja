@@ -9,6 +9,7 @@ from sqlalchemy import text
 
 from .api.admin import router as admin
 from .api.listings import router as listings
+from .api.me import router as me
 from .api.webhooks import router as webhooks
 from .config import settings
 from .db.session import session_scope
@@ -34,10 +35,11 @@ def create_app() -> FastAPI:
         return JSONResponse({"status": "ok"})
 
     app.add_middleware(CORSMiddleware, allow_origins=[o for o in settings().web_origin.split(",") if o],
-                       allow_methods=["GET", "POST"], allow_headers=["Authorization", "Content-Type"])
+                       allow_methods=["GET", "POST", "PATCH"], allow_headers=["Authorization", "Content-Type"])
     app.include_router(webhooks)
     app.include_router(listings)
     app.include_router(admin)
+    app.include_router(me)
     return app
 
 

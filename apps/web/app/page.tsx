@@ -65,12 +65,17 @@ export default async function Home() {
               ),
             )}
           </nav>
-          <Link
-            href={BOT ? `https://t.me/${BOT}?start=farmer` : "/live/demo"}
-            className="text-ink rounded-full bg-white px-4 py-2.5 text-[14px] font-semibold shadow-[var(--shadow-card)] transition-transform hover:-translate-y-px sm:px-5"
-          >
-            {BOT ? "Try it on Telegram" : "Watch a market"}
-          </Link>
+          <div className="flex items-center gap-2">
+            <Link href="/me" className="hidden rounded-full px-3 py-2.5 text-[14px] font-medium text-white/90 hover:text-white sm:block">
+              Sign in
+            </Link>
+            <Link
+              href="/join"
+              className="text-ink rounded-full bg-white px-4 py-2.5 text-[14px] font-semibold shadow-[var(--shadow-card)] transition-transform hover:-translate-y-px sm:px-5"
+            >
+              Sign up
+            </Link>
+          </div>
         </header>
 
         <div className="flex w-full flex-1 flex-col justify-end px-5 pb-10 sm:px-8 md:pb-[11vh] lg:px-[5vw]">

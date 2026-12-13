@@ -11,6 +11,16 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from oja.channels.telegram import TelegramAdapter  # noqa: E402
 from oja.config import settings  # noqa: E402
 
+COMMANDS = [
+    ("start", "Sign up, or start over"),
+    ("profile", "See your profile"),
+    ("web", "Get a sign-in link for the website"),
+    ("language", "Change language"),
+    ("voice", "Voice notes on or off"),
+    ("help", "What you can send"),
+    ("delete", "Delete all your data"),
+]
+
 
 async def main() -> None:
     s = settings()
@@ -19,8 +29,10 @@ async def main() -> None:
     if missing:
         sys.exit(f"missing settings: {', '.join(missing)}")
     url = f"{s.public_base_url.rstrip('/')}/webhooks/telegram/{s.telegram_webhook_secret_path}"
-    await TelegramAdapter(s.telegram_bot_token, s.telegram_webhook_secret_token).set_webhook(url)
-    print("webhook set (path secret not printed)")
+    tg = TelegramAdapter(s.telegram_bot_token, s.telegram_webhook_secret_token)
+    await tg.set_webhook(url)
+    await tg.set_commands(COMMANDS)
+    print("webhook and command menu set (path secret not printed)")
 
 
 if __name__ == "__main__":

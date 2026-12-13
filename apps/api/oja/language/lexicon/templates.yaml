@@ -531,3 +531,71 @@ risk_reported:
   ig: "ndị ọrụ ọzọ ekwuola maka onye na-ere a"
   pcm: "other people don report this seller"
   en: "other users have reported this seller"
+
+# --- profile, web sign-in, help (/profile, /web, /language, /help) — DRAFT, needs native review
+profile_title:
+  yo: "Àkọsílẹ̀ yín lórí Ọjà"
+  ha: "Bayananka a Ọjà"
+  ig: "Profaịlụ gị na Ọjà"
+  pcm: "Your Ọjà profile"
+  en: "Your Ọjà profile"
+profile_voice_on:
+  yo: "🔊 Ohùn: ó wà"
+  ha: "🔊 Murya: a kunne"
+  ig: "🔊 Olu: gbanyere"
+  pcm: "🔊 Voice note: on"
+  en: "🔊 Voice notes: on"
+profile_voice_off:
+  yo: "🔇 Ohùn: kò sí"
+  ha: "🔇 Murya: a kashe"
+  ig: "🔇 Olu: gbanyụrụ"
+  pcm: "🔇 Voice note: off"
+  en: "🔇 Voice notes: off"
+profile_pickup_yes:
+  yo: "🚚 Mo lè wá gbé e"
+  ha: "🚚 Zan iya zuwa ɗauka"
+  ig: "🚚 Enwere m ike ịbịa buru ya"
+  pcm: "🚚 I fit come carry am"
+  en: "🚚 Can collect from the farm"
+profile_pickup_no:
+  yo: "🚚 Kò sí gbígbé"
+  ha: "🚚 Ba zan iya zuwa ɗauka ba"
+  ig: "🚚 Enweghị m ike ịbịa buru ya"
+  pcm: "🚚 I no fit come carry am"
+  en: "🚚 Can't collect from the farm"
+profile_hint:
+  yo: "Ẹ yí èdè padà ní ìsàlẹ̀, tàbí ẹ ṣí àkọsílẹ̀ yín lórí wẹ́ẹ̀bù láti ṣàtúnṣe yòókù. Láti bẹ̀rẹ̀ àtúnṣe, ẹ kọ /start."
+  ha: "Canza harshe a ƙasa, ko buɗe bayananka a yanar gizo don gyara sauran. Don sake farawa, rubuta /start."
+  ig: "Gbanwee asụsụ n'okpuru, ma ọ bụ meghee profaịlụ gị na weebụ ka ị dozie ndị ọzọ. Ka ịmalite ọzọ, dee /start."
+  pcm: "Change your language for down, or open your profile for web to change the rest. To start again, type /start."
+  en: "Change your language below, or open your profile on the web to edit the rest. To start over, send /start."
+btn_change_language:
+  yo: "🗣️ Yí èdè padà"
+  ha: "🗣️ Canza harshe"
+  ig: "🗣️ Gbanwee asụsụ"
+  pcm: "🗣️ Change language"
+  en: "🗣️ Change language"
+btn_open_web:
+  yo: "🌐 Ṣí i lórí wẹ́ẹ̀bù"
+  ha: "🌐 Buɗe a yanar gizo"
+  ig: "🌐 Meghee na weebụ"
+  pcm: "🌐 Open am for web"
+  en: "🌐 Open on the web"
+web_link:
+  yo: "Ìjápọ̀ ìwọlé yín nìyí. Ẹ̀ẹ̀kan ṣoṣo ló máa ṣiṣẹ́, fún ìṣẹ́jú {minutes}. Ẹ má fi ránṣẹ́ sí ẹnikẹ́ni:\n{url}"
+  ha: "Ga mahaɗin shigarka. Sau ɗaya kawai zai yi aiki, na minti {minutes}. Kada ka tura shi ga kowa:\n{url}"
+  ig: "Lee njikọ nbanye gị. Ọ ga-arụ ọrụ naanị otu ugboro, maka nkeji {minutes}. Ezigala ya onye ọ bụla:\n{url}"
+  pcm: "See your sign-in link. E go work only one time, for {minutes} minutes. No send am give anybody:\n{url}"
+  en: "Here is your sign-in link. It works once, for {minutes} minutes. Don't share it with anyone:\n{url}"
+web_unavailable:
+  yo: "Ìwọlé wẹ́ẹ̀bù kò tíì ṣetán. Ẹ ṣì lè ṣe gbogbo nǹkan níbí."
+  ha: "Shiga ta yanar gizo bai shirya ba tukuna. Har yanzu kana iya yin komai a nan."
+  ig: "Nbanye weebụ adịbeghị njikere. Ị ka nwere ike ime ihe niile ebe a."
+  pcm: "Web sign-in never ready. You fit still do everything for here."
+  en: "Web sign-in isn't set up yet. You can still do everything here in the chat."
+help_text:
+  yo: "Ohun tí ẹ lè kọ:\n/profile – wo àkọsílẹ̀ yín\n/language – yí èdè padà\n/voice – tan tàbí pa ohùn\n/web – ìjápọ̀ ìwọlé fún wẹ́ẹ̀bù\n/start – bẹ̀rẹ̀ àtúnṣe\n/delete – pa gbogbo ìsọfúnni yín rẹ́"
+  ha: "Abubuwan da za ka iya rubutawa:\n/profile – duba bayananka\n/language – canza harshe\n/voice – kunna ko kashe murya\n/web – mahaɗin shiga yanar gizo\n/start – sake farawa\n/delete – share duk bayananka"
+  ig: "Ihe ị nwere ike ide:\n/profile – lee profaịlụ gị\n/language – gbanwee asụsụ\n/voice – gbanye ma ọ bụ gbanyụọ olu\n/web – njikọ nbanye weebụ\n/start – malite ọzọ\n/delete – hichapụ ozi gị niile"
+  pcm: "Wetin you fit type:\n/profile – see your profile\n/language – change language\n/voice – on or off voice note\n/web – sign-in link for web\n/start – start again\n/delete – clear all your data"
+  en: "Things you can send:\n/profile – see your profile\n/language – change language\n/voice – voice notes on or off\n/web – a sign-in link for the website\n/start – start over\n/delete – delete all your data"

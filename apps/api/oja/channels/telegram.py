@@ -146,6 +146,8 @@ class TelegramAdapter:
         body: dict[str, Any] = {"chat_id": to.user_id, "text": text[:4096]}
         if (markup := self._markup(reply)) is not None:
             body["reply_markup"] = markup
+        if reply is not None and reply.no_preview:
+            body["link_preview_options"] = {"is_disabled": True}
         res = await self._call("sendMessage", to.user_id, json=body)
         return SentRef(str(res.get("message_id")) if res else None)
 
@@ -187,6 +189,11 @@ class TelegramAdapter:
             "url": url, "secret_token": self.secret_token,
             "allowed_updates": ["message", "callback_query"], "drop_pending_updates": False,
         })
+
+    async def set_commands(self, commands: list[tuple[str, str]]) -> None:
+        """The menu Telegram shows next to the message box."""
+        await self._call("setMyCommands", json={
+            "commands": [{"command": c, "description": d} for c, d in commands]})
 
     async def get_updates(self, offset: int, timeout: int = 50) -> list[dict[str, Any]]:
         r = await self.http.post(f"{self.api}/getUpdates", json={"offset": offset, "timeout": timeout},

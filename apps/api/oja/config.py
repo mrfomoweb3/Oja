@@ -31,6 +31,7 @@ class Settings(BaseSettings):
     scheduler_backend: str = "inprocess"  # "arq" in deployment (Redis + worker)
     admin_api_token: str = ""  # bearer token for /api/admin/*, /api/threads/* (admin console)
     web_origin: str = "http://localhost:3000"  # CORS for the Next.js app
+    web_base_url: str = ""  # public URL of the web app, for /web sign-in links; empty = web sign-in off
     telegram_bot_token: str = ""
     telegram_webhook_secret_path: str = ""
     telegram_webhook_secret_token: str = ""

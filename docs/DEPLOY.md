@@ -40,6 +40,7 @@ fly secrets set \
   REDIS_URL='rediss://…' \
   PUBLIC_BASE_URL='https://<app>.fly.dev' \
   WEB_ORIGIN='https://<your-vercel-domain>' \
+  WEB_BASE_URL='https://<your-vercel-domain>' \
   TELEGRAM_BOT_TOKEN='…' \
   TELEGRAM_WEBHOOK_SECRET_PATH="$(openssl rand -hex 16)" \
   TELEGRAM_WEBHOOK_SECRET_TOKEN="$(openssl rand -hex 32)" \
@@ -81,9 +82,27 @@ header, which the API checks on every request.
 Import the repo, set **Root Directory** to `apps/web`, framework Next.js, and add:
 
 - `NEXT_PUBLIC_API_BASE=https://<app>.fly.dev`
-- `NEXT_PUBLIC_TELEGRAM_BOT=<bot username>` (optional; shows "Try it on Telegram")
+- `NEXT_PUBLIC_TELEGRAM_BOT=<bot username>` (without the @). The sign-up page (`/join`) uses it for
+  "Start in Telegram" deep links (`t.me/<bot>?start=farmer|buyer|vendor|shop`); without it the page
+  tells people which command to send instead.
+- `API_BASE` (optional): the API URL the web *server* uses for profile pages; defaults to `NEXT_PUBLIC_API_BASE`.
 
-Then put the Vercel domain in the API's `WEB_ORIGIN` secret (CORS) and redeploy the API.
+Then put the Vercel domain in the API's `WEB_ORIGIN` and `WEB_BASE_URL` secrets and redeploy the API.
+`WEB_BASE_URL` is where the bot's `/web` sign-in links point; while it is empty the bot says web
+sign-in isn't set up and everything else still works in the chat.
+
+### Sign-up and profiles
+
+- People sign up in the bot (`/start`, or a deep link from `/join`). Telegram is the identity: there
+  are no passwords and no emails.
+- `/profile` shows a profile in the chat; `/language` changes language; `/web` sends a one-time
+  sign-in link (`/signin#<token>`, 15 minutes, works once). The token is in the URL fragment, so it
+  never reaches server logs or Telegram's link preview, and the page only exchanges it when the person
+  presses Continue.
+- The web app keeps the 30-day session token in an httpOnly cookie and calls `/api/me*` from its
+  server. Only SHA-256 hashes of link and session tokens are stored. `/delete` (bot) or "Delete your
+  data" (web) removes everything and signs out every browser.
+- `scripts/set_webhook.py` also sets the bot's command menu (`/start`, `/profile`, `/web`, …).
 
 ## 6. Smoke test (do it in a private/incognito window)
 

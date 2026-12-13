@@ -22,6 +22,7 @@ from sqlalchemy import delete, or_, select
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from . import profile
 from .agent.voice import ALWAYS_VOICE_ROLES, wants_voice, with_voice
 from .channels.base import Button, ChannelAdapter, ChannelUserRef, InboundEvent, Reply
 from .config import settings
@@ -36,6 +37,8 @@ from .db.models import (
     Thread,
     User,
     VendorProfile,
+    WebLogin,
+    WebSession,
 )
 from .language.i18n import t
 from .language.numbers import speakable
@@ -163,6 +166,8 @@ async def delete_user_data(session: AsyncSession, storage: Storage, user: User) 
     await session.execute(delete(Listing).where(Listing.owner_id == user.id))
     await session.execute(delete(BuyerProfile).where(BuyerProfile.user_id == user.id))
     await session.execute(delete(VendorProfile).where(VendorProfile.user_id == user.id))
+    await session.execute(delete(WebSession).where(WebSession.user_id == user.id))  # signs out every browser
+    await session.execute(delete(WebLogin).where(WebLogin.user_id == user.id))
     await session.execute(delete(User).where(User.id == user.id))
     await storage.delete_prefix(f"voice/{user.id}")
 
@@ -248,6 +253,15 @@ async def dispatch(session: AsyncSession, services: Services, ev: InboundEvent) 
         await session.flush()
         await send(services, ev, [Reply(t(key, lang))], lang, session=session, user=user)
         return
+    # /profile, /web, /language, /help and their buttons
+    if user is not None and is_done(user.onboarding):
+        said = await profile.handle_command(session, user, ev)
+        if said is None and ev.kind == "button" and ev.button_data:
+            said = await profile.handle_button(session, user, ev.button_data)
+        if said is not None:
+            await session.flush()
+            await send(services, ev, said, user.preferred_language, session=session, user=user)
+            return
     if user is None or not is_done(user.onboarding) or (ev.kind == "command" and ev.command in ("start", "shop", "vendor")):
         await _onboard(session, services, ev, user)
         return

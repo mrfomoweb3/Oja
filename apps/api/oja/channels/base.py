@@ -60,6 +60,7 @@ class Reply:
     request_contact: bool = False  # Telegram "share my phone" button (after a confirmed deal only)
     document: bytes | None = None  # sent after the text, e.g. the Deal Sheet PDF
     document_name: str = ""
+    no_preview: bool = False  # no link preview (sign-in links)
 
 
 class ChannelAdapter(Protocol):
