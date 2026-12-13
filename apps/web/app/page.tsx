@@ -48,7 +48,7 @@ export default async function Home() {
           className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(12,40,66,0.4)_0%,rgba(12,40,66,0)_24%),linear-gradient(90deg,rgba(6,24,14,0.84)_0%,rgba(6,24,14,0.72)_30%,rgba(6,24,14,0.35)_46%,rgba(6,24,14,0)_62%)] max-md:bg-[linear-gradient(180deg,rgba(6,24,14,0.4)_0%,rgba(6,24,14,0)_16%,rgba(6,24,14,0.05)_30%,rgba(6,24,14,0.78)_50%,rgba(6,24,14,0.9)_100%)]"
         />
 
-        <header className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-5 pt-5 lg:px-8">
+        <header className="flex w-full items-center justify-between gap-4 px-5 pt-5 sm:px-8 lg:px-[5vw]">
           <Link href="/" aria-label="Ọjà home">
             <Wordmark tone="white" />
           </Link>
@@ -73,7 +73,7 @@ export default async function Home() {
           </Link>
         </header>
 
-        <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col justify-end px-5 pb-10 md:justify-center md:pb-20 lg:px-8">
+        <div className="flex w-full flex-1 flex-col justify-end px-5 pb-10 sm:px-8 md:justify-center md:pb-20 lg:px-[5vw]">
           <div className="max-w-[28rem]">
             <h1 className="text-[clamp(2.4rem,3.7vw,3.4rem)] leading-[1.06] font-semibold tracking-[-0.035em] text-balance text-white">
               <span className="block">Send one voice note.</span>
