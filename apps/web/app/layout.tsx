@@ -15,8 +15,12 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${sans.variable} ${serif.variable}`}>
-      <body className="antialiased">{children}</body>
+    // suppressHydrationWarning: browser extensions (Grammarly and others) add attributes to <html> and
+    // <body> before React loads. This ignores attribute differences on these two tags only, not their children.
+    <html lang="en" className={`${sans.variable} ${serif.variable}`} suppressHydrationWarning>
+      <body className="antialiased" suppressHydrationWarning>
+        {children}
+      </body>
     </html>
   );
 }
