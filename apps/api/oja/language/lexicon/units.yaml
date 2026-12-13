@@ -8,3 +8,4 @@ paint_bucket: { kg: null, en: [paint bucket, painter], yo: [garawa, korobo], ha:
 ton:          { kg: 1000, en: [ton, tonne], yo: [tọ́ọ̀nù], ha: [tan], ig: [tọn], pcm: [ton] }
 jerrycan_25l: { kg: null, en: [jerrycan, 25 litres, keg], yo: [jẹrikẹ̀nì, galọ́ọ̀nù], ha: [jarka, galan], ig: [galọn], pcm: [jerrycan, keg] }
 crate:        { kg: null, en: [crate], yo: [kíréètì], ha: [kiret], ig: [krat], pcm: [crate] }
+piece:        { kg: null, en: [piece, pcs], yo: [ẹyọ kan], ha: [yanki], ig: [mpempe], pcm: [piece] }  # shopper mode: one request = one piece

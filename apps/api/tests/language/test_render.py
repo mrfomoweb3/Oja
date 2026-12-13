@@ -25,6 +25,17 @@ ACTS = [
     Act(act="deal_result", price_ngn=34_500, total_ngn=690_000, **BASE),
     Act(act="no_deal", price_ngn=30_000, **BASE),
 ]
+BUY = dict(mode="buy", item="iPhone 12 128GB", quantity=1, unit="piece", owner_first_name="Ada")
+ACTS += [  # shopper mode variants (*_buy templates)
+    Act(act="ask_commodity", **BUY), Act(act="readback", price_ngn=250_000, **BUY),
+    Act(act="listing_started", price_ngn=250_000, **BUY), Act(act="ask_price", disclose_ai=True, **BUY),
+    Act(act="counter", price_ngn=200_000, **BUY),
+    Act(act="counter", price_ngn=210_000, competitor_price_ngn=230_000,
+        references=ActReferences(competitor_offer_id="o1"), **BUY),
+    Act(act="confirm", price_ngn=230_000, **BUY), Act(act="accept", price_ngn=230_000, **BUY),
+    Act(act="release", **BUY), Act(act="followup", **BUY), Act(act="status", price_ngn=230_000, **BUY),
+    Act(act="deal_result", price_ngn=230_000, total_ngn=230_000, **BUY), Act(act="no_deal", price_ngn=250_000, **BUY),
+]
 CTX = GuardContext("L1", "tB", "sell", 30_000, Policy(), [LedgerOffer("o1", "tA", "L1", "counterparty", 33_000)],
                    to_owner=True)
 
@@ -35,7 +46,8 @@ def test_every_act_has_every_language() -> None:
 
 
 @pytest.mark.parametrize("lang", LANGS)
-@pytest.mark.parametrize("act", ACTS, ids=lambda a: a.act + ("_c" if a.competitor_price_ngn else ""))
+@pytest.mark.parametrize("act", ACTS, ids=lambda a: a.act + ("_c" if a.competitor_price_ngn else "")
+                         + ("_buy" if a.mode == "buy" else ""))
 async def test_templates_pass_number_guard(act: Act, lang: str) -> None:
     r = await render(act, lang, CTX, renderer=None)  # type: ignore[arg-type]
     assert r.source == "template"
@@ -87,3 +99,11 @@ async def test_too_long_falls_back() -> None:
     long = "₦36,000 " + "x" * 300
     r = await render(act, "en", CTX, FakeRenderer([long, long]))
     assert r.source == "template"
+
+
+def test_buy_mode_uses_buy_wording() -> None:
+    from oja.language.render import template_key
+    assert template_key(Act(act="ask_price", **BUY)) == "ask_price_buy"
+    assert template_key(Act(act="hold", **BUY)) == "hold"  # no buy variant needed: shared wording
+    assert "iPhone 12 128GB" in template_render(Act(act="ask_price", disclose_ai=True, **BUY), "yo")
+    assert "another buyer" not in template_render(Act(act="release", **BUY), "en")

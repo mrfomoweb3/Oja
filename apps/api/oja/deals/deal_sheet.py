@@ -46,6 +46,7 @@ class DealSheetData:
     buyer: Party
     conditions: list[str] = field(default_factory=list)
     simulated: bool = False
+    item: str = ""  # shopper mode: the item as described (replaces the commodity row)
 
 
 def _rows(d: DealSheetData, lang: str) -> list[tuple[str, str, str]]:
@@ -57,7 +58,7 @@ def _rows(d: DealSheetData, lang: str) -> list[tuple[str, str, str]]:
         return f"{p.name} · {p.phone}" if p.phone else f"{p.name} · {t('ds_phone_pending', lang)}"
 
     rows = [
-        (*lab("ds_commodity"), commodity_label(d.commodity_id, lang)),
+        (*lab("ds_commodity"), d.item or commodity_label(d.commodity_id, lang)),
         (*lab("ds_quantity"), f"{qty_str(d.quantity)} {unit_label(d.unit, lang, d.quantity)}"),
         (*lab("ds_price"), f"{naira(d.price_ngn)} / {unit_label(d.unit, lang, 1)}"),
         (*lab("ds_total"), naira(d.total_ngn)),
@@ -67,6 +68,9 @@ def _rows(d: DealSheetData, lang: str) -> list[tuple[str, str, str]]:
         (*lab("ds_buyer"), party(d.buyer)),
         (*lab("ds_conditions"), ", ".join(d.conditions) or t("ds_none", lang)),
     ]
+    if d.item:  # shopper deal: one lot, no farm pickup window
+        rows = [r for r in rows if r[1] not in (t("ds_quantity", "en"), t("ds_pickup", "en"))]
+        rows[1] = (*lab("ds_price"), naira(d.price_ngn))
     return [(unicodedata.normalize("NFC", a), b, unicodedata.normalize("NFC", c)) for a, b, c in rows]
 
 

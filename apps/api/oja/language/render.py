@@ -67,6 +67,7 @@ def slots(act: Act, lang: str) -> dict[str, str]:
         "unit_one": unit_label(act.unit, lang, 1),
         "commodity": commodity_label(act.commodity_id, lang), "location": act.location or "",
         "owner": act.owner_first_name or "", "pickup": act.pickup or "",
+        "item": act.item or commodity_label(act.commodity_id, lang),
     }
 
 
@@ -78,10 +79,14 @@ def _templates() -> dict[str, dict[str, str]]:
 
 def template_key(act: Act) -> str:
     if act.act == "counter" and act.competitor_price_ngn:
-        return "counter_competing"
-    if act.act == "counter" and act.reference_price_ngn:
-        return "counter_reference"
-    return act.act
+        key = "counter_competing"
+    elif act.act == "counter" and act.reference_price_ngn:
+        key = "counter_reference"
+    else:
+        key = act.act
+    if act.mode == "buy" and f"{key}_buy" in _templates():  # shopper mode wording, where it differs
+        return f"{key}_buy"
+    return key
 
 
 def template_render(act: Act, lang: str) -> str:

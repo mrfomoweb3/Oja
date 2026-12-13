@@ -40,6 +40,8 @@ class Act(BaseModel):
     location: str | None = None
     pickup: str | None = None
     note: str | None = None  # free text for the renderer (no numbers allowed beyond slots)
+    mode: Literal["sell", "buy"] = "sell"  # buy = shopper mode: the owner is buying from vendors
+    item: str | None = None  # shopper mode: the item as the shopper described it
 
     def slot_amounts(self) -> set[int]:
         """Every money amount the rendered message may contain."""

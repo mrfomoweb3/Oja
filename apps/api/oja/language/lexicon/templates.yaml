@@ -476,3 +476,58 @@ voice_always_farmer:
   ig: "Ị ga-enweta ozi olu na ederede mgbe niile."
   pcm: "You go dey always get voice note plus text."
   en: "You'll always get a voice note as well as text."
+# --- Shopper mode + vendor risk (§10). "Risk signs", never "scammer". DRAFT non-English lines. ---
+no_vendors:
+  yo: "Mi ò rí olùtajà kankan fún èyí nítòsí yín báyìí. Màá sọ fún yín tí ẹnìkan bá dé."
+  ha: "Ban samu wani mai sayarwa na wannan kusa da kai ba yanzu. Zan sanar da kai idan wani ya zo."
+  ig: "Ahụghị m onye na-ere nke a n'akụkụ gị ugbu a. Aga m agwa gị ma onye ọ bụla bịa."
+  pcm: "I no see any seller for this near you now. I go tell you if person show."
+  en: "I couldn't find a seller for this near you right now. I'll tell you if one turns up."
+nodeal_raise:
+  yo: "Fi kún owó mi"
+  ha: "Ƙara kasafin kuɗi"
+  ig: "Gbakwunye ego m"
+  pcm: "Add to my budget"
+  en: "Raise my budget"
+risk_warning:
+  yo: "Àmì ewu nípa olùtajà yìí: {reasons}. Ìkìlọ̀ ni èyí, kì í ṣe ẹ̀rí. Ẹ yẹ ẹrù wò kí ẹ tó sanwó."
+  ha: "Alamun haɗari game da wannan mai sayarwa: {reasons}. Wannan gargaɗi ne, ba hujja ba. Ka duba kayan kafin ka biya."
+  ig: "Ihe ịrịba ama nke ihe egwu banyere onye na-ere a: {reasons}. Nke a bụ ịdọ aka na ntị, ọ bụghị ihe akaebe. Lelee ngwa ahịa tupu ị kwụọ ụgwọ."
+  pcm: "Risk signs for this seller: {reasons}. Na warning, e no be proof. Check the thing well before you pay."
+  en: "Risk signs for this seller: {reasons}. This is a caution, not proof. Inspect it before you pay."
+risk_name_mismatch:
+  yo: "orúkọ àkọọ́lẹ̀ báǹkì kò bá orúkọ iṣẹ́ mu"
+  ha: "sunan asusun banki bai dace da sunan kasuwanci ba"
+  ig: "aha akaụntụ ụlọ akụ adabaghị n'aha azụmahịa"
+  pcm: "the bank account name no match the business name"
+  en: "the bank account name doesn't match the business name"
+risk_new_account:
+  yo: "iṣẹ́ náà kò tíì pé oṣù mẹ́ta"
+  ha: "kasuwancin bai kai wata uku ba"
+  ig: "azụmahịa ahụ erubeghị ọnwa atọ"
+  pcm: "the business never reach 3 months"
+  en: "the business is less than 3 months old"
+risk_low_price:
+  yo: "iye náà kéré jù ti àwọn olùtajà mìíràn lọ"
+  ha: "farashin ya yi ƙasa sosai da na sauran masu sayarwa"
+  ig: "ọnụahịa ahụ dị ala nke ukwuu karịa nke ndị ọzọ"
+  pcm: "the price too low compared to other sellers"
+  en: "the price is far below other sellers'"
+risk_pressure:
+  yo: "ó ń kánjú yín láti sanwó tàbí kí ẹ fi ránṣẹ́ nìkan"
+  ha: "yana matsa maka ka biya da sauri ko ta tura kuɗi kawai"
+  ig: "ọ na-akpali gị ịkwụ ụgwọ ngwa ngwa ma ọ bụ site na nnyefe naanị"
+  pcm: "e dey push you to pay sharp sharp or by transfer only"
+  en: "pushing you to pay quickly or by transfer only"
+risk_no_pod:
+  yo: "kò gbà kí ẹ sanwó nígbà tí ẹrù bá dé tàbí kí ẹ yẹ̀ ẹ́ wò"
+  ha: "ba ya yarda a biya bayan isowa ko a duba kaya ba"
+  ig: "ọ naghị ekwe ịkwụ ụgwọ mgbe ọ rutere ma ọ bụ ilele ya"
+  pcm: "e no gree make you pay on delivery or check am first"
+  en: "won't allow pay on delivery or inspection"
+risk_reported:
+  yo: "àwọn olùmúlò mìíràn ti fi ẹjọ́ olùtajà yìí sùn"
+  ha: "wasu masu amfani sun kai ƙarar wannan mai sayarwa"
+  ig: "ndị ọrụ ọzọ ekwuola maka onye na-ere a"
+  pcm: "other people don report this seller"
+  en: "other users have reported this seller"

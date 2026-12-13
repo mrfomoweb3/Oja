@@ -77,9 +77,11 @@ async def nudge_owner(session: AsyncSession, deps: AgentDeps, outbox: Outbox, *,
         return False
     owner = await session.get(User, listing.owner_id)
     assert owner is not None
-    best = (await session.execute(select(func.max(Thread.best_offer_ngn)).where(
+    buying = listing.mode == "buy"
+    best = (await session.execute(select((func.min if buying else func.max)(Thread.best_offer_ngn)).where(
         Thread.listing_id == listing.id))).scalar_one_or_none()
-    act = neg._lot_act(listing, "status", price_ngn=best) if best else neg._lot_act(listing, "listing_started")
+    act = (neg._lot_act(listing, "status", price_ngn=best) if best else
+           neg._lot_act(listing, "listing_started", price_ngn=listing.floor_price_ngn if buying else None))
     outbox.add(owner, await say_to_owner(act, owner, listing, deps, session))
     mins = neg._policy(listing).nudge_owner_minutes
     nxt = int(n) + 1

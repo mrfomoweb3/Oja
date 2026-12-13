@@ -27,7 +27,7 @@ from sqlalchemy import select, text
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from ..channels.base import Button, Reply
-from ..db.models import AgentEvent, BuyerProfile, Deal, Listing, Message, Offer, Thread, User
+from ..db.models import AgentEvent, BuyerProfile, Deal, Listing, Message, Offer, Thread, User, VendorProfile
 from ..db.models import ReferencePrice as ReferencePriceRow
 from ..deals.deal_sheet import DealSheetData, Party
 from ..deals.deal_sheet import build as build_sheet
@@ -37,7 +37,8 @@ from ..language.numbers import Lang
 from ..language.pipeline import InboundResult
 from ..language.render import render
 from ..language.schemas import Intent
-from ..market.matching import match_buyers
+from ..market import risk
+from ..market.matching import match_buyers, match_vendors
 from ..market.reference_prices import get_reference_price
 from ..outbox import Outbox
 from .acts import Act, ActReferences
@@ -81,7 +82,8 @@ def _event(session: AsyncSession, node: str, listing: Listing | None, thread: Th
 
 def _lot_act(listing: Listing, kind: Any, **kw: Any) -> Act:
     return Act(act=kind, unit=listing.unit, quantity=float(listing.quantity) if listing.quantity else None,
-               commodity_id=listing.commodity_id, location=listing.location_text, **kw)
+               commodity_id=listing.commodity_id, location=listing.location_text, mode=_mode(listing),
+               item=listing.item_description, **kw)
 
 
 # --- ledger + guard context ---------------------------------------------------------------------
@@ -153,7 +155,10 @@ async def start_market(session: AsyncSession, listing: Listing, deps: AgentDeps,
                                             ref.price_ngn if ref else None)
     listing.activated_at = now
     listing.deadline_at = now + timedelta(hours=policy.deadline_hours)
-    buyers = await match_buyers(session, listing, policy.max_counterparties)
+    if _mode(listing) == "buy":
+        buyers = await _screened_vendors(session, listing, policy.max_counterparties)
+    else:
+        buyers = await match_buyers(session, listing, policy.max_counterparties)
     _event(session, "match", listing, matched=len(buyers), opening_ask_ngn=listing.opening_ask_ngn,
            reference_price_id=ref.id if ref else None, deadline_at=listing.deadline_at.isoformat())
     schedule_deadline(listing, outbox, deps)
@@ -161,7 +166,8 @@ async def start_market(session: AsyncSession, listing: Listing, deps: AgentDeps,
         outbox.schedule("nudge_owner", policy.nudge_owner_minutes * 60, f"nudge:{listing.id}:1",
                         listing_id=str(listing.id), n="1")
     if not buyers:
-        outbox.add(owner, Reply(t("no_buyers", owner.preferred_language)))
+        key = "no_vendors" if _mode(listing) == "buy" else "no_buyers"
+        outbox.add(owner, Reply(t(key, owner.preferred_language)))
         return
     first_name = (owner.display_name or "").split(" ")[0] or None
     for buyer, profile in buyers:
@@ -171,6 +177,19 @@ async def start_market(session: AsyncSession, listing: Listing, deps: AgentDeps,
         await session.flush()
         act = _lot_act(listing, "ask_price", disclose_ai=True, owner_first_name=first_name)
         await send_act(session, listing, thread, buyer, act, deps, outbox, first=True)
+
+
+async def _screened_vendors(session: AsyncSession, listing: Listing, limit: int) -> list[tuple[User, Any]]:
+    """Shopper mode: matching vendors minus those whose profile risk is already >= EXCLUDE (§10)."""
+    out = []
+    for vendor, profile in await match_vendors(session, listing, limit * 2):
+        r = await risk.before_invite(session, vendor, profile)
+        if r.excluded:
+            _event(session, "risk_excluded", listing, vendor_id=str(vendor.id), stage="invite", score=r.score,
+                   signals=r.signals)
+            continue
+        out.append((vendor, profile))
+    return out[:limit]
 
 
 def schedule_deadline(listing: Listing, outbox: Outbox, deps: AgentDeps) -> None:
@@ -272,7 +291,7 @@ async def on_buyer_message(session: AsyncSession, user: User, msg: Message, resu
         amount, per_unit = intent.price.amount_ngn, intent.price.per_unit
     elif intent.kind == "accept" and thread.last_agent_ask_ngn:
         amount, per_unit = thread.last_agent_ask_ngn, listing.unit
-    if amount is None or intent.kind not in ("offer", "counter_offer", "accept", "other", "question"):
+    if amount is None or intent.kind not in ("offer", "counter_offer", "vendor_quote", "accept", "other", "question"):
         if thread.status in ("invited", "countered"):
             thread.status = "engaged"  # they spoke; a follow-up would be nagging
         await send_act(session, listing, thread, user, Act(act="hold"), deps, outbox)
@@ -349,6 +368,14 @@ async def _lock(session: AsyncSession, listing: Listing) -> None:
 
 
 async def _views(session: AsyncSession, listing: Listing) -> tuple[list[OfferView], dict[str, Thread], int, int]:
+    """Live best offers, minus (shopper mode) vendors whose risk is >= EXCLUDE (§10)."""
+    views, by_id, engaged, invited = await _views_all(session, listing)
+    if _mode(listing) == "buy":
+        views = [v for v in views if not (await _vendor_risk(session, listing, by_id[v.thread_id], views)).excluded]
+    return views, by_id, engaged, invited
+
+
+async def _views_all(session: AsyncSession, listing: Listing) -> tuple[list[OfferView], dict[str, Thread], int, int]:
     threads = (await session.execute(select(Thread).where(Thread.listing_id == listing.id))).scalars().all()
     by_id = {str(th.id): th for th in threads}
     best = {c.thread_id: c for c in await _competing(session, listing)}
@@ -368,6 +395,19 @@ async def _views(session: AsyncSession, listing: Listing) -> tuple[list[OfferVie
     invited = sum(1 for th in threads if th.status != "declined")
     engaged = len(best)
     return views, by_id, engaged, invited
+
+
+async def _vendor_risk(session: AsyncSession, listing: Listing, thread: Thread, views: list[OfferView]) -> risk.Risk:
+    vendor = await session.get(User, thread.counterparty_id)
+    assert vendor is not None
+    profile = await session.get(VendorProfile, vendor.id)
+    quote = next((v.amount_ngn for v in views if v.thread_id == str(thread.id)), None)
+    others = [v.amount_ngn for v in views if v.thread_id != str(thread.id)]
+    r = await risk.before_recommend(session, vendor, profile, thread.id, quote, others)
+    if r.signals:
+        _event(session, "risk_excluded" if r.excluded else "risk_scored", listing, thread, stage="recommend",
+               score=r.score, signals=r.signals, evidence=r.evidence)
+    return r
 
 
 async def evaluate(session: AsyncSession, listing: Listing, deps: AgentDeps, outbox: Outbox,
@@ -428,8 +468,9 @@ async def confirm_deal(session: AsyncSession, listing: Listing, thread: Thread, 
                 quantity=qty, total_ngn=total, pickup_window=t("pickup_default", "en"))
     session.add(deal)
     await session.flush()
-    session.add(ReferencePriceRow(commodity_id=listing.commodity_id or "", unit=listing.unit or "",
-                                  state=listing.state, price_ngn=price, source="deal", observed_on=date.today()))
+    if _mode(listing) == "sell":  # shopper items have no commodity: they don't feed market prices
+        session.add(ReferencePriceRow(commodity_id=listing.commodity_id or "", unit=listing.unit or "",
+                                      state=listing.state, price_ngn=price, source="deal", observed_on=date.today()))
     listing.status = "closed_won"
     _event(session, "deal_closed", listing, thread, price_ngn=price, total_ngn=total)
     buyer = await session.get(User, thread.counterparty_id)
@@ -443,6 +484,12 @@ async def confirm_deal(session: AsyncSession, listing: Listing, thread: Thread, 
     result = _lot_act(listing, "deal_result", price_ngn=price, total_ngn=total,
                       pickup=t("pickup_default", owner.preferred_language))
     reply = await say_to_owner(result, owner, listing, deps, session)
+    if _mode(listing) == "buy":
+        views, _, _, _ = await _views_all(session, listing)
+        r = await _vendor_risk(session, listing, thread, views)
+        if r.warn:
+            reasons = ", ".join(t(f"risk_{k}", owner.preferred_language) for k in r.signals)
+            reply.text += "\n\n" + t("risk_warning", owner.preferred_language, reasons=reasons)
     if doc := sheets.get(owner.preferred_language):
         reply.document, reply.document_name = doc
     outbox.add(owner, reply)
@@ -464,7 +511,11 @@ async def _deal_sheets(session: AsyncSession, deal: Deal, listing: Listing, thre
         quantity=float(deal.quantity), unit=deal.unit, price_ngn=deal.price_ngn, total_ngn=deal.total_ngn,
         location=listing.location_text or "", seller=Party(_name(owner), owner.phone),
         buyer=Party(_name(buyer), buyer.phone), conditions=list(deal.conditions or []),
-        simulated=thread.is_simulated)
+        simulated=thread.is_simulated, item=listing.item_description or "")
+    if _mode(listing) == "buy":  # the owner is the buyer; the counterparty (vendor) sells
+        from dataclasses import replace as _replace
+
+        data = _replace(data, seller=data.buyer, buyer=data.seller)
     out: dict[str, tuple[bytes, str]] = {}
     for lang in dict.fromkeys((owner.preferred_language, buyer.preferred_language)):
         files = build_sheet(data, lang)
@@ -494,7 +545,7 @@ async def _release_others(session: AsyncSession, listing: Listing, keep: Thread 
         buyer = await session.get(User, th.counterparty_id)
         assert buyer is not None
         if th.status != "paused":
-            await send_act(session, listing, th, buyer, Act(act="release"), deps, outbox)
+            await send_act(session, listing, th, buyer, _lot_act(listing, "release"), deps, outbox)
         th.status = "released"
 
 
@@ -531,7 +582,8 @@ async def no_deal(session: AsyncSession, listing: Listing, deps: AgentDeps, outb
     assert owner is not None
     lg = owner.preferred_language
     buttons = [[Button(t("nodeal_extend", lg), f"nodeal:extend:{listing.id}")],
-                [Button(t("nodeal_lower", lg), f"nodeal:lower:{listing.id}")],
+                [Button(t("nodeal_raise" if _mode(listing) == "buy" else "nodeal_lower", lg),
+                        f"nodeal:lower:{listing.id}")],
                 [Button(t("nodeal_end", lg), f"nodeal:end:{listing.id}")]]
     act = _lot_act(listing, "no_deal", price_ngn=_limit(listing))
     outbox.add(owner, await say_to_owner(act, owner, listing, deps, session, buttons))
@@ -588,7 +640,8 @@ async def _owner_nodeal_button(session: AsyncSession, user: User, data: str, dep
         await reopen(session, listing, deps, outbox)
     elif choice == "lower":
         listing.policy = {**(listing.policy or {}), "awaiting_new_floor": True}
-        outbox.add(user, await say_to_owner(_lot_act(listing, "ask_floor"), user, listing, deps, session))
+        ask = "ask_budget" if _mode(listing) == "buy" else "ask_floor"
+        outbox.add(user, await say_to_owner(_lot_act(listing, ask), user, listing, deps, session))
     elif choice == "end":
         await end_market(session, listing, deps, outbox, tell_owner=True)
     return []

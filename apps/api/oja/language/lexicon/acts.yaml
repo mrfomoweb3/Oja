@@ -140,3 +140,84 @@ followup:
   ig: "Ndewo. Ị ka nwere mmasị na {commodity} {unit} {qty} na {location}? Gwa anyị ọnụahịa gị."
   pcm: "How far. You still dey interested for the {qty} {unit} of {commodity} for {location}? Tell us your price."
   en: "Hi again. Still interested in the {qty} {unit} of {commodity} in {location}? Let us know your price."
+
+# --- Shopper mode (buy) variants: chosen when act.mode == "buy" (render.template_key). -----------
+# The shopper's whole request is one lot: {price} is for the {item} as described. DRAFT translations.
+ask_commodity_buy:
+  yo: "Kí ni ẹ fẹ́ rà?"
+  ha: "Me kake son saya?"
+  ig: "Gịnị ka ị chọrọ ịzụta?"
+  pcm: "Wetin you wan buy?"
+  en: "What would you like to buy?"
+listing_started_buy:
+  yo: "Ó yé mi. Mo ń béèrè lọ́wọ́ àwọn olùtajà nípa {item} báyìí, kò ní ju {price} lọ. Màá máa sọ fún yín."
+  ha: "Na fahimta. Ina tambayar masu sayarwa game da {item} yanzu, ba fiye da {price} ba. Zan riƙa sanar da kai."
+  ig: "Aghọtala m. Ana m ajụ ndị na-ere maka {item} ugbu a, agaghị m agafe {price}. Aga m agwa gị ka ọ na-aga."
+  pcm: "I don hear. I dey ask sellers about {item} now, no pass {price}. I go dey update you."
+  en: "Got it. I'm asking sellers about {item} now, up to {price}. I'll keep you posted."
+ask_price_buy:
+  yo: "Ẹ kú iṣẹ́. Èmi ni Ọjà, olùrànlọ́wọ́ AI tí ń bá {owner} ra {item}. Ṣé ẹ ní i? Kí ni iye tó dára jù yín?"
+  ha: "Sannu. Ni ne Ọjà, mataimakin AI da ke taimaka wa {owner} sayen {item}. Kana da shi? Nawa ne mafi kyawun farashinka?"
+  ig: "Ndewo. Abụ m Ọjà, onye enyemaka AI na-enyere {owner} aka ịzụta {item}. Ị nwere ya? Kedu ọnụahịa kacha mma gị?"
+  pcm: "How far. I be Ọjà, AI assistant wey dey help {owner} buy {item}. You get am? Wetin be your best price?"
+  en: "Hello. I'm Ọjà, an AI assistant helping {owner} buy {item}. Do you have it, and what's your best price?"
+counter_buy:
+  yo: "Ẹ ṣé. A lè san {price} fún un."
+  ha: "Na gode. Za mu iya biyan {price} a kansa."
+  ig: "Daalụ. Anyị nwere ike ịkwụ {price} maka ya."
+  pcm: "Thank you. We fit pay {price} for am."
+  en: "Thank you. We can pay {price} for it."
+counter_competing_buy:
+  yo: "Olùtajà mìíràn ti fún wa ní {competitor_price}. Tí ẹ bá lè ṣe é ní {price}, a ó mú tiyín."
+  ha: "Wani mai sayarwa ya ba da {competitor_price}. Idan za ka iya yin {price}, za mu ɗauki naka."
+  ig: "Onye na-ere ọzọ enyela {competitor_price}. Ọ bụrụ na ị nwere ike ime ya {price}, anyị ga-ewere nke gị."
+  pcm: "Another seller don offer {competitor_price}. If you fit do {price}, we go take your own."
+  en: "Another seller has offered {competitor_price}. If you can do {price}, we'll take yours."
+confirm_buy:
+  yo: "Àdéhùn: {item} ní {price}. Olùrà yóò san owó fún yín ní tààrà; Ọjà kì í fọwọ́ kan owó. Ṣé ó tọ́?"
+  ha: "Yarjejeniya: {item} a kan {price}. Mai saye zai biya ka kai tsaye; Ọjà ba ta taɓa kuɗi. Daidai ne?"
+  ig: "Nkwekọrịta: {item} na {price}. Onye na-azụ ga-akwụ gị ego ozugbo; Ọjà anaghị emetụ ego aka. Ọ ziri ezi?"
+  pcm: "Deal: {item} for {price}. Na the buyer go pay you direct, Ọjà no dey touch money. Correct?"
+  en: "Deal: {item} for {price}. The buyer pays you directly; Ọjà never handles money. Correct?"
+accept_buy:
+  yo: "Àdéhùn ti parí ní {price}! Mo ń fi ìwé àdéhùn ránṣẹ́ sí yín báyìí."
+  ha: "An gama yarjejeniya a kan {price}! Ina aiko maka takardar yarjejeniya yanzu."
+  ig: "Emechara nkwekọrịta na {price}! Ana m ezitere gị akwụkwọ nkwekọrịta ugbu a."
+  pcm: "Deal don set for {price}! I dey send you the deal sheet now."
+  en: "Deal done at {price}! Sending you the deal sheet now."
+release_buy:
+  yo: "Ẹ ṣé gan-an. Lọ́tẹ̀ yìí a rà lọ́wọ́ olùtajà mìíràn. A ó kàn sí yín nígbà mìíràn."
+  ha: "Na gode sosai. A wannan karon mun saya daga wani mai sayarwa. Za mu tuntube ka nan gaba."
+  ig: "Daalụ nke ukwuu. Oge a, anyị zụtara n'aka onye na-ere ọzọ. Anyị ga-akpọtụrụ gị oge ọzọ."
+  pcm: "Thank you well well. This time we buy from another seller. We go reach you next time."
+  en: "Thank you very much. This time we went with another seller. We'll reach out next time."
+followup_buy:
+  yo: "Ẹ kú iṣẹ́ o. Ṣé ẹ ṣì ní {item}? Ẹ sọ iye yín fún wa."
+  ha: "Sannu kuma. Har yanzu kana da {item}? Ka faɗa mana farashinka."
+  ig: "Ndewo ọzọ. Ị ka nwere {item}? Gwa anyị ọnụahịa gị."
+  pcm: "How far again. You still get {item}? Tell us your price."
+  en: "Hi again. Do you still have {item}? Let us know your price."
+deal_result_buy:
+  yo: "Mo ti rí i: {item} ní {price}. Ẹ san owó fún olùtajà ní tààrà nígbà tí ẹ bá gbà á tí ẹ sì ti yẹ̀ ẹ́ wò. Ọjà kì í fọwọ́ kan owó."
+  ha: "Na samu: {item} a kan {price}. Ka biya mai sayarwa kai tsaye idan ka karɓa kuma ka duba. Ọjà ba ta taɓa kuɗi."
+  ig: "Ahụla m ya: {item} na {price}. Kwụọ onye na-ere ego ozugbo mgbe ị natara ya ma lelee ya. Ọjà anaghị emetụ ego aka."
+  pcm: "I don see am: {item} for {price}. Pay the seller direct when you collect am and check am well. Ọjà no dey touch money."
+  en: "Found it: {item} for {price}. Pay the seller directly when you receive it and have checked it. Ọjà never handles money."
+no_deal_buy:
+  yo: "Kò sí olùtajà tó ti dé {price} síbẹ̀. Ṣé kí n fún un ní àkókò sí i, àbí ẹ máa fi kún owó yín?"
+  ha: "Babu mai sayarwa da ya sauko zuwa {price} tukuna. In ƙara lokaci, ko za ka ƙara kasafin kuɗinka?"
+  ig: "Ọ dịbeghị onye na-ere ruru {price}. Ka m nye ya oge ọzọ, ka ị ga-agbakwunye ego gị?"
+  pcm: "No seller don reach {price} yet. Make I give am more time, or you go add to your budget?"
+  en: "No seller has come down to {price} yet. Shall I give it more time, or would you raise your budget?"
+status_buy:
+  yo: "Iye tó dára jù títí di báyìí: {price}."
+  ha: "Mafi kyawun farashi zuwa yanzu: {price}."
+  ig: "Ọnụahịa kacha mma ruo ugbu a: {price}."
+  pcm: "Best price wey we don see: {price}."
+  en: "Best price so far: {price}."
+readback_buy:
+  yo: "Ṣé ohun tí mo gbọ́ nìyí: ẹ fẹ́ ra {item}, kò ní ju {price} lọ?"
+  ha: "Ga abin da na ji: kana son sayen {item}, ba fiye da {price} ba. Daidai ne?"
+  ig: "Nke a bụ ihe m nụrụ: ị chọrọ ịzụta {item}, agaghị agafe {price}. Ọ ziri ezi?"
+  pcm: "Na wetin I hear be this: you wan buy {item}, no pass {price}. Correct?"
+  en: "Here's what I heard: you want to buy {item}, up to {price}. Is that right?"

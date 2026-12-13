@@ -21,14 +21,14 @@ def deps_with_market(deps: AgentDeps) -> AgentDeps:
 
 async def on_understood(session: AsyncSession, user: User, msg: Message, result: InboundResult,
                         outbox: Outbox, deps: AgentDeps) -> list[Reply]:
-    if user.role == "farmer":
+    if user.role in ("farmer", "shopper"):  # listing owners: sellers, and shoppers buying (mode "buy")
         handled = await negotiation.on_owner_message(session, user, result.intent, deps, outbox)
         if handled is not None:
             return handled
         return await intake.on_understood(session, user, msg, result, deps, outbox)
-    if user.role == "buyer":
+    if user.role in ("buyer", "vendor"):  # counterparties
         return await negotiation.on_buyer_message(session, user, msg, result, deps, outbox)
-    return [Reply(t("received", user.preferred_language))]  # shoppers / vendors: Day 8
+    return [Reply(t("received", user.preferred_language))]
 
 
 async def on_button(session: AsyncSession, user: User, data: str, outbox: Outbox,
