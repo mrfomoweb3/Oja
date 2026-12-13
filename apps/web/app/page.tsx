@@ -32,7 +32,7 @@ export default async function Home() {
   return (
     <main>
       {/* ---- hero: the farmer in his field ---- */}
-      <section className="relative isolate flex min-h-[min(100svh,920px)] flex-col overflow-hidden max-md:min-h-[max(100svh,40rem)]">
+      <section className="relative isolate flex h-svh min-h-[36rem] flex-col overflow-hidden">
         <Image
           src={hero}
           alt="A smiling farmer in a straw hat holding fresh tomatoes in his field"
