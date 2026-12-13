@@ -84,7 +84,9 @@ export function Roll({ t, floor, unitOne, ownerLang }: { t: BoardThread; floor: 
           )}
           <div className={`flex items-center gap-2 ${won ? "text-white/60" : "text-ink/45"}`} aria-hidden>
             <div className="rule-dashed flex-1" />
-            <span className="print text-[10px] font-bold uppercase tracking-wide">floor {naira(floor)}</span>
+            <span className={`print text-[10px] font-bold uppercase tracking-wide ${won ? "text-white/85" : "text-ink-mute"}`}>
+              floor {naira(floor)}
+            </span>
           </div>
           <p
             key={t.best_offer_ngn ?? "none"}

@@ -41,7 +41,7 @@ function Board({ listingId }: { listingId: string }) {
     <span className="print text-counter-mute flex items-center gap-2 text-[12px]" role="status">
       <span
         aria-hidden
-        className={`size-2 rounded-full ${conn === "live" ? "bg-[#5fcf94]" : conn === "error" ? "bg-alert" : "bg-counter-mute"}`}
+        className={`size-2 rounded-full ${conn === "live" ? "bg-counter-ink" : conn === "error" ? "border-counter-mute border bg-transparent" : "bg-counter-mute"}`}
       />
       {CONN_TEXT[conn]}
     </span>
