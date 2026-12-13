@@ -126,7 +126,7 @@ export default async function Home() {
               ["yo", "Yorùbá"],
               ["ha", "Hausa"],
               ["ig", "Igbo"],
-              ["pcm", "Naijá"],
+              ["pcm", "Pidgin"],
               ["en", "English"],
             ].map(([l, name]) => (
               <li key={l} lang={l === "pcm" ? "pcm" : l} className="text-ink/70 text-[clamp(1.35rem,2.2vw,1.85rem)] font-semibold tracking-[-0.02em]">
