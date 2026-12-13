@@ -197,7 +197,7 @@ A daylight palette: green-white surfaces, green-black ink, one lime accent, one 
 **Character:** A tight, confident sans for the statement, answered by a soft italic serif line that sounds like the market speaking back. Noto is chosen because it covers every Yorùbá, Igbo and Hausa letter (ẹ ọ ṣ ụ ị ṅ ɓ ɗ ƙ) and the combining tone marks; both faces load the latin-ext subset.
 
 ### Hierarchy
-- **Display** (600, clamp(2.4rem, 3.7vw, 3.4rem), 1.06, -0.035em): The landing hero headline, white over the photograph; one sentence per line, the last word set in the serif italic.
+- **Display** (600, clamp(2.4rem, 3.3vw, 3.4rem), 1.08, -0.035em): The landing hero headline, white over the photograph; one sentence per line (each held on one line from 768px up), the last word set in the serif italic.
 - **Display accent** (Serif Display italic 400, inherits size, 1.06, -0.01em): The second line of every headline, and the board's place line ("in Kaduna"). Also the English gloss under a featured quote (18px).
 - **Headline** (600, clamp(2rem, 4vw, 3.1rem), 1.05, -0.03em): Section headings on the landing; the board's lot heading at clamp(1.9rem, 3.2vw, 2.75rem).
 - **Figure** (600, 2.4–2.6rem, 1, -0.03em, tabular): Sold prices, the countdown, the Deal Sheet price. Buyer card prices run at clamp(1.6rem, 2.3vw, 2.2rem).

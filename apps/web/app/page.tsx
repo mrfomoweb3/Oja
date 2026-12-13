@@ -74,10 +74,10 @@ export default async function Home() {
         </header>
 
         <div className="flex w-full flex-1 flex-col justify-end px-5 pb-10 sm:px-8 md:justify-center md:pb-20 lg:px-[5vw]">
-          <div className="max-w-[28rem]">
-            <h1 className="text-[clamp(2.4rem,3.7vw,3.4rem)] leading-[1.06] font-semibold tracking-[-0.035em] text-balance text-white">
-              <span className="block">Send one voice note.</span>
-              <span className="block">
+          <div>
+            <h1 className="text-[clamp(2.4rem,3.3vw,3.4rem)] leading-[1.08] font-semibold tracking-[-0.035em] text-white">
+              <span className="block md:whitespace-nowrap">Send one voice note.</span>
+              <span className="block md:whitespace-nowrap">
                 Ọjà haggles with every <span className="accent text-[1.06em]">buyer</span>.
               </span>
             </h1>
