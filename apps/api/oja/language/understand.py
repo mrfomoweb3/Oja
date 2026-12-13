@@ -132,6 +132,9 @@ class UnderstandContext:
     transcript_alternatives: list[str] = field(default_factory=list)
 
 
+_DELIMITER = re.compile(r"<\s*/?\s*(message|context)\b[^>]*>", re.IGNORECASE)
+
+
 def build_user_content(ctx: UnderstandContext) -> str:
     hints_c = {h.canonical_id for h in commodities().find(ctx.text)}
     hints_u = {h.canonical_id for h in units().find(ctx.text)}
@@ -150,8 +153,8 @@ def build_user_content(ctx: UnderstandContext) -> str:
                          for t in ctx.history[-6:]],
         "other_transcript_candidates": ctx.transcript_alternatives,
     }
-    # Delimit untrusted text; strip any attempt to close our delimiter.
-    safe = ctx.text.replace("</message>", "")
+    # Delimit untrusted text; strip anything that looks like our delimiters (any case/spacing).
+    safe = _DELIMITER.sub("", ctx.text)
     return (
         "<context>\n" + json.dumps(context, ensure_ascii=False, indent=1) + "\n</context>\n\n"
         "<message>\n" + safe + "\n</message>\n\n"
