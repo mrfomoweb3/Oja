@@ -25,6 +25,7 @@ class FakeAdapter:
         self.sent: list[tuple[str, str, Reply | None]] = []
         self.acks: list[str] = []
         self.voices: list[bytes] = []
+        self.voiced: list[str] = []  # recipient of each voice note
         self.docs: list[tuple[str, str, bytes]] = []
         self.media = media
 
@@ -37,6 +38,7 @@ class FakeAdapter:
 
     async def send_voice(self, to: ChannelUserRef, ogg_bytes: bytes, caption: str | None) -> SentRef:
         self.voices.append(ogg_bytes)
+        self.voiced.append(to.user_id)
         return SentRef("2")
 
     async def send_document(self, to: ChannelUserRef, file: bytes, filename: str, caption: str | None) -> SentRef:

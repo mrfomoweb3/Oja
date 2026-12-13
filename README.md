@@ -2,7 +2,7 @@
 
 A farmer sends **one voice note** in Yoruba, Hausa, Igbo, Pidgin or English. Ojà contacts many buyers at once, negotiates with all of them in parallel in each buyer's own language, and closes the best deal within the farmer's rules.
 
-> Built for **Zura Hack: Beta Edition** (Social impact track). Status: **Day 6 of 10**. See [docs/spike.md](docs/spike.md).
+> Built for **Zura Hack: Beta Edition** (Social impact track). Status: **Day 7 of 10**. See [docs/spike.md](docs/spike.md).
 
 ## What works today
 - **Deterministic money understanding** in 5 languages (`apps/api/oja/language/numbers/`): "dubu talatin da biyu" → ₦32,000, "ẹgbẹ̀rún lọ́nà ọgbọ̀n" → ₦30,000, "puku iri atọ na abụọ" → ₦32,000, "30k" → ₦30,000, with or without diacritics. Plus speaking amounts back in native or trader style for TTS.
@@ -17,6 +17,8 @@ A farmer sends **one voice note** in Yoruba, Hausa, Igbo, Pidgin or English. Oj�
 - **Market + parallel negotiation** (`apps/api/oja/agent/negotiation.py`, `oja/market/`): buyer matching by commodity, state and reliability; one thread per buyer; counters, real-competitor nudges checked against the offers ledger; per-listing lock so there is exactly one winner.
 - **Timers, Deal Sheet, phone exchange** (`oja/agent/timers.py`, `oja/deals/`): deadline close, follow-ups, confirmation timeout → next best, no-deal choices; Deal Sheet PNG/PDF per party language; phones swapped only after a confirmed deal.
 - **Live Board + admin** (`apps/web`, `oja/api/`): a public board per listing (anonymised buyers, original text + English gloss, best-offer ribbon, decision tape, Deal Sheet without phone numbers) over REST + SSE; a recorded six-buyer replay at `/live/demo`; landing page; token-gated admin with transcripts, pause/resume, cancel and block.
+- **Voice everywhere** (`apps/api/oja/agent/voice.py`): farmers always get a voice note with every text; buyers get one when they prefer it (`/voice`) or spoke to Ọjà by voice in their last 3 messages. Amounts are spoken as words; if speech fails, the text still goes.
+- **Native-speaker voice eval kit** (`apps/api/scripts/eval_recording_kit.py`, `data/eval/recording/`).
 - **Postgres schema** (spec §7) with Alembic migrations and row-level security.
 - **Day 1 spike tooling**: Spitch probe, number-speech listening test, Telegram echo bot.
 

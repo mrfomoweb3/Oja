@@ -139,7 +139,7 @@ async def cancel(listing_id: str, session: AsyncSession = Depends(get_session),
     listing.status = "cancelled"
     session.add(AgentEvent(listing_id=listing.id, node="admin_cancel", decision={}))
     await session.flush()
-    await flush_outbox(services, outbox)
+    await flush_outbox(services, outbox, session)
     return {"id": str(listing.id), "status": listing.status}
 
 

@@ -10,3 +10,9 @@ uv run python -m oja.eval.run --set ../../data/eval/core.jsonl --numbers-only   
 uv run python -m oja.eval.run --set ../../data/eval/core.jsonl                  # full: Claude understanding + validation
 ```
 Results go to `data/eval/results/` (`latest.json`, `latest.md`).
+
+## Voice notes (Day 7)
+1. `uv run python scripts/eval_recording_kit.py kit` writes `recording/<lang>.md`: a sheet per language to send to a native speaker.
+2. They return one recording per line, named by its code (`yo-03.ogg`, any audio format). Put them in `data/eval/audio/` (git-ignored: these are people's voices; don't commit them without the speaker's written OK).
+3. `uv run python scripts/eval_recording_kit.py import` writes `voice.jsonl` (one voice case per recording, same expected answers as the text case).
+4. `uv run python -m oja.eval.run --set ../../data/eval/voice.jsonl` runs Spitch STT + understanding on them (needs keys).

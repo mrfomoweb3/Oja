@@ -46,6 +46,7 @@ from .guards import PRICE_ACTS, GuardContext, GuardViolation, LedgerOffer, guard
 from .intake import say_to_owner
 from .policy import Mode, OfferView, Policy, acceptable, current_ask, decide, opening_price, rank
 from .strategy import Competing, at_least_as_good, respond
+from .voice import wants_voice
 
 OPEN_THREAD = ("invited", "engaged", "offer_made", "countered")
 CLOSED_THREAD = ("released", "declined", "timeout", "accepted")
@@ -114,8 +115,9 @@ async def send_act(session: AsyncSession, listing: Listing, thread: Thread, buye
         _event(session, "guard_blocked", listing, thread, rule=e.rule, detail=e.detail,
                act=act.model_dump(mode="json", exclude_none=True))
         return False
+    speak = await wants_voice(session, buyer)
     session.add(Message(thread_id=thread.id, listing_id=listing.id, user_id=buyer.id, direction="out",
-                        modality="voice" if buyer.prefers_voice else "text", language=lang,
+                        modality="voice" if speak else "text", language=lang,
                         text_original=r.text, act=act.model_dump(mode="json", exclude_none=True),
                         simulated=thread.is_simulated))
     session.add(AgentEvent(listing_id=listing.id, thread_id=thread.id, node="render",
@@ -128,7 +130,7 @@ async def send_act(session: AsyncSession, listing: Listing, thread: Thread, buye
             thread.last_agent_ask_ngn = act.price_ngn
             thread.status = "countered"
     thread.last_activity_at = deps.now()
-    outbox.add(buyer, Reply(r.text, buttons=buttons or [], speak=buyer.prefers_voice,
+    outbox.add(buyer, Reply(r.text, buttons=buttons or [], speak=speak,
                             document=document[0] if document else None,
                             document_name=document[1] if document else ""))
     if act.act in ("ask_price", "counter"):  # we spoke and wait for them: follow up if they go quiet
@@ -159,7 +161,7 @@ async def start_market(session: AsyncSession, listing: Listing, deps: AgentDeps,
         outbox.schedule("nudge_owner", policy.nudge_owner_minutes * 60, f"nudge:{listing.id}:1",
                         listing_id=str(listing.id), n="1")
     if not buyers:
-        outbox.add(owner, Reply(t("no_buyers", owner.preferred_language), speak=owner.role == "farmer"))
+        outbox.add(owner, Reply(t("no_buyers", owner.preferred_language)))
         return
     first_name = (owner.display_name or "").split(" ")[0] or None
     for buyer, profile in buyers:
@@ -513,7 +515,7 @@ async def _next_best(session: AsyncSession, listing: Listing, deps: AgentDeps, o
     ranked = rank([v for v in views if acceptable(v, mode, limit)], mode, _policy(listing))
     owner = await session.get(User, listing.owner_id)
     assert owner is not None
-    outbox.add(owner, Reply(t("deal_backed_out", owner.preferred_language), speak=owner.role == "farmer"))
+    outbox.add(owner, Reply(t("deal_backed_out", owner.preferred_language)))
     if ranked:
         await begin_close(session, listing, by_id[ranked[0].thread_id], ranked[0].amount_ngn, deps, outbox)
     elif elapsed(listing, deps.now()) >= 1.0:
@@ -553,7 +555,7 @@ async def reopen(session: AsyncSession, listing: Listing, deps: AgentDeps, outbo
     schedule_deadline(listing, outbox, deps)
     owner = await session.get(User, listing.owner_id)
     assert owner is not None
-    outbox.add(owner, Reply(t("market_reopened", owner.preferred_language), speak=owner.role == "farmer"))
+    outbox.add(owner, Reply(t("market_reopened", owner.preferred_language)))
 
 
 async def end_market(session: AsyncSession, listing: Listing, deps: AgentDeps, outbox: Outbox,
@@ -566,7 +568,7 @@ async def end_market(session: AsyncSession, listing: Listing, deps: AgentDeps, o
     if tell_owner:
         owner = await session.get(User, listing.owner_id)
         assert owner is not None
-        outbox.add(owner, Reply(t("market_ended", owner.preferred_language), speak=owner.role == "farmer"))
+        outbox.add(owner, Reply(t("market_ended", owner.preferred_language)))
 
 
 async def on_deadline(session: AsyncSession, listing_id: Any, deps: AgentDeps, outbox: Outbox) -> str | None:

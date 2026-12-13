@@ -22,6 +22,7 @@ from sqlalchemy import delete, or_, select
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from .agent.voice import ALWAYS_VOICE_ROLES, wants_voice, with_voice
 from .channels.base import Button, ChannelAdapter, ChannelUserRef, InboundEvent, Reply
 from .config import settings
 from .db.models import (
@@ -107,14 +108,34 @@ async def send_to(services: Services, to: ChannelUserRef, r: Reply, lang: str | 
 
 
 async def send(services: Services, ev: InboundEvent, replies: list[Reply], lang: str | None = None,
-               outbox: Outbox | None = None) -> None:
+               outbox: Outbox | None = None, *, session: AsyncSession | None = None, user: User | None = None) -> None:
+    """Replies to the sender, then the outbox. With a session + user, the voice policy (§6.10) applies."""
+    if session is not None and user is not None:
+        replies = with_voice(replies, await wants_voice(session, user))
     for r in replies:
         await send_to(services, ev.user, r, lang)
     if outbox is not None:
-        await flush_outbox(services, outbox)
+        await flush_outbox(services, outbox, session)
 
 
-async def flush_outbox(services: Services, outbox: Outbox) -> None:
+async def apply_voice_policy(session: AsyncSession, outbox: Outbox) -> None:
+    cache: dict[object, bool] = {}
+    for o in outbox.items:
+        if o.user_id is None or o.reply.speak:
+            continue
+        if o.user_id not in cache:
+            u = await session.get(User, o.user_id)
+            cache[o.user_id] = u is not None and await wants_voice(session, u)
+        if cache[o.user_id]:
+            o.reply = with_voice([o.reply], True)[0]
+
+
+async def flush_outbox(services: Services, outbox: Outbox, session: AsyncSession | None = None) -> None:
+    if session is not None:
+        try:
+            await apply_voice_policy(session, outbox)
+        except Exception as e:  # noqa: BLE001 — the voice policy must never stop the text going out
+            log.warning("voice_policy_failed", error=str(e)[:200])
     for o in outbox.items:
         await send_to(services, o.to, o.reply, o.lang)
     for job in outbox.jobs:
@@ -215,6 +236,18 @@ async def dispatch(session: AsyncSession, services: Services, ev: InboundEvent) 
 
     if user is not None and user.blocked:
         return
+    # /voice: buyers, shoppers and vendors switch voice notes on or off (farmers always get them)
+    if ev.kind == "command" and ev.command == "voice" and user is not None and is_done(user.onboarding):
+        lang = user.preferred_language
+        if user.role in ALWAYS_VOICE_ROLES:
+            key = "voice_always_farmer"
+        else:
+            arg = (ev.command_arg or "").strip().lower()
+            user.prefers_voice = arg == "on" if arg in ("on", "off") else not user.prefers_voice
+            key = "voice_on" if user.prefers_voice else "voice_off"
+        await session.flush()
+        await send(services, ev, [Reply(t(key, lang))], lang, session=session, user=user)
+        return
     if user is None or not is_done(user.onboarding) or (ev.kind == "command" and ev.command in ("start", "shop", "vendor")):
         await _onboard(session, services, ev, user)
         return
@@ -223,16 +256,17 @@ async def dispatch(session: AsyncSession, services: Services, ev: InboundEvent) 
     if ev.extra.get("contact") and services.on_contact is not None:
         said = await services.on_contact(session, user, ev.text or "", bool(ev.extra.get("own_contact")), outbox)
         await session.flush()
-        await send(services, ev, said, user.preferred_language, outbox)
+        await send(services, ev, said, user.preferred_language, outbox, session=session, user=user)
         return
     if ev.kind == "button" and services.on_button is not None and ev.button_data:
         out = await services.on_button(session, user, ev.button_data, outbox)
         if out is not None:
             await session.flush()
-            await send(services, ev, out, user.preferred_language, outbox)
+            await send(services, ev, out, user.preferred_language, outbox, session=session, user=user)
             return
     if ev.kind not in ("text", "voice"):
-        await send(services, ev, [Reply(t("unsupported", user.preferred_language))])
+        await send(services, ev, [Reply(t("unsupported", user.preferred_language))], user.preferred_language,
+                   session=session, user=user)
         return
 
     history_rows = (await session.execute(
@@ -245,7 +279,8 @@ async def dispatch(session: AsyncSession, services: Services, ev: InboundEvent) 
         today_wat=datetime.now(WAT).strftime("%A %d %B %Y, %H:%M WAT"),
     )
     if result.error_key:
-        await send(services, ev, [Reply(t(result.error_key, user.preferred_language))])
+        await send(services, ev, [Reply(t(result.error_key, user.preferred_language))], user.preferred_language,
+                   session=session, user=user)
         return
 
     audio_path = None
@@ -275,7 +310,7 @@ async def dispatch(session: AsyncSession, services: Services, ev: InboundEvent) 
     else:
         replies.append(Reply(t("received", user.preferred_language)))
     await session.flush()
-    await send(services, ev, replies, user.preferred_language, outbox)
+    await send(services, ev, replies, user.preferred_language, outbox, session=session, user=user)
 
 
 def describe(ev: InboundEvent) -> dict[str, Any]:

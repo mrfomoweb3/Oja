@@ -16,3 +16,6 @@ data/spike/audio/**/*.mp3
 data/spike/out/
 .DS_Store
 data/storage/
+
+# Native-speaker eval recordings: personal voice data, kept out of git (data/eval/README.md)
+data/eval/audio/

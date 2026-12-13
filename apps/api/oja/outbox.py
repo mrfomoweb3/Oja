@@ -14,6 +14,7 @@ class Out:
     to: ChannelUserRef
     lang: str
     reply: Reply
+    user_id: object | None = None  # for the voice policy at flush time
 
 
 @dataclass
@@ -30,7 +31,8 @@ class Outbox:
     jobs: list[Job] = field(default_factory=list)
 
     def add(self, user: User, reply: Reply) -> None:
-        self.items.append(Out(ChannelUserRef(user.channel, user.channel_user_id), user.preferred_language, reply))
+        self.items.append(Out(ChannelUserRef(user.channel, user.channel_user_id), user.preferred_language, reply,
+                              user.id))
 
     def schedule(self, name: str, delay_s: float, key: str, **kwargs: str) -> None:
         self.jobs.append(Job(name, max(delay_s, 0.0), key, kwargs))

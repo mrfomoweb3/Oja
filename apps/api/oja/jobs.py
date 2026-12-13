@@ -32,7 +32,7 @@ async def run_job(session: AsyncSession, services: Services, deps: AgentDeps, na
     outbox = Outbox()
     result = await handler(session, deps, outbox, **kwargs)
     await session.flush()
-    await flush_outbox(services, outbox)
+    await flush_outbox(services, outbox, session)
     log.info("job_done", job=name, result=str(result), sent=len(outbox.items), scheduled=len(outbox.jobs))
     return result
 

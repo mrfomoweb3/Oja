@@ -457,3 +457,22 @@ ds_simulated:
   ig: "NNWALE (SIMULATED): onye na-azụ nnwale, ọ bụghị azụmahịa n'ezie"
   pcm: "SIMULATED: na demo buyer, no be real trade"
   en: "SIMULATED: demo buyer, not a real trade"
+# /voice toggle (§6.10). DRAFT non-English lines, pending native-speaker review.
+voice_on:
+  yo: "Ó dáa. Màá máa fi ohùn ránṣẹ́ sí yín pẹ̀lú ọ̀rọ̀ kíkọ."
+  ha: "To. Zan riƙa aiko maka saƙon murya tare da rubutu."
+  ig: "Ọ dị mma. Aga m eziterekwa gị ozi olu na ederede."
+  pcm: "I don hear you. I go dey send you voice note plus text."
+  en: "Done. I'll send you voice notes as well as text."
+voice_off:
+  yo: "Ó dáa. Ọ̀rọ̀ kíkọ nìkan ni láti ìsinsìnyí. Tí ẹ bá fi ohùn ránṣẹ́, màá fi ohùn dá yín lóhùn."
+  ha: "To. Rubutu kawai daga yanzu. Idan ka aiko saƙon murya, zan amsa da murya."
+  ig: "Ọ dị mma. Naanị ederede site ugbu a. Ọ bụrụ na i zitere ozi olu, aga m ejiri olu zaa gị."
+  pcm: "Na so. Na only text from now. If you send me voice note, I go answer you with voice."
+  en: "Done. Text only from now on. If you send me a voice note, I'll answer with one."
+voice_always_farmer:
+  yo: "Ẹ ó máa gba ohùn àti ọ̀rọ̀ kíkọ nígbà gbogbo."
+  ha: "Za ka riƙa samun saƙon murya da rubutu a kowane lokaci."
+  ig: "Ị ga-enweta ozi olu na ederede mgbe niile."
+  pcm: "You go dey always get voice note plus text."
+  en: "You'll always get a voice note as well as text."
