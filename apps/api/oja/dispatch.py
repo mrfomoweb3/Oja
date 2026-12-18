@@ -18,7 +18,7 @@ from datetime import UTC, datetime, timedelta, timezone
 from typing import Any, Protocol
 
 import structlog
-from sqlalchemy import delete, or_, select
+from sqlalchemy import delete, func, or_, select
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -216,6 +216,21 @@ def _lang_switch(user: User, detected: str) -> bool:
     return False
 
 
+async def _over_limit(session: AsyncSession, user: User) -> bool:
+    """Spec §15.6: at most N text/voice messages a minute per user, checked before speech-to-text
+    and the LLM spend anything. Over the limit the message is dropped without a reply."""
+    limit = settings().max_messages_per_minute
+    if limit <= 0:
+        return False
+    n = (await session.execute(select(func.count()).select_from(Message).where(
+        Message.user_id == user.id, Message.direction == "in",
+        Message.created_at > func.clock_timestamp() - timedelta(minutes=1)))).scalar_one()
+    if n >= limit:
+        log.warning("rate_limited", user=str(user.id), count=n)
+        return True
+    return False
+
+
 async def dispatch(session: AsyncSession, services: Services, ev: InboundEvent) -> None:
     if await _seen(session, ev.update_id):
         log.info("duplicate_update", update_id=ev.update_id)
@@ -281,6 +296,9 @@ async def dispatch(session: AsyncSession, services: Services, ev: InboundEvent) 
     if ev.kind not in ("text", "voice"):
         await send(services, ev, [Reply(t("unsupported", user.preferred_language))], user.preferred_language,
                    session=session, user=user)
+        return
+
+    if await _over_limit(session, user):
         return
 
     history_rows = (await session.execute(

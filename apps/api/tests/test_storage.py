@@ -77,3 +77,13 @@ def test_root_works_inside_a_container(monkeypatch: Any) -> None:
     assert project_root(Path("/r/apps/api/oja/config.py")) == Path("/r")
     monkeypatch.setenv("OJA_ROOT", "/srv/oja")
     assert project_root(Path("/app/oja/config.py")) == Path("/srv/oja")
+
+
+@pytest.mark.asyncio
+async def test_delete_exact_keys() -> None:
+    client, files, _ = fake_supabase()
+    st = SupabaseStorage("https://x.supabase.co", "svc", "oja-private", client)
+    await st.put("voice/u1/a.ogg", b"A")
+    await st.put("voice/u1/b.ogg", b"B")
+    await st.delete_keys(["voice/u1/a.ogg", "voice/u1/gone.ogg"])
+    assert set(files) == {"voice/u1/b.ogg"}

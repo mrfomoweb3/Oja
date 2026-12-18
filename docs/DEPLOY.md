@@ -111,6 +111,9 @@ sign-in isn't set up and everything else still works in the chat.
 3. Open the Live Board link it gives you in a private window: no login, no phone numbers.
 4. `/admin` with `ADMIN_API_TOKEN`: the listing and its threads are there.
 5. `/live/demo` still plays and is labelled **Simulated · demo buyers**.
+6. Open `/join`: each "Start in Telegram" button opens the bot with the role already chosen.
+7. In the bot send `/web`, open the link, press Continue: `/me` shows your profile. Change a detail,
+   save, then sign out. Opening the same link again must say it has expired or was used.
 
 ## Observability and privacy
 
@@ -119,6 +122,19 @@ sign-in isn't set up and everything else still works in the chat.
 - **Cost guard:** when a listing's LLM spend reaches `MAX_COST_USD_PER_LISTING` (default $0.50), its replies
   switch to the fixed templates. Look for a `cost_guard` event in the admin timeline.
 - **Readiness:** `/health/ready` runs `SELECT 1`, and Fly takes a machine out of rotation when it fails.
+- **Retention (spec §15.4):** the worker runs `oja/retention.py` every night at 03:17 UTC: voice audio
+  older than `VOICE_RETENTION_DAYS` (90) is deleted from Storage (the transcript stays); markets,
+  messages, offers, deals, Deal Sheets and agent decisions older than `DATA_RETENTION_DAYS` (730) are
+  deleted; expired sign-in links, web sessions and old Telegram update ids are cleared. Look for the
+  `retention_purge` log line. To run it by hand: `DATABASE_URL=… SUPABASE_URL=… SUPABASE_SERVICE_KEY=…
+  uv run python scripts/purge.py`. These numbers are the ones the consent notice states: change both
+  together.
+- **Rate limit (spec §15.6):** more than `MAX_MESSAGES_PER_MINUTE` (20) texts or voice notes a minute
+  from one person are dropped before speech-to-text or the LLM runs (`rate_limited` log line).
+- **Web security headers** (`apps/web/next.config.ts`): a Content-Security-Policy that allows network,
+  audio and images only from the site and `NEXT_PUBLIC_API_BASE`, no framing, HSTS in production.
+  `/me`, `/signin`, `/admin` and real boards send `noindex`, `no-store` and `no-referrer` (share tokens
+  live in board URLs). If the API moves to another domain, rebuild the web app so the policy follows.
 
 ## Verify on the first deploy
 

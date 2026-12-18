@@ -45,6 +45,9 @@ class Settings(BaseSettings):
     number_speech_style_ha: str = "native"
     number_speech_style_ig: str = "trader"
     max_cost_usd_per_listing: float = 0.50
+    voice_retention_days: int = 90  # spec §15.4; the consent notice states these numbers
+    data_retention_days: int = 730
+    max_messages_per_minute: int = 20  # per user (spec §15.6)
     # storage: Supabase Storage (private bucket) when both are set, else local disk
     supabase_url: str = ""
     supabase_service_key: str = ""

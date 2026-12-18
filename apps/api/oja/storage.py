@@ -22,6 +22,8 @@ class Storage(Protocol):
 
     async def delete_prefix(self, prefix: str) -> int: ...
 
+    async def delete_keys(self, keys: list[str]) -> int: ...
+
 
 class LocalStorage:
     def __init__(self, root: Path | None = None):
@@ -50,6 +52,16 @@ class LocalStorage:
         for f in files:
             f.unlink()
         return len(files)
+
+    async def delete_keys(self, keys: list[str]) -> int:
+        """Exact objects (a missing one is fine: it's already gone)."""
+        n = 0
+        for k in keys:
+            p = self._path(k)
+            if p.is_file():
+                p.unlink()
+                n += 1
+        return n
 
 
 class SupabaseStorage:
@@ -104,6 +116,15 @@ class SupabaseStorage:
                                           json={"prefixes": paths})
             r.raise_for_status()
         return len(paths)
+
+    async def delete_keys(self, keys: list[str]) -> int:
+        """Exact objects, in batches (Supabase ignores keys that don't exist)."""
+        for i in range(0, len(keys), 500):
+            batch = [k for k in keys[i:i + 500] if self._key(k)]
+            r = await self.client.request("DELETE", f"{self.base}/object/{self.bucket}", headers=self.headers,
+                                          json={"prefixes": batch})
+            r.raise_for_status()
+        return len(keys)
 
 
 def make_storage() -> Storage:
