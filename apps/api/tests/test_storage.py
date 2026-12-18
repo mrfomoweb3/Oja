@@ -87,3 +87,75 @@ async def test_delete_exact_keys() -> None:
     await st.put("voice/u1/b.ogg", b"B")
     await st.delete_keys(["voice/u1/a.ogg", "voice/u1/gone.ogg"])
     assert set(files) == {"voice/u1/b.ogg"}
+
+
+class FakeS3:
+    """Just enough of a boto3 S3 client for S3Storage."""
+
+    class exceptions:  # noqa: N801 — mirrors boto3's attribute name
+        class NoSuchKey(Exception):
+            pass
+
+    def __init__(self) -> None:
+        self.files: dict[str, bytes] = {}
+
+    def put_object(self, Bucket: str, Key: str, Body: bytes) -> None:  # noqa: N803
+        assert Bucket == "oja"
+        self.files[Key] = Body
+
+    def get_object(self, Bucket: str, Key: str) -> dict[str, Any]:  # noqa: N803
+        if Key not in self.files:
+            raise self.exceptions.NoSuchKey(Key)
+        import io
+
+        return {"Body": io.BytesIO(self.files[Key])}
+
+    def delete_objects(self, Bucket: str, Delete: dict[str, Any]) -> None:  # noqa: N803
+        for o in Delete["Objects"]:
+            self.files.pop(o["Key"], None)
+
+    def get_paginator(self, name: str) -> Any:
+        files = self.files
+
+        class P:
+            def paginate(self, Bucket: str, Prefix: str) -> list[dict[str, Any]]:  # noqa: N803
+                return [{"Contents": [{"Key": k} for k in files if k.startswith(Prefix)]}]
+
+        return P()
+
+
+@pytest.mark.asyncio
+async def test_s3_storage_round_trip() -> None:
+    from oja.storage import S3Storage
+
+    fake = FakeS3()
+    st = S3Storage("https://s3.example", "oja", "k", "s", client=fake)
+    await st.put("voice/u1/a.ogg", b"A")
+    await st.put("deals/d1/en.pdf", b"P")
+    await st.put("deals/d10/en.pdf", b"Q")  # "deals/d1" must not match "deals/d10"
+    assert await st.get("voice/u1/a.ogg") == b"A"
+    with pytest.raises(FileNotFoundError):
+        await st.get("voice/u1/none.ogg")
+    assert await st.delete_prefix("deals/d1") == 1
+    await st.delete_keys(["voice/u1/a.ogg"])
+    assert set(fake.files) == {"deals/d10/en.pdf"}
+    with pytest.raises(ValueError):
+        await st.put("../x", b"")
+
+
+def test_s3_wins_when_configured(monkeypatch: Any) -> None:
+    from oja.config import settings
+    from oja.storage import S3Storage, make_storage
+
+    for k, v in {"s3_endpoint": "https://s3.example", "s3_bucket": "oja", "s3_access_key_id": "k",
+                 "s3_secret_access_key": "s", "supabase_url": "https://x.supabase.co", "supabase_service_key": "svc"}.items():
+        monkeypatch.setattr(settings(), k, v)
+    assert isinstance(make_storage(), S3Storage)
+
+
+def test_railway_postgres_url_uses_asyncpg() -> None:
+    from oja.config import Settings
+
+    for raw in ("postgresql://u:p@h:5432/db", "postgres://u:p@h:5432/db"):
+        assert Settings(database_url=raw).database_url == "postgresql+asyncpg://u:p@h:5432/db"
+    assert Settings(database_url="postgresql+asyncpg://x/y").database_url == "postgresql+asyncpg://x/y"

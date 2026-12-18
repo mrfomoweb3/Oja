@@ -6,6 +6,7 @@ import os
 from functools import lru_cache
 from pathlib import Path
 
+from pydantic import field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -53,6 +54,21 @@ class Settings(BaseSettings):
     supabase_service_key: str = ""
     storage_bucket: str = "oja-private"
     storage_dir: str = ""  # local storage root; default <repo>/data/storage
+    # storage: any S3-compatible bucket (Railway Buckets, R2, AWS) when endpoint + keys are set; wins over Supabase
+    s3_endpoint: str = ""
+    s3_bucket: str = ""
+    s3_access_key_id: str = ""
+    s3_secret_access_key: str = ""
+    s3_region: str = "auto"
+
+    @field_validator("database_url")
+    @classmethod
+    def _asyncpg_url(cls, v: str) -> str:
+        """Railway / Heroku-style postgres:// or postgresql:// URLs → the asyncpg driver."""
+        for prefix in ("postgres://", "postgresql://"):
+            if v.startswith(prefix):
+                return "postgresql+asyncpg://" + v[len(prefix):]
+        return v
 
     def number_style(self, lang: str) -> str:
         return {"yo": self.number_speech_style_yo, "ha": self.number_speech_style_ha,

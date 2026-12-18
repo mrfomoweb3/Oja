@@ -19,6 +19,7 @@ dependencies = [
   "arq>=0.28.0",
   "pillow>=13.0.0",
   "sentry-sdk>=2.20",
+  "boto3>=1.35",
 ]
 
 [dependency-groups]

@@ -1,13 +1,15 @@
 """Object storage for voice notes and deal sheets (spec §5.1, §15.4).
 
-LocalStorage for development; SupabaseStorage (a private bucket) in deployment, so the API and
-the timer worker (separate machines) see the same files. Keys look like "voice/<user_id>/<uuid>.ogg".
+LocalStorage for development; in deployment a private bucket, S3-compatible (S3Storage: Railway
+Buckets, R2, AWS) or Supabase (SupabaseStorage), so the API and the timer worker (separate machines)
+see the same files. Keys look like "voice/<user_id>/<uuid>.ogg".
 """
 
 from __future__ import annotations
 
+import asyncio
 from pathlib import Path
-from typing import Protocol
+from typing import Any, Protocol
 from urllib.parse import quote
 
 import httpx
@@ -127,8 +129,65 @@ class SupabaseStorage:
         return len(keys)
 
 
+class S3Storage:
+    """Any S3-compatible private bucket (Railway Buckets, Cloudflare R2, AWS S3), server-side only.
+    boto3 is synchronous, so each call runs in a worker thread."""
+
+    def __init__(self, endpoint: str, bucket: str, key_id: str, secret: str, region: str = "auto",
+                 client: Any = None) -> None:
+        if client is None:
+            import boto3
+            from botocore.config import Config
+
+            client = boto3.client("s3", endpoint_url=endpoint, aws_access_key_id=key_id,
+                                  aws_secret_access_key=secret, region_name=region,
+                                  config=Config(signature_version="s3v4", retries={"max_attempts": 3},
+                                                s3={"addressing_style": "virtual"}))
+        self.client, self.bucket = client, bucket
+
+    @staticmethod
+    def _key(key: str) -> str:
+        if ".." in key.split("/") or key.startswith("/"):
+            raise ValueError("bad storage key")
+        return key
+
+    async def put(self, key: str, data: bytes) -> str:
+        await asyncio.to_thread(self.client.put_object, Bucket=self.bucket, Key=self._key(key), Body=data)
+        return key
+
+    async def get(self, key: str) -> bytes:
+        def _get() -> bytes:
+            try:
+                return bytes(self.client.get_object(Bucket=self.bucket, Key=self._key(key))["Body"].read())
+            except self.client.exceptions.NoSuchKey as e:
+                raise FileNotFoundError(key) from e
+
+        return await asyncio.to_thread(_get)
+
+    async def delete_keys(self, keys: list[str]) -> int:
+        for i in range(0, len(keys), 1000):  # S3 DeleteObjects takes at most 1000
+            batch = [{"Key": self._key(k)} for k in keys[i:i + 1000]]
+            if batch:
+                await asyncio.to_thread(self.client.delete_objects, Bucket=self.bucket,
+                                        Delete={"Objects": batch, "Quiet": True})
+        return len(keys)
+
+    async def delete_prefix(self, prefix: str) -> int:
+        def _list() -> list[str]:
+            out: list[str] = []
+            for page in self.client.get_paginator("list_objects_v2").paginate(
+                    Bucket=self.bucket, Prefix=self._key(prefix.rstrip("/") + "/")):
+                out += [o["Key"] for o in page.get("Contents", [])]
+            return out
+
+        keys = await asyncio.to_thread(_list)
+        return await self.delete_keys(keys)
+
+
 def make_storage() -> Storage:
     s = settings()
+    if s.s3_endpoint and s.s3_bucket and s.s3_access_key_id and s.s3_secret_access_key:
+        return S3Storage(s.s3_endpoint, s.s3_bucket, s.s3_access_key_id, s.s3_secret_access_key, s.s3_region)
     if s.supabase_url and s.supabase_service_key:
         return SupabaseStorage(s.supabase_url, s.supabase_service_key, s.storage_bucket)
     return LocalStorage()
