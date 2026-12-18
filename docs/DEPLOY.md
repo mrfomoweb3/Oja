@@ -1,6 +1,6 @@
 # Deploying Ọjà
 
-Production layout (spec §19). Everything except the web app runs in one Railway project, `oja`, in
+Production layout (spec §19). Everything, the web app included, runs in one Railway project, `oja`, in
 Amsterdam (`europe-west4-drams3a`): the nearest Railway region to Nigeria, and next to Telegram's Bot API.
 
 | Piece | Where | What it needs |
@@ -10,7 +10,7 @@ Amsterdam (`europe-west4-drams3a`): the nearest Railway region to Nigeria, and n
 | Postgres | Railway Postgres | `${{Postgres.DATABASE_URL}}` (private network) |
 | Redis (timer queue) | Railway Redis | `${{Redis.REDIS_URL}}` (private network) |
 | Voice notes + Deal Sheets | Railway Bucket `oja-private` (S3-compatible, private, `ams`) | `S3_*` variables (server only) |
-| Live Board, landing, sign-up, profiles, admin | Vercel (`apps/web`) | `NEXT_PUBLIC_API_BASE` |
+| Live Board, landing, sign-up, profiles, admin | Railway `web` (`apps/web`) | `NEXT_PUBLIC_API_BASE` |
 | Errors | Sentry (optional) | a DSN |
 
 Nothing here handles money, and no bank account numbers are stored anywhere.
@@ -72,7 +72,7 @@ Secrets (on both services unless noted; generate random ones with `openssl rand 
 | `ANTHROPIC_API_KEY`, `SPITCH_API_KEY` | |
 | `ADMIN_API_TOKEN` | random; `api` only (already set) |
 | `PUBLIC_BASE_URL` | the API's public URL; `api` only |
-| `WEB_ORIGIN`, `WEB_BASE_URL` | the Vercel URL; `api` only |
+| `WEB_ORIGIN`, `WEB_BASE_URL` | the `web` service URL |
 | `SENTRY_DSN` | optional |
 
 ## 3. Deploy
@@ -109,17 +109,23 @@ cd apps/api && railway run --service api uv run python scripts/set_webhook.py
 It prints `webhook and command menu set` and never prints the secret path. Telegram also sends the
 secret token in a header, which the API checks on every request.
 
-## 5. Vercel (web)
+## 5. Web (Railway service `web`)
 
-Import the repo, set **Root Directory** to `apps/web`, framework Next.js, and add:
+The site is a third Railway service, `web`, built from `apps/web/Dockerfile` (Next.js standalone
+server, Amsterdam). Live at https://web-production-96d2274b.up.railway.app. Its variables:
 
 - `NEXT_PUBLIC_API_BASE=https://api-production-2977d625.up.railway.app` (the `api` service's domain)
 - `NEXT_PUBLIC_TELEGRAM_BOT=<bot username>` (without the @). The sign-up page (`/join`) uses it for
   "Start in Telegram" deep links (`t.me/<bot>?start=farmer|buyer|vendor|shop`); without it the page
   tells people which command to send instead.
-- `API_BASE` (optional): the API URL the web *server* uses for profile pages; defaults to `NEXT_PUBLIC_API_BASE`.
+- `API_BASE`: the API URL the web *server* uses for profile pages; defaults to `NEXT_PUBLIC_API_BASE`.
+- `PORT=8080`, `RAILWAY_DOCKERFILE_PATH=Dockerfile`.
 
-Then put the Vercel domain in the API's `WEB_ORIGIN` and `WEB_BASE_URL` secrets and redeploy the API (`railway up --service api`).
+`NEXT_PUBLIC_*` values are baked in at build time, so after changing one, rebuild:
+
+    railway up apps/web --path-as-root --service web --detach
+
+The web domain is in the API's `WEB_ORIGIN` and `WEB_BASE_URL` (both set on `api` and `worker`).
 `WEB_BASE_URL` is where the bot's `/web` sign-in links point; while it is empty the bot says web
 sign-in isn't set up and everything else still works in the chat.
 

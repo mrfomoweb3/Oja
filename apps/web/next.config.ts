@@ -49,6 +49,8 @@ const privatePage = [
 
 const nextConfig: NextConfig = {
   outputFileTracingRoot: path.join(__dirname),
+  // the Docker image (Railway) runs Next's self-contained server; local dev and `next start` don't
+  ...(process.env.NEXT_STANDALONE ? { output: "standalone" as const } : {}),
   poweredByHeader: false,
   async headers() {
     return [

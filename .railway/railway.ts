@@ -46,8 +46,16 @@ export default defineRailway(() => {
   const worker = service("worker", { build: dockerBuild, replicas: { [REGION]: 1 } });
   worker.deploy = { restartPolicyType: "ALWAYS" };
 
+  // the Next.js site (landing, Live Board, sign-in, profile, admin): apps/web/Dockerfile,
+  // deployed with `railway up apps/web --path-as-root --service web`
+  const web = service("web", {
+    build: { builder: "DOCKERFILE", dockerfilePath: "Dockerfile", watchPatterns: ["app/**", "components/**", "lib/**", "public/**", "package.json", "pnpm-lock.yaml", "next.config.ts", "Dockerfile"] },
+    replicas: { [REGION]: 1 },
+  });
+  web.deploy = { restartPolicyType: "ON_FAILURE", restartPolicyMaxRetries: 10 };
+
   return project("oja", {
     variables: { managed: false },
-    resources: [Redis, Postgres, ojaPrivate, api, worker],
+    resources: [Redis, Postgres, ojaPrivate, api, worker, web],
   });
 });
