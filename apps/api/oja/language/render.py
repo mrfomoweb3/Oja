@@ -22,7 +22,6 @@ from pydantic import BaseModel
 from .. import llm
 from ..agent.acts import Act
 from ..agent.guards import GuardContext, GuardViolation, guard_render
-from ..config import settings
 from .lexicon import commodities, units
 from .numbers import Lang
 
@@ -115,7 +114,7 @@ class Renderer(Protocol):
 class ClaudeRenderer:
     def __init__(self, api: Any = None, model: str | None = None):
         self.api = api
-        self.model = model or settings().llm_model
+        self.model = model or llm.default_model()
 
     async def render_text(self, act: Act, lang: str, honorific: str | None) -> tuple[str, float]:
         system, _version = _prompt(lang)

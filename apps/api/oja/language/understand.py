@@ -22,7 +22,6 @@ from typing import Any, Literal, Protocol
 from pydantic import BaseModel
 
 from .. import llm
-from ..config import settings
 from .lexicon import commodities, units
 from .numbers import Lang, parse_amounts
 from .schemas import Intent, IntentKind, Money
@@ -187,7 +186,7 @@ class Understander(Protocol):
 class ClaudeUnderstander:
     def __init__(self, api: Any = None, model: str | None = None):
         self.api = api
-        self.model = model or settings().llm_model
+        self.model = model or llm.default_model()
 
     async def understand(self, ctx: UnderstandContext) -> UnderstandResult:
         system, version = load_prompt()

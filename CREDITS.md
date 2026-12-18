@@ -4,6 +4,7 @@ Ojà is built on the following tools, libraries, data and AI services. All code 
 
 ## AI and speech
 - **Spitch**: Nigerian-language speech-to-text, text-to-speech, Yoruba tone marking, translation. https://spitch.app
+- **Groq** (GroqCloud, `openai/gpt-oss-120b` by OpenAI, Apache-2.0 weights): the deployed LLM for language understanding and reply rendering, via Groq's OpenAI-compatible API with strict JSON-schema output.
 - **Anthropic Claude**: language understanding, negotiation reasoning, rendering. Also used as a coding assistant (Claude Code) during the build.
 
 ## Libraries

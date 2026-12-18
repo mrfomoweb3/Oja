@@ -69,7 +69,8 @@ Secrets (on both services unless noted; generate random ones with `openssl rand 
 |---|---|
 | `TELEGRAM_BOT_TOKEN` | from @BotFather |
 | `TELEGRAM_WEBHOOK_SECRET_PATH`, `TELEGRAM_WEBHOOK_SECRET_TOKEN` | random; `api` only |
-| `ANTHROPIC_API_KEY`, `SPITCH_API_KEY` | |
+| `LLM_PROVIDER` | `groq` or `anthropic` |
+| `GROQ_API_KEY` (or `ANTHROPIC_API_KEY`), `SPITCH_API_KEY` | |
 | `ADMIN_API_TOKEN` | random; `api` only (already set) |
 | `PUBLIC_BASE_URL` | the API's public URL; `api` only |
 | `WEB_ORIGIN`, `WEB_BASE_URL` | the `web` service URL |

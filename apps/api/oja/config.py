@@ -37,7 +37,11 @@ class Settings(BaseSettings):
     telegram_webhook_secret_path: str = ""
     telegram_webhook_secret_token: str = ""
     anthropic_api_key: str = ""
-    llm_model: str = "claude-sonnet-5-5"
+    llm_provider: str = ""  # "anthropic" | "groq"; empty = groq when only GROQ_API_KEY is set, else anthropic
+    llm_model: str = "claude-sonnet-5-5"  # Anthropic model
+    groq_api_key: str = ""
+    groq_model: str = "openai/gpt-oss-120b"  # needs strict JSON-schema output on Groq
+    groq_base_url: str = "https://api.groq.com/openai/v1"
     llm_model_fast: str = ""
     spitch_api_key: str = ""
     share_token_secret: str = ""
