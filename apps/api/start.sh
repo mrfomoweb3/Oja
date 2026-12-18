@@ -9,7 +9,7 @@ case "${OJA_PROCESS:-web}" in
     ;;
   web)
     alembic upgrade head
-    exec uvicorn oja.main:app --host :: --port "${PORT:-8080}" --proxy-headers --forwarded-allow-ips='*'
+    exec uvicorn oja.main:app --host "${HOST:-0.0.0.0}" --port "${PORT:-8080}" --proxy-headers --forwarded-allow-ips='*'
     ;;
   *)
     echo "unknown OJA_PROCESS=${OJA_PROCESS}" >&2

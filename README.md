@@ -23,7 +23,7 @@ A farmer sends **one voice note** in Yoruba, Hausa, Igbo, Pidgin or English. Oj�
 - **Shopper mode** (`listing.mode = "buy"`): a shopper sends one request with a budget; Ọjà finds matching vendors and haggles the price down with the same engine, guards and Deal Sheet.
 - **Vendor risk score** (`apps/api/oja/market/risk.py`): deterministic signals (name mismatch, new account, suspiciously low price, pressure, refuses pay-on-delivery, reports); ≥ 0.7 excluded, ≥ 0.5 the shopper sees the reasons.
 - **Prompt-injection tests** in all five languages (`apps/api/tests/test_injection.py`): buyer messages are data; a fooled model still can't close below the floor, leak it, or change the farmer's rules.
-- **Production setup** (`apps/api/Dockerfile`, `fly.toml`, [docs/DEPLOY.md](docs/DEPLOY.md)): Fly.io API + arq worker, Supabase Postgres + private Storage, Upstash Redis, Vercel web, privacy-safe Sentry, per-listing LLM cost cap, `/health/ready`.
+- **Production setup** (`apps/api/Dockerfile`, `apps/api/start.sh`, [`.railway/railway.ts`](.railway/railway.ts), [docs/DEPLOY.md](docs/DEPLOY.md)): Railway in Amsterdam (API + arq worker from one image, Postgres, Redis, a private S3-compatible bucket), Vercel web, privacy-safe Sentry, per-listing LLM cost cap, `/health/ready`.
 - **Native-speaker voice eval kit** (`apps/api/scripts/eval_recording_kit.py`, `data/eval/recording/`).
 - **Postgres schema** (spec §7) with Alembic migrations and row-level security.
 - **Day 1 spike tooling**: Spitch probe, number-speech listening test, Telegram echo bot.

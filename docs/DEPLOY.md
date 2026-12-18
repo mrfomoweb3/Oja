@@ -1,93 +1,125 @@
 # Deploying Ọjà
 
-Production layout (spec §19):
+Production layout (spec §19). Everything except the web app runs in one Railway project, `oja`, in
+Amsterdam (`europe-west4-drams3a`): the nearest Railway region to Nigeria, and next to Telegram's Bot API.
 
 | Piece | Where | What it needs |
 |---|---|---|
-| API + Telegram webhook | Fly.io app `oja-api`, process `web` | Postgres, Redis, the secrets below |
-| Timer worker (nudges, deadlines, follow-ups) | same Fly app, process `worker` (`arq`) | same image, same secrets |
-| Postgres | Supabase | a database URL |
-| Voice notes + Deal Sheets | Supabase Storage, one **private** bucket | service key (server only) |
-| Redis (timer queue) | Upstash | a `rediss://` URL |
-| Live Board, landing, admin | Vercel (`apps/web`) | `NEXT_PUBLIC_API_BASE` |
+| API + Telegram webhook | Railway service `api` | Postgres, Redis, the bucket, the secrets below |
+| Timer worker (nudges, deadlines, follow-ups, nightly retention purge) | Railway service `worker` (`arq`) | same image, `OJA_PROCESS=worker` |
+| Postgres | Railway Postgres | `${{Postgres.DATABASE_URL}}` (private network) |
+| Redis (timer queue) | Railway Redis | `${{Redis.REDIS_URL}}` (private network) |
+| Voice notes + Deal Sheets | Railway Bucket `oja-private` (S3-compatible, private, `ams`) | `S3_*` variables (server only) |
+| Live Board, landing, sign-up, profiles, admin | Vercel (`apps/web`) | `NEXT_PUBLIC_API_BASE` |
 | Errors | Sentry (optional) | a DSN |
 
 Nothing here handles money, and no bank account numbers are stored anywhere.
 
-## 1. Supabase
+The infrastructure is code: [`.railway/railway.ts`](../.railway/railway.ts) declares the databases, the
+bucket, both services, their region, Dockerfile build, the API's health check and restart policies.
+Variables are deliberately **not** in that file (secrets never go in git).
 
-1. Create a project in the region closest to Nigeria (e.g. `eu-west`, or `af-south-1` if offered).
-2. **Database URL:** Project Settings → Database → connection string, **Session pooler** (port 5432).
-   Change the scheme to `postgresql+asyncpg://`. Don't use the transaction pooler (6543): asyncpg's
-   prepared statements break behind it.
-3. **Storage:** Storage → New bucket → name `oja-private`, **Public: off**. Ọjà reads and writes it with the
-   service key and never hands out public URLs. The Live Board's public Deal Sheet goes through the API,
-   which checks the share token first.
-4. Copy the project URL and the `service_role` key. The service key is server-only: never put it in the web
-   app or in any `NEXT_PUBLIC_*` variable.
+```bash
+npm install                # once, at the repo root: Railway's IaC SDK
+railway config plan        # what would change (safe)
+railway config apply       # apply it
+```
 
-## 2. Upstash Redis
+## 1. Create the project (first time only)
 
-Create a Redis database (region close to the Fly region). Copy the `rediss://…` URL.
+The `oja` project already exists. To rebuild it from nothing in another account:
 
-## 3. Fly.io (API + worker)
+```bash
+railway init --name oja                       # from the repo root
+railway add --database postgres
+railway add --database redis
+railway bucket create oja-private --region ams
+railway add --service api
+railway add --service worker
+railway config apply                          # region, build, health check, restart policy
+```
+
+## 2. Variables
+
+Set on **both** `api` and `worker` (Railway resolves the `${{…}}` references to private-network URLs; the
+app converts `postgresql://` to the asyncpg driver itself):
+
+```bash
+for s in api worker; do
+  railway variable set --service $s --skip-deploys \
+    'DATABASE_URL=${{Postgres.DATABASE_URL}}' 'REDIS_URL=${{Redis.REDIS_URL}}' \
+    APP_ENV=production SCHEDULER_BACKEND=arq DEMO_MODE=false OJA_ROOT=/app
+done
+railway variable set --service worker --skip-deploys OJA_PROCESS=worker
+railway variable set --service api --skip-deploys PORT=8080
+```
+
+Bucket credentials, on both services. `railway bucket credentials --bucket oja-private --json` prints
+`endpoint`, `bucketName`, `region`, `accessKeyId` and `secretAccessKey`; map them to `S3_ENDPOINT`,
+`S3_BUCKET`, `S3_REGION`, `S3_ACCESS_KEY_ID` and `S3_SECRET_ACCESS_KEY`. Pipe secret values in with
+`--stdin` so they never land in shell history:
+
+```bash
+printf %s '<value>' | railway variable set --service api --skip-deploys --stdin S3_SECRET_ACCESS_KEY
+```
+
+Secrets (on both services unless noted; generate random ones with `openssl rand -hex 32`):
+
+| Variable | Notes |
+|---|---|
+| `TELEGRAM_BOT_TOKEN` | from @BotFather |
+| `TELEGRAM_WEBHOOK_SECRET_PATH`, `TELEGRAM_WEBHOOK_SECRET_TOKEN` | random; `api` only |
+| `ANTHROPIC_API_KEY`, `SPITCH_API_KEY` | |
+| `ADMIN_API_TOKEN` | random; `api` only (already set) |
+| `PUBLIC_BASE_URL` | the API's public URL; `api` only |
+| `WEB_ORIGIN`, `WEB_BASE_URL` | the Vercel URL; `api` only |
+| `SENTRY_DSN` | optional |
+
+## 3. Deploy
 
 ```bash
 cd apps/api
-fly launch --no-deploy --copy-config     # keeps fly.toml; pick your own app name if oja-api is taken
-fly secrets set \
-  DATABASE_URL='postgresql+asyncpg://…' \
-  REDIS_URL='rediss://…' \
-  PUBLIC_BASE_URL='https://<app>.fly.dev' \
-  WEB_ORIGIN='https://<your-vercel-domain>' \
-  WEB_BASE_URL='https://<your-vercel-domain>' \
-  TELEGRAM_BOT_TOKEN='…' \
-  TELEGRAM_WEBHOOK_SECRET_PATH="$(openssl rand -hex 16)" \
-  TELEGRAM_WEBHOOK_SECRET_TOKEN="$(openssl rand -hex 32)" \
-  ANTHROPIC_API_KEY='…' \
-  SPITCH_API_KEY='…' \
-  SUPABASE_URL='https://<project>.supabase.co' \
-  SUPABASE_SERVICE_KEY='…' \
-  SHARE_TOKEN_SECRET="$(openssl rand -hex 32)" \
-  ADMIN_API_TOKEN="$(openssl rand -hex 24)" \
-  SENTRY_DSN='…'                          # optional
-fly deploy
-fly scale count web=1 worker=1
+railway up --service api --ci       # builds the Dockerfile, migrates, then serves on $PORT
+railway up --service worker --ci    # same image; start.sh runs arq when OJA_PROCESS=worker
 ```
 
-`fly.toml` already sets `APP_ENV=production`, `SCHEDULER_BACKEND=arq` and `DEMO_MODE=false`. Migrations run
-on each `web` start (`alembic upgrade head`).
+A deploy only goes live once `/health/ready` answers (Postgres reachable). Migrations run on each `api`
+start, before uvicorn. Railway skips a deploy when none of the watched files changed (`oja/**`,
+`pyproject.toml`, `uv.lock`, `Dockerfile`, `start.sh`, `alembic.ini`).
 
 Check:
 
 ```bash
-curl https://<app>.fly.dev/health          # {"status":"ok"}
-curl https://<app>.fly.dev/health/ready    # {"status":"ok"} once Postgres answers; 503 otherwise
-fly logs                                    # web and worker output
+curl https://<api-domain>/health          # {"status":"ok"}
+curl https://<api-domain>/health/ready    # {"status":"ok"} once Postgres answers; 503 otherwise
+railway logs --service api                # or --service worker: "Starting worker for 2 functions"
 ```
+
+Public API domain: create it with `railway domain --service api --port 8080`. Uvicorn listens on
+`0.0.0.0:$PORT` (IPv4) for Railway's edge.
 
 ## 4. Telegram webhook
 
-From a machine that has the same secrets in `.env` (or with `fly ssh console`):
+With the `api` service's variables injected locally:
 
 ```bash
-cd apps/api && uv run python scripts/set_webhook.py
+cd apps/api && railway run --service api uv run python scripts/set_webhook.py
 ```
 
-It prints `webhook set` and never prints the secret path. Telegram also sends the secret token in a
-header, which the API checks on every request.
+It prints `webhook and command menu set` and never prints the secret path. Telegram also sends the
+secret token in a header, which the API checks on every request.
 
 ## 5. Vercel (web)
 
 Import the repo, set **Root Directory** to `apps/web`, framework Next.js, and add:
 
-- `NEXT_PUBLIC_API_BASE=https://<app>.fly.dev`
+- `NEXT_PUBLIC_API_BASE=https://api-production-2977d625.up.railway.app` (the `api` service's domain)
 - `NEXT_PUBLIC_TELEGRAM_BOT=<bot username>` (without the @). The sign-up page (`/join`) uses it for
   "Start in Telegram" deep links (`t.me/<bot>?start=farmer|buyer|vendor|shop`); without it the page
   tells people which command to send instead.
 - `API_BASE` (optional): the API URL the web *server* uses for profile pages; defaults to `NEXT_PUBLIC_API_BASE`.
 
-Then put the Vercel domain in the API's `WEB_ORIGIN` and `WEB_BASE_URL` secrets and redeploy the API.
+Then put the Vercel domain in the API's `WEB_ORIGIN` and `WEB_BASE_URL` secrets and redeploy the API (`railway up --service api`).
 `WEB_BASE_URL` is where the bot's `/web` sign-in links point; while it is empty the bot says web
 sign-in isn't set up and everything else still works in the chat.
 
@@ -121,13 +153,13 @@ sign-in isn't set up and everything else still works in the chat.
   database query data or LLM inputs/outputs (`oja/observability.py`). It is off when `SENTRY_DSN` is empty.
 - **Cost guard:** when a listing's LLM spend reaches `MAX_COST_USD_PER_LISTING` (default $0.50), its replies
   switch to the fixed templates. Look for a `cost_guard` event in the admin timeline.
-- **Readiness:** `/health/ready` runs `SELECT 1`, and Fly takes a machine out of rotation when it fails.
+- **Readiness:** `/health/ready` runs `SELECT 1`, and Railway only switches traffic to a new deploy once it passes.
 - **Retention (spec §15.4):** the worker runs `oja/retention.py` every night at 03:17 UTC: voice audio
   older than `VOICE_RETENTION_DAYS` (90) is deleted from Storage (the transcript stays); markets,
   messages, offers, deals, Deal Sheets and agent decisions older than `DATA_RETENTION_DAYS` (730) are
   deleted; expired sign-in links, web sessions and old Telegram update ids are cleared. Look for the
-  `retention_purge` log line. To run it by hand: `DATABASE_URL=… SUPABASE_URL=… SUPABASE_SERVICE_KEY=…
-  uv run python scripts/purge.py`. These numbers are the ones the consent notice states: change both
+  `retention_purge` log line. To run it by hand inside the worker:
+  `railway ssh --service worker -- python -c "import asyncio; from oja.worker import nightly_purge; print(asyncio.run(nightly_purge({})))"`. These numbers are the ones the consent notice states: change both
   together.
 - **Rate limit (spec §15.6):** more than `MAX_MESSAGES_PER_MINUTE` (20) texts or voice notes a minute
   from one person are dropped before speech-to-text or the LLM runs (`rate_limited` log line).
@@ -136,8 +168,13 @@ sign-in isn't set up and everything else still works in the chat.
   `/me`, `/signin`, `/admin` and real boards send `noindex`, `no-store` and `no-referrer` (share tokens
   live in board URLs). If the API moves to another domain, rebuild the web app so the policy follows.
 
-## Verify on the first deploy
+## Verified on Railway (18 Dec 2026)
 
-- The Supabase Storage calls (`oja/storage.py`, `SupabaseStorage`) are written against the Storage REST API
-  and tested against a fake. Upload, fetch and delete one voice note on the real bucket before the demo.
-- The Docker image is built in CI (`docker` job). It wasn't built on the dev machine.
+- The Docker image builds on Railway; `api` migrates and passes `/health/ready`; `worker` starts with
+  `run_timer` and `cron:nightly_purge` and reaches Redis.
+- `S3Storage` round-trip on the real `oja-private` bucket: upload, download, missing key →
+  `FileNotFoundError`, prefix delete.
+- Still to check once the keys are in: a real Telegram voice note end to end (webhook → Spitch →
+  Claude → reply), and a Deal Sheet written by the worker and served by the API.
+- `SupabaseStorage` remains as a fallback (used only when the `S3_*` variables are empty and
+  `SUPABASE_*` are set); it is tested against a fake only.

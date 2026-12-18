@@ -1,0 +1,8 @@
+{
+  "name": "oja-infra",
+  "private": true,
+  "description": "Railway infrastructure-as-code tooling for .railway/railway.ts (the apps have their own package files)",
+  "devDependencies": {
+    "railway": "^3.26.0"
+  }
+}
