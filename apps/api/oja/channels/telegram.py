@@ -166,6 +166,13 @@ class TelegramAdapter:
         res = await self._call("sendDocument", to.user_id, data=data, files={"document": (filename, file)})
         return SentRef(str(res.get("message_id")) if res else None)
 
+    async def send_photo(self, to: ChannelUserRef, png: bytes, caption: str | None) -> SentRef:
+        data = {"chat_id": to.user_id}
+        if caption:
+            data["caption"] = caption[:1024]
+        res = await self._call("sendPhoto", to.user_id, data=data, files={"photo": ("chart.png", png, "image/png")})
+        return SentRef(str(res.get("message_id")) if res else None)
+
     async def send_action(self, to: ChannelUserRef, action: str) -> None:
         try:
             await self._call("sendChatAction", json={"chat_id": to.user_id, "action": action})

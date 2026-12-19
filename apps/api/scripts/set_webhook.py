@@ -14,6 +14,7 @@ from oja.config import settings  # noqa: E402
 COMMANDS = [
     ("start", "Sign up, or start over"),
     ("profile", "See your profile"),
+    ("prices", "Market prices for your produce"),
     ("web", "Get a sign-in link for the website"),
     ("language", "Change language"),
     ("voice", "Voice notes on or off"),

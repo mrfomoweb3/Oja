@@ -16,7 +16,7 @@ from .db.models import BuyerProfile, User, VendorProfile
 from .language.i18n import LANGS, t
 from .language.lexicon import commodities
 
-COMMANDS = ("profile", "web", "language", "help")
+COMMANDS = ("profile", "web", "language", "prices", "help")
 
 
 def commodity_label(cid: str, lang: str) -> str:
@@ -86,7 +86,19 @@ async def handle_command(session: AsyncSession, user: User, ev: InboundEvent) ->
         return [await web_link(session, user)]
     if ev.command == "language":
         return [language_picker(lang)]
+    if ev.command == "prices":
+        return [await prices(session, user)]
     return [Reply(t("help_text", lang))]
+
+
+async def prices(session: AsyncSession, user: User) -> Reply:
+    """Ọjà deal prices + NBS shop prices (labelled, dated), with a per-kg bar chart."""
+    from .market.prices import prices_chart, prices_text
+    from .market.rates import market_rates
+
+    lang = user.preferred_language
+    rates = await market_rates(session, user.state)
+    return Reply(prices_text(rates, lang, user.state), photo=prices_chart(rates, lang, None))
 
 
 async def handle_button(session: AsyncSession, user: User, data: str) -> list[Reply] | None:

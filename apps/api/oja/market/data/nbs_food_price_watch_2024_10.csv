@@ -1,0 +1,50 @@
+commodity_id,nbs_item,description,unit,area,price_ngn,observed_on,source_url
+maize,Maize grain white sold loose,"white maize, sold loose",kg,national,1080,2024-10-01,https://nigerianstat.gov.ng/resource/selected_food_oct_2024.xlsx
+maize,Maize grain white sold loose,"white maize, sold loose",kg,zone:north_central,1115,2024-10-01,https://nigerianstat.gov.ng/resource/selected_food_oct_2024.xlsx
+maize,Maize grain white sold loose,"white maize, sold loose",kg,zone:north_east,880,2024-10-01,https://nigerianstat.gov.ng/resource/selected_food_oct_2024.xlsx
+maize,Maize grain white sold loose,"white maize, sold loose",kg,zone:north_west,880,2024-10-01,https://nigerianstat.gov.ng/resource/selected_food_oct_2024.xlsx
+maize,Maize grain white sold loose,"white maize, sold loose",kg,zone:south_east,1335,2024-10-01,https://nigerianstat.gov.ng/resource/selected_food_oct_2024.xlsx
+maize,Maize grain white sold loose,"white maize, sold loose",kg,zone:south_south,1185,2024-10-01,https://nigerianstat.gov.ng/resource/selected_food_oct_2024.xlsx
+maize,Maize grain white sold loose,"white maize, sold loose",kg,zone:south_west,1157,2024-10-01,https://nigerianstat.gov.ng/resource/selected_food_oct_2024.xlsx
+rice_paddy,Rice local sold loose,"local rice (milled), sold loose",kg,national,1945,2024-10-01,https://nigerianstat.gov.ng/resource/selected_food_oct_2024.xlsx
+rice_paddy,Rice local sold loose,"local rice (milled), sold loose",kg,zone:north_central,1903,2024-10-01,https://nigerianstat.gov.ng/resource/selected_food_oct_2024.xlsx
+rice_paddy,Rice local sold loose,"local rice (milled), sold loose",kg,zone:north_east,1931,2024-10-01,https://nigerianstat.gov.ng/resource/selected_food_oct_2024.xlsx
+rice_paddy,Rice local sold loose,"local rice (milled), sold loose",kg,zone:north_west,1764,2024-10-01,https://nigerianstat.gov.ng/resource/selected_food_oct_2024.xlsx
+rice_paddy,Rice local sold loose,"local rice (milled), sold loose",kg,zone:south_east,2146,2024-10-01,https://nigerianstat.gov.ng/resource/selected_food_oct_2024.xlsx
+rice_paddy,Rice local sold loose,"local rice (milled), sold loose",kg,zone:south_south,1984,2024-10-01,https://nigerianstat.gov.ng/resource/selected_food_oct_2024.xlsx
+rice_paddy,Rice local sold loose,"local rice (milled), sold loose",kg,zone:south_west,2011,2024-10-01,https://nigerianstat.gov.ng/resource/selected_food_oct_2024.xlsx
+beans,"Beans brown,sold loose","brown beans, sold loose",kg,national,2798,2024-10-01,https://nigerianstat.gov.ng/resource/selected_food_oct_2024.xlsx
+beans,"Beans brown,sold loose","brown beans, sold loose",kg,zone:north_central,2990,2024-10-01,https://nigerianstat.gov.ng/resource/selected_food_oct_2024.xlsx
+beans,"Beans brown,sold loose","brown beans, sold loose",kg,zone:north_east,2294,2024-10-01,https://nigerianstat.gov.ng/resource/selected_food_oct_2024.xlsx
+beans,"Beans brown,sold loose","brown beans, sold loose",kg,zone:north_west,2436,2024-10-01,https://nigerianstat.gov.ng/resource/selected_food_oct_2024.xlsx
+beans,"Beans brown,sold loose","brown beans, sold loose",kg,zone:south_east,2951,2024-10-01,https://nigerianstat.gov.ng/resource/selected_food_oct_2024.xlsx
+beans,"Beans brown,sold loose","brown beans, sold loose",kg,zone:south_south,3274,2024-10-01,https://nigerianstat.gov.ng/resource/selected_food_oct_2024.xlsx
+beans,"Beans brown,sold loose","brown beans, sold loose",kg,zone:south_west,2900,2024-10-01,https://nigerianstat.gov.ng/resource/selected_food_oct_2024.xlsx
+yam,Yam tuber,yam tuber,kg,national,1706,2024-10-01,https://nigerianstat.gov.ng/resource/selected_food_oct_2024.xlsx
+yam,Yam tuber,yam tuber,kg,zone:north_central,2321,2024-10-01,https://nigerianstat.gov.ng/resource/selected_food_oct_2024.xlsx
+yam,Yam tuber,yam tuber,kg,zone:north_east,1103,2024-10-01,https://nigerianstat.gov.ng/resource/selected_food_oct_2024.xlsx
+yam,Yam tuber,yam tuber,kg,zone:north_west,1364,2024-10-01,https://nigerianstat.gov.ng/resource/selected_food_oct_2024.xlsx
+yam,Yam tuber,yam tuber,kg,zone:south_east,1546,2024-10-01,https://nigerianstat.gov.ng/resource/selected_food_oct_2024.xlsx
+yam,Yam tuber,yam tuber,kg,zone:south_south,1852,2024-10-01,https://nigerianstat.gov.ng/resource/selected_food_oct_2024.xlsx
+yam,Yam tuber,yam tuber,kg,zone:south_west,1975,2024-10-01,https://nigerianstat.gov.ng/resource/selected_food_oct_2024.xlsx
+garri,"Gari white,sold loose","white garri, sold loose",kg,national,1198,2024-10-01,https://nigerianstat.gov.ng/resource/selected_food_oct_2024.xlsx
+garri,"Gari white,sold loose","white garri, sold loose",kg,zone:north_central,1198,2024-10-01,https://nigerianstat.gov.ng/resource/selected_food_oct_2024.xlsx
+garri,"Gari white,sold loose","white garri, sold loose",kg,zone:north_east,1234,2024-10-01,https://nigerianstat.gov.ng/resource/selected_food_oct_2024.xlsx
+garri,"Gari white,sold loose","white garri, sold loose",kg,zone:north_west,1177,2024-10-01,https://nigerianstat.gov.ng/resource/selected_food_oct_2024.xlsx
+garri,"Gari white,sold loose","white garri, sold loose",kg,zone:south_east,1223,2024-10-01,https://nigerianstat.gov.ng/resource/selected_food_oct_2024.xlsx
+garri,"Gari white,sold loose","white garri, sold loose",kg,zone:south_south,1200,2024-10-01,https://nigerianstat.gov.ng/resource/selected_food_oct_2024.xlsx
+garri,"Gari white,sold loose","white garri, sold loose",kg,zone:south_west,1164,2024-10-01,https://nigerianstat.gov.ng/resource/selected_food_oct_2024.xlsx
+tomato,Tomato,tomato,kg,national,1466,2024-10-01,https://nigerianstat.gov.ng/resource/selected_food_oct_2024.xlsx
+tomato,Tomato,tomato,kg,zone:north_central,1909,2024-10-01,https://nigerianstat.gov.ng/resource/selected_food_oct_2024.xlsx
+tomato,Tomato,tomato,kg,zone:north_east,870,2024-10-01,https://nigerianstat.gov.ng/resource/selected_food_oct_2024.xlsx
+tomato,Tomato,tomato,kg,zone:north_west,714,2024-10-01,https://nigerianstat.gov.ng/resource/selected_food_oct_2024.xlsx
+tomato,Tomato,tomato,kg,zone:south_east,2070,2024-10-01,https://nigerianstat.gov.ng/resource/selected_food_oct_2024.xlsx
+tomato,Tomato,tomato,kg,zone:south_south,1668,2024-10-01,https://nigerianstat.gov.ng/resource/selected_food_oct_2024.xlsx
+tomato,Tomato,tomato,kg,zone:south_west,1718,2024-10-01,https://nigerianstat.gov.ng/resource/selected_food_oct_2024.xlsx
+onion,Onion bulb,onion bulb,kg,national,1252,2024-10-01,https://nigerianstat.gov.ng/resource/selected_food_oct_2024.xlsx
+onion,Onion bulb,onion bulb,kg,zone:north_central,1316,2024-10-01,https://nigerianstat.gov.ng/resource/selected_food_oct_2024.xlsx
+onion,Onion bulb,onion bulb,kg,zone:north_east,805,2024-10-01,https://nigerianstat.gov.ng/resource/selected_food_oct_2024.xlsx
+onion,Onion bulb,onion bulb,kg,zone:north_west,910,2024-10-01,https://nigerianstat.gov.ng/resource/selected_food_oct_2024.xlsx
+onion,Onion bulb,onion bulb,kg,zone:south_east,1260,2024-10-01,https://nigerianstat.gov.ng/resource/selected_food_oct_2024.xlsx
+onion,Onion bulb,onion bulb,kg,zone:south_south,1756,2024-10-01,https://nigerianstat.gov.ng/resource/selected_food_oct_2024.xlsx
+onion,Onion bulb,onion bulb,kg,zone:south_west,1510,2024-10-01,https://nigerianstat.gov.ng/resource/selected_food_oct_2024.xlsx

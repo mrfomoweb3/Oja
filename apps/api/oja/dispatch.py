@@ -108,6 +108,15 @@ async def send_to(services: Services, to: ChannelUserRef, r: Reply, lang: str | 
             await services.adapter.send_document(to, r.document, r.document_name or "document.pdf", None)
         except Exception as e:  # noqa: BLE001
             log.error("send_document_failed", error=str(e)[:200])
+    if r.photo is not None:
+        try:  # channels without photos (WhatsApp stub) get the image as a document
+            send_photo = getattr(services.adapter, "send_photo", None)
+            if send_photo is not None:
+                await send_photo(to, r.photo, None)
+            else:
+                await services.adapter.send_document(to, r.photo, "chart.png", None)
+        except Exception as e:  # noqa: BLE001
+            log.error("send_photo_failed", error=str(e)[:200])
 
 
 async def send(services: Services, ev: InboundEvent, replies: list[Reply], lang: str | None = None,

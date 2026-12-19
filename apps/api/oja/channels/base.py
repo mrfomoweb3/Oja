@@ -61,6 +61,7 @@ class Reply:
     document: bytes | None = None  # sent after the text, e.g. the Deal Sheet PDF
     document_name: str = ""
     no_preview: bool = False  # no link preview (sign-in links)
+    photo: bytes | None = None  # PNG sent after the text, e.g. the /prices chart
 
 
 class ChannelAdapter(Protocol):
