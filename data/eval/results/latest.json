@@ -1,0 +1,204 @@
+{
+ "yo": {
+  "hits": {
+   "kind": 7,
+   "commodity_id": 3,
+   "quantity": 3,
+   "unit": 4,
+   "money": 5
+  },
+  "totals": {
+   "kind": 8,
+   "commodity_id": 3,
+   "quantity": 3,
+   "unit": 4,
+   "money": 6
+  },
+  "failures": [
+   {
+    "id": "yo-04",
+    "failed": [
+     "kind"
+    ],
+    "got": {
+     "kind": "offer",
+     "quantity": 1.0,
+     "unit": "bag_100kg",
+     "price": {
+      "amount_ngn": 32000,
+      "per_unit": "bag_100kg",
+      "evidence": "Ẹgbẹ̀rún méjìlélọ́gbọ̀n",
+      "confidence": 0.96
+     }
+    },
+    "readback": false
+   },
+   {
+    "id": "yo-08",
+    "failed": [
+     "money"
+    ],
+    "got": {
+     "kind": "accept"
+    },
+    "readback": false
+   }
+  ]
+ },
+ "ha": {
+  "hits": {
+   "kind": 3,
+   "commodity_id": 2,
+   "quantity": 2,
+   "unit": 3,
+   "money": 3
+  },
+  "totals": {
+   "kind": 3,
+   "commodity_id": 2,
+   "quantity": 2,
+   "unit": 3,
+   "money": 3
+  },
+  "failures": [
+   {
+    "id": "ha-04",
+    "error": "llm_unavailable"
+   },
+   {
+    "id": "ha-05",
+    "error": "llm_unavailable"
+   },
+   {
+    "id": "ha-06",
+    "error": "llm_unavailable"
+   },
+   {
+    "id": "ha-07",
+    "error": "llm_unavailable"
+   },
+   {
+    "id": "ha-08",
+    "error": "llm_unavailable"
+   }
+  ]
+ },
+ "ig": {
+  "hits": {},
+  "totals": {},
+  "failures": [
+   {
+    "id": "ig-01",
+    "error": "llm_unavailable"
+   },
+   {
+    "id": "ig-02",
+    "error": "llm_unavailable"
+   },
+   {
+    "id": "ig-03",
+    "error": "llm_unavailable"
+   },
+   {
+    "id": "ig-04",
+    "error": "llm_unavailable"
+   },
+   {
+    "id": "ig-05",
+    "error": "llm_unavailable"
+   },
+   {
+    "id": "ig-06",
+    "error": "llm_unavailable"
+   },
+   {
+    "id": "ig-07",
+    "error": "llm_unavailable"
+   },
+   {
+    "id": "ig-08",
+    "error": "llm_unavailable"
+   }
+  ]
+ },
+ "pcm": {
+  "hits": {
+   "kind": 1,
+   "unit": 1,
+   "money": 1
+  },
+  "totals": {
+   "kind": 1,
+   "unit": 1,
+   "money": 1
+  },
+  "failures": [
+   {
+    "id": "pcm-01",
+    "error": "llm_unavailable"
+   },
+   {
+    "id": "pcm-03",
+    "error": "llm_unavailable"
+   },
+   {
+    "id": "pcm-04",
+    "error": "llm_unavailable"
+   },
+   {
+    "id": "pcm-05",
+    "error": "llm_unavailable"
+   },
+   {
+    "id": "pcm-06",
+    "error": "llm_unavailable"
+   },
+   {
+    "id": "pcm-07",
+    "error": "llm_unavailable"
+   },
+   {
+    "id": "pcm-08",
+    "error": "llm_unavailable"
+   }
+  ]
+ },
+ "en": {
+  "hits": {},
+  "totals": {},
+  "failures": [
+   {
+    "id": "en-01",
+    "error": "llm_unavailable"
+   },
+   {
+    "id": "en-02",
+    "error": "llm_unavailable"
+   },
+   {
+    "id": "en-03",
+    "error": "llm_unavailable"
+   },
+   {
+    "id": "en-04",
+    "error": "llm_unavailable"
+   },
+   {
+    "id": "en-05",
+    "error": "llm_unavailable"
+   },
+   {
+    "id": "en-06",
+    "error": "llm_unavailable"
+   },
+   {
+    "id": "en-07",
+    "error": "llm_unavailable"
+   },
+   {
+    "id": "en-08",
+    "error": "llm_unavailable"
+   }
+  ]
+ }
+}
