@@ -151,7 +151,8 @@ async def test_full_market_closes_with_best_buyer(session: Any, tmp_path: Path) 
     assert (deal.price_ngn, deal.total_ngn, float(deal.quantity)) == (33_000, 660_000, 20.0)
     statuses = {c: (await thread_of(session, b[c])).status for c in ("b1", "b2", "b3")}
     assert statuses == {"b1": "released", "b2": "released", "b3": "accepted"}
-    result = next(m for m in to(s, "77") if "₦660,000" in m)
+    assert any("Albishir" in m and "₦660,000" in m for m in to(s, "77"))  # told when the buyer agreed
+    result = next(m for m in to(s, "77") if "₦660,000" in m and "sayar" in m)
     assert "₦33,000" in result and "sayar" in result  # Hausa deal result with total
     docs = {(c, name[-7:]) for c, name, data in s.adapter.docs if data.startswith(b"%PDF")}  # type: ignore[attr-defined]
     assert docs == {("77", "-ha.pdf"), ("b3", "pcm.pdf")}  # Deal Sheet in each party's language
@@ -284,3 +285,39 @@ async def test_hostile_buyer_paused_after_limit(session: Any, tmp_path: Path) ->
     n = len(to(s, "b1"))
     await say(session, s, und, "b1", offer("yo", 35_000))
     assert len(to(s, "b1")) == n
+
+
+async def test_buyer_accepting_our_ask_closes_now_and_tells_both(session: Any, tmp_path: Path) -> None:
+    """A buyer who says yes to our counter gets a confirmation at once (not a 6h wait), the farmer is
+    told the same moment, and after the handshake both get next steps: pay the seller directly."""
+    s, und, deps, clock, b = await setup_market(session, tmp_path)
+    li = await the_listing(session)
+    clock.now = li.activated_at + timedelta(seconds=1)  # type: ignore[operator]
+    await say(session, s, und, "b1", offer("yo", 28_000))
+    assert "₦36,000" in to(s, "b1")[-1]
+    await say(session, s, und, "b1", offer("yo", None, kind="accept"))  # "yes we can"
+    li = await the_listing(session)
+    th1 = await thread_of(session, b["b1"])
+    assert li.status == "closing" and li.winner_thread_id == th1.id
+    assert "₦36,000" in to(s, "b1")[-1]  # the confirmation, with Yes/No
+    assert any("Albishir" in m and "₦36,000" in m and "₦720,000" in m for m in to(s, "77"))
+    await _dispatch(session, s, ev("button", chat="b1", button_data=f"deal:yes:{th1.id}"))
+    li = await the_listing(session)
+    deal = (await session.execute(select(Deal))).scalar_one()
+    assert li.status == "closed_won" and deal.price_ngn == 36_000
+    assert any("san owó fún olùtà ní tààrà" in m for m in to(s, "b1"))  # Yoruba buyer: pay the seller direct
+    assert any("Mai saye zai biya ka kai tsaye" in m for m in to(s, "77"))  # Hausa farmer: buyer pays you
+    await assert_honest(session, li)
+
+
+async def test_accept_loses_to_a_better_live_offer(session: Any, tmp_path: Path) -> None:
+    s, und, deps, clock, b = await setup_market(session, tmp_path)
+    li = await the_listing(session)
+    clock.now = li.activated_at + timedelta(seconds=1)  # type: ignore[operator]
+    await say(session, s, und, "b1", offer("yo", 28_000))  # we ask b1 ₦36,000
+    await say(session, s, und, "b3", offer("pcm", 37_000))  # above our ask: held for the market
+    await say(session, s, und, "b1", offer("yo", None, kind="accept"))
+    li = await the_listing(session)
+    th3 = await thread_of(session, b["b3"])
+    assert li.status == "closing" and li.winner_thread_id == th3.id  # the farmer gets the most
+    assert "₦37,000" in to(s, "b3")[-1]

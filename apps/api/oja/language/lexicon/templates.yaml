@@ -671,3 +671,33 @@ prices_rice_milled:
   ig: "Osikapa (a kụchara)"
   pcm: "Rice (milled)"
   en: "Rice (milled)"
+closing_owner:
+  yo: "Ìròyìn ayọ̀: olùrà kan ti gbà láti san {price} fún {unit_one} kan ({qty} {unit}, gbogbo rẹ̀ jẹ́ {total}). Mo ti ní kí wọ́n fìdí rẹ̀ múlẹ̀; màá fi ìwé ìdúnàá ránṣẹ́ sí yín tí wọ́n bá ti ṣe bẹ́ẹ̀."
+  ha: "Albishir: wani mai saye ya amince da {price} kowane {unit_one} ({unit} {qty}, jimilla {total}). Na roƙe shi ya tabbatar; zan aiko maka da takardar ciniki da zarar ya tabbatar."
+  ig: "Ozi ọma: otu onye na-azụ ekwenyela na {price} otu {unit_one} ({unit} {qty}, ngụkọta {total}). Arịọla m ya ka o kwenye; m ga-ezitere gị akwụkwọ azụmahịa ozugbo o kwenyere."
+  pcm: "Good news: one buyer don agree to {price} per {unit_one} ({qty} {unit}, total {total}). I don ask am to confirm; I go send you the deal sheet once e confirm."
+  en: "Good news: a buyer agreed to {price} per {unit_one} ({qty} {unit}, total {total}). I've asked them to confirm; I'll send you the deal sheet as soon as they do."
+closing_owner_buy:
+  yo: "Ìròyìn ayọ̀: olùtà kan ti gbà láti tà {item} ní {price}. Mo ti ní kí wọ́n fìdí rẹ̀ múlẹ̀; màá sọ fún yín tí wọ́n bá ti ṣe bẹ́ẹ̀."
+  ha: "Albishir: wani mai sayarwa ya amince da {item} a kan {price}. Na roƙe shi ya tabbatar; zan sanar da kai da zarar ya tabbatar."
+  ig: "Ozi ọma: otu onye na-ere ekwenyela ire {item} na {price}. Arịọla m ya ka o kwenye; m ga-agwa gị ozugbo o kwenyere."
+  pcm: "Good news: one seller don agree to sell {item} for {price}. I don ask am to confirm; I go tell you once e confirm."
+  en: "Good news: a seller agreed to {item} for {price}. I've asked them to confirm; I'll tell you as soon as they do."
+next_steps_seller:
+  yo: "Ohun tó kàn:\n1. Ẹ pe olùrà láti fẹnukò lórí ọjọ́ àti àkókò gbígbé ẹrù. Nọ́ńbà wọn yóò dé síbí.\n2. Olùrà ló máa san owó fún yín ní tààrà nígbà gbígbé: owó lọ́wọ́ tàbí ìfiránṣẹ́ sí àkáǹtì, bí ẹ ṣe fẹnukò. Ẹ ka owó náà tàbí ẹ rí i pé ó ti wọ àkáǹtì yín kí ẹ tó fi ẹrù lé wọn lọ́wọ́.\n3. Ọjà kì í fọwọ́ kan owó, kò sì ní béèrè nọ́ńbà àkáǹtì yín láé."
+  ha: "Mataki na gaba:\n1. Ku kira juna don amincewa kan ranar da lokacin ɗauka. Lambarsa za ta zo nan.\n2. Mai saye zai biya ka kai tsaye lokacin ɗauka: kuɗi a hannu ko tura kuɗi, yadda kuka amince. Ka ƙirga kuɗin ko ka tabbatar ya shigo asusunka kafin ka ba da kayan.\n3. Ọjà ba ta taɓa kuɗi, kuma ba za ta taɓa tambayar bayanan asusun bankinka ba."
+  ig: "Ihe na-esote:\n1. Kpọọ onye na-azụ ka unu kwekọrịta ụbọchị na oge a ga-ebu ya. Nọmba ya ga-abịa ebe a.\n2. Onye na-azụ ga-akwụ gị ego ozugbo mgbe a na-ebu ya: ego n'aka ma ọ bụ nnyefe ego, dịka unu kwekọrịtara. Gụọ ego ahụ ma ọ bụ hụ na ọ batala n'akaụntụ gị tupu i nyefee ngwongwo.\n3. Ọjà anaghị emetụ ego aka, ọ gaghị ajụ gị nkọwa akaụntụ ụlọ akụ gị."
+  pcm: "Wetin remain:\n1. Call the buyer make una agree day and time wey dem go carry am. Their number go land for here.\n2. Na the buyer go pay you direct when dem come carry am: cash or transfer, as una agree. Count the cash or make sure the transfer don enter your account before you release the goods.\n3. Ọjà no dey touch money, and we no go ever ask for your bank details."
+  en: "Next steps:\n1. Call the buyer to agree the pickup day and time. Their number will arrive in this chat.\n2. The buyer pays you directly at pickup: cash or bank transfer, whichever you both agree. Count the cash, or check the transfer has reached your account, before you hand over the goods.\n3. Ọjà never handles money and will never ask for your bank details."
+next_steps_buyer:
+  yo: "Ohun tó kàn:\n1. Ẹ pe olùtà láti fẹnukò lórí ọjọ́ àti àkókò gbígbé ẹrù. Nọ́ńbà wọn yóò dé síbí.\n2. Ẹ yẹ ẹrù wò dáadáa kí ẹ tó sanwó.\n3. Ẹ san owó fún olùtà ní tààrà nígbà gbígbé: owó lọ́wọ́ tàbí ìfiránṣẹ́ sí àkáǹtì, bí ẹ ṣe fẹnukò. Ọjà kì í gba owó; ẹ má ṣe san owó sí àkáǹtì kankan tó pe ara rẹ̀ ní Ọjà."
+  ha: "Mataki na gaba:\n1. Ku kira juna don amincewa kan ranar da lokacin ɗauka. Lambarsa za ta zo nan.\n2. Ka duba kayan sosai kafin ka biya.\n3. Ka biya mai sayarwa kai tsaye lokacin ɗauka: kuɗi a hannu ko tura kuɗi, yadda kuka amince. Ọjà ba ta karɓar kuɗi; kada ka biya kowane asusu da ya ce shi na Ọjà ne."
+  ig: "Ihe na-esote:\n1. Kpọọ onye na-ere ka unu kwekọrịta ụbọchị na oge a ga-ebu ya. Nọmba ya ga-abịa ebe a.\n2. Lelee ngwongwo ahụ nke ọma tupu ị kwụọ ụgwọ.\n3. Kwụọ onye na-ere ego ozugbo mgbe ị na-ebu ya: ego n'aka ma ọ bụ nnyefe ego, dịka unu kwekọrịtara. Ọjà anaghị anara ego; akwụla akaụntụ ọ bụla kpọrọ onwe ya Ọjà."
+  pcm: "Wetin remain:\n1. Call the seller make una agree day and time wey you go carry am. Their number go land for here.\n2. Check the goods well before you pay.\n3. Pay the seller direct when you carry am: cash or transfer, as una agree. Ọjà no dey collect money, so no pay inside any account wey call itself Ọjà."
+  en: "Next steps:\n1. Call the seller to agree the pickup day and time. Their number will arrive in this chat.\n2. Check the goods before you pay.\n3. Pay the seller directly at pickup: cash or bank transfer, whichever you both agree. Ọjà never takes payments, so never pay into any account that claims to be Ọjà."
+next_steps_where:
+  yo: "Ibi gbígbé: {location}"
+  ha: "Wurin ɗauka: {location}"
+  ig: "Ebe a ga-ebu ya: {location}"
+  pcm: "Where to carry am: {location}"
+  en: "Pickup place: {location}"

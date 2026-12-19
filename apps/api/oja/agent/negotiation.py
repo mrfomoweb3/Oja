@@ -35,7 +35,7 @@ from ..language.i18n import t
 from ..language.lexicon import unit_kg
 from ..language.numbers import Lang
 from ..language.pipeline import InboundResult
-from ..language.render import render
+from ..language.render import render, slots
 from ..language.schemas import Intent
 from ..market import risk
 from ..market.matching import match_buyers, match_vendors
@@ -335,6 +335,12 @@ async def _move(session: AsyncSession, listing: Listing, thread: Thread, buyer: 
                    policy=policy)
     _event(session, "strategy", listing, thread, move=move.kind, price_ngn=move.price_ngn, reason=move.reason,
            competitor_offer_id=move.competitor.offer_id if move.competitor else None)
+    if move.kind == "hold" and thread.last_agent_ask_ngn is not None \
+            and at_least_as_good(mode, offer, thread.last_agent_ask_ngn):
+        # they took the price we asked them for: that is our word, so close with them now
+        # (a better live offer elsewhere still wins: the farmer gets the most)
+        await _close_on_accept(session, listing, thread, buyer, offer, deps, outbox)
+        return
     if move.kind == "hold":
         act = Act(act="hold")
     elif move.kind == "final":
@@ -347,6 +353,26 @@ async def _move(session: AsyncSession, listing: Listing, thread: Thread, buyer: 
                        competitor_price_ngn=comp.amount_ngn if comp else None,
                        references=ActReferences(competitor_offer_id=comp.offer_id if comp else None))
     await send_act(session, listing, thread, buyer, act, deps, outbox)
+
+
+async def _close_on_accept(session: AsyncSession, listing: Listing, thread: Thread, buyer: User, offer: int,
+                           deps: AgentDeps, outbox: Outbox) -> None:
+    await _lock(session, listing)
+    if listing.status != "active":
+        return
+    views, by_id, _, _ = await _views(session, listing)
+    mode, limit = _mode(listing), _limit(listing)
+    ranked = rank([v for v in views if acceptable(v, mode, limit) and v.risk_score < 0.7], mode, _policy(listing))
+    best = ranked[0] if ranked else None
+    if best and best.thread_id != str(thread.id) and not at_least_as_good(mode, offer, best.amount_ngn):
+        _event(session, "accept_outbid", listing, thread, price_ngn=offer, best_thread=best.thread_id,
+               best_ngn=best.amount_ngn)
+        await begin_close(session, listing, by_id[best.thread_id], best.amount_ngn, deps, outbox)
+        if listing.status == "closing":
+            await send_act(session, listing, thread, buyer, Act(act="hold"), deps, outbox)
+        return
+    _event(session, "accepted_our_ask", listing, thread, price_ngn=offer)
+    await begin_close(session, listing, thread, offer, deps, outbox)
 
 
 async def _stop(session: AsyncSession, user: User, listing: Listing, thread: Thread, deps: AgentDeps,
@@ -444,6 +470,12 @@ async def begin_close(session: AsyncSession, listing: Listing, thread: Thread, p
     if not await send_act(session, listing, thread, buyer, act, deps, outbox, buttons=buttons):
         listing.status, listing.winner_thread_id = "active", None
         return
+    owner = await session.get(User, listing.owner_id)
+    if owner is not None:  # the farmer hears it the moment a buyer agrees, not only after the deal
+        ol = owner.preferred_language
+        info = _lot_act(listing, "confirm", price_ngn=price, total_ngn=round(price * float(listing.quantity or 0)))
+        key = "closing_owner_buy" if _mode(listing) == "buy" else "closing_owner"
+        outbox.add(owner, Reply(t(key, ol, **slots(info, ol))))
     mins = _policy(listing).confirm_timeout_minutes
     if mins > 0:
         outbox.schedule("confirm_timeout", mins * 60, f"confirm:{thread.id}", thread_id=str(thread.id))
@@ -481,6 +513,8 @@ async def confirm_deal(session: AsyncSession, listing: Listing, thread: Thread, 
     sheets = await _deal_sheets(session, deal, listing, thread, owner, buyer, deps)
     await send_act(session, listing, thread, buyer, _lot_act(listing, "accept", price_ngn=price), deps, outbox,
                    document=sheets.get(buyer.preferred_language))
+    purchaser = owner if _mode(listing) == "buy" else buyer
+    outbox.add(buyer, Reply(_next_steps(buyer, buyer is purchaser, listing)))
     thread.status = "accepted"
     await _release_others(session, listing, thread, deps, outbox)
     result = _lot_act(listing, "deal_result", price_ngn=price, total_ngn=total,
@@ -495,10 +529,26 @@ async def confirm_deal(session: AsyncSession, listing: Listing, thread: Thread, 
     if doc := sheets.get(owner.preferred_language):
         reply.document, reply.document_name = doc
     outbox.add(owner, reply)
-    for party in (owner, buyer):  # numbers are swapped only now, after a confirmed deal (§9.5 rule 4)
+    outbox.add(owner, Reply(_next_steps(owner, owner is purchaser, listing)))
+    pairs = ((owner, buyer), (buyer, owner))
+    for party, other in pairs:  # numbers swap only now, after a confirmed deal (§9.5 rule 4)
+        if party.phone:
+            outbox.add(other, Reply(t("contact_forward", other.preferred_language, name=_name(party),
+                                      phone=party.phone)))
+            _event(session, "contact_shared", listing, thread, from_user=str(party.id))
+    for party, _ in pairs:
         if not party.phone:
             outbox.add(party, Reply(t("share_phone_ask", party.preferred_language), request_contact=True))
     return True
+
+
+def _next_steps(user: User, paying: bool, listing: Listing) -> str:
+    """What happens after the handshake. Ọjà never handles money: the buyer pays the seller directly."""
+    lang = user.preferred_language
+    text = t("next_steps_buyer" if paying else "next_steps_seller", lang)
+    if paying and _mode(listing) == "sell" and listing.location_text:
+        text += "\n" + t("next_steps_where", lang, location=listing.location_text)
+    return text
 
 
 def _name(user: User) -> str:

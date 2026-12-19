@@ -153,6 +153,10 @@ def describe(e: AgentEvent, aliases: dict[Any, str], offer_thread: dict[str, Any
         reason = {"target_met": "target met", "deadline_above_limit": "deadline, best offer above floor",
                   "deadline_no_valid_offer": "deadline, nobody reached the floor"}.get(d.get("reason", ""), "")
         return f"Market decision: {d.get('decision', '').replace('_', ' ')} ({reason})"
+    if n == "accepted_our_ask":
+        return f"{who} accepted our ask of {naira(d.get('price_ngn'))}: closing now"
+    if n == "accept_outbid":
+        return f"{who} accepted {naira(d.get('price_ngn'))}, but a better offer of {naira(d.get('best_ngn'))} is live"
     if n == "close_begin":
         return f"Asked {who} to confirm {naira(d.get('price_ngn'))}"
     if n == "deal_closed":
