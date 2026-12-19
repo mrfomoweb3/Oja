@@ -35,7 +35,7 @@ def create_app() -> FastAPI:
         return JSONResponse({"status": "ok"})
 
     app.add_middleware(CORSMiddleware, allow_origins=[o for o in settings().web_origin.split(",") if o],
-                       allow_methods=["GET", "POST", "PATCH"], allow_headers=["Authorization", "Content-Type"])
+                       allow_methods=["GET", "POST", "PATCH", "DELETE"], allow_headers=["Authorization", "Content-Type"])
     app.include_router(webhooks)
     app.include_router(listings)
     app.include_router(admin)

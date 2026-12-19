@@ -15,8 +15,9 @@ Ojà is built on the following tools, libraries, data and AI services. All code 
 - sentry-sdk (error reporting, optional), MIT
 - urllib3 (sentry-sdk dependency), MIT
 - Hypothesis, pytest, Ruff, mypy, uv
+- openpyxl (developer scripts only: NBS import, translation review sheets), MIT
 - ffmpeg (audio conversion)
-- arq (Redis job queue for timers), MIT
+- arq (Redis job queue for timers), MIT; Redis
 - boto3 / botocore (S3-compatible bucket storage), Apache-2.0
 - Pillow (Deal Sheet PNG/PDF), MIT-CMU (HPND)
 - Next.js, React, MIT
@@ -30,7 +31,6 @@ Ojà is built on the following tools, libraries, data and AI services. All code 
 - Telegram Bot API
 - Railway (API + worker hosting, Postgres, Redis, Buckets storage; `railway` IaC SDK), Vercel (web), Sentry (errors). Supabase Storage supported as a fallback
 
-_To be completed as components land: Mem0, Redis/Upstash, Supabase, Sentry, Langfuse, NBS Selected Food Price Watch data, N-ATLaS (if evaluated)._
 
 ## Photos
 - Landing hero: farmer with tomatoes, image supplied by the project team.

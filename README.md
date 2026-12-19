@@ -2,7 +2,9 @@
 
 A farmer sends **one voice note** in Yoruba, Hausa, Igbo, Pidgin or English. Ojà contacts many buyers at once, negotiates with all of them in parallel in each buyer's own language, and closes the best deal within the farmer's rules.
 
-> Built for **Zura Hack: Beta Edition** (Social impact track). Status: **Day 8 of 10**. See [docs/spike.md](docs/spike.md).
+> Built for **Zura Hack: Beta Edition** (Social impact track). **Read the write-up: [WRITEUP.md](WRITEUP.md).**
+
+**Try it:** Telegram [@ojafarmers_bot](https://t.me/ojafarmers_bot) · Live Board replay (simulated buyers, labelled): https://web-production-96d2274b.up.railway.app/live/demo · Sign up: https://web-production-96d2274b.up.railway.app/join
 
 ## What works today
 - **Deterministic money understanding** in 5 languages (`apps/api/oja/language/numbers/`): "dubu talatin da biyu" → ₦32,000, "ẹgbẹ̀rún lọ́nà ọgbọ̀n" → ₦30,000, "puku iri atọ na abụọ" → ₦32,000, "30k" → ₦30,000, with or without diacritics. Plus speaking amounts back in native or trader style for TTS.
@@ -23,7 +25,10 @@ A farmer sends **one voice note** in Yoruba, Hausa, Igbo, Pidgin or English. Oj�
 - **Shopper mode** (`listing.mode = "buy"`): a shopper sends one request with a budget; Ọjà finds matching vendors and haggles the price down with the same engine, guards and Deal Sheet.
 - **Vendor risk score** (`apps/api/oja/market/risk.py`): deterministic signals (name mismatch, new account, suspiciously low price, pressure, refuses pay-on-delivery, reports); ≥ 0.7 excluded, ≥ 0.5 the shopper sees the reasons.
 - **Prompt-injection tests** in all five languages (`apps/api/tests/test_injection.py`): buyer messages are data; a fooled model still can't close below the floor, leak it, or change the farmer's rules.
-- **Production setup** (`apps/api/Dockerfile`, `apps/api/start.sh`, [`.railway/railway.ts`](.railway/railway.ts), [docs/DEPLOY.md](docs/DEPLOY.md)): Railway in Amsterdam (API + arq worker from one image, Postgres, Redis, a private S3-compatible bucket), Vercel web, privacy-safe Sentry, per-listing LLM cost cap, `/health/ready`.
+- **Production setup** (`apps/api/Dockerfile`, `apps/api/start.sh`, [`.railway/railway.ts`](.railway/railway.ts), [docs/DEPLOY.md](docs/DEPLOY.md)): Railway in Amsterdam (API + arq worker from one image, Next.js web, Postgres, Redis, a private S3-compatible bucket), privacy-safe Sentry, per-listing LLM cost cap, `/health/ready`.
+- **After the handshake** (`negotiation.confirm_deal`): when a buyer accepts our ask, the deal goes straight to confirmation and the farmer is told at once; both sides then get next steps (arrange pickup, the buyer pays the seller directly, Ọjà never handles money) and saved phone numbers are swapped.
+- **Market rates** (`/prices`, `oja/market/rates.py`, `oja/market/prices.py`): Ọjà's own recent deals plus NBS Selected Food Prices Watch (Oct 2024) zone averages, labelled with source and date, with a per-kg bar chart.
+- **Native-speaker review sheets** (`apps/api/scripts/review_sheets.py`, `docs/review/`): every bot message per language in one workbook; corrections go back into the lexicon with one command.
 - **Native-speaker voice eval kit** (`apps/api/scripts/eval_recording_kit.py`, `data/eval/recording/`).
 - **Postgres schema** (spec §7) with Alembic migrations and row-level security.
 - **Day 1 spike tooling**: Spitch probe, number-speech listening test, Telegram echo bot.
@@ -39,6 +44,9 @@ uv run python scripts/run_polling.py      # full bot, no public URL needed
 uv run uvicorn oja.main:app --port 8000   # API for the Live Board + admin
 
 cd ../web && pnpm install && pnpm dev     # http://localhost:3000, /live/demo, /admin
+# translation review: export sheets, then apply a reviewer's corrections
+# cd apps/api && uv run --with openpyxl python scripts/review_sheets.py export
+# cd apps/api && uv run --with openpyxl python scripts/review_sheets.py import ../../docs/review/oja-review-yo.xlsx
 # re-record the demo replay (real engine, simulated buyers, oja_test DB):
 # cd apps/api && DATABASE_URL=postgresql+asyncpg://localhost/oja_test uv run python scripts/record_demo_board.py
 ```

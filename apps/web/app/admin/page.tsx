@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { Fragment, useCallback, useEffect, useState } from "react";
-import { ExternalLink, RefreshCw } from "lucide-react";
+import { ExternalLink, RefreshCw, Trash2 } from "lucide-react";
 import { Chip } from "@/components/site/Brand";
 import { AdminShell } from "@/components/admin/AdminShell";
 import { AdminError, adminFetch, type AdminListing, type AdminThreadRow } from "@/lib/admin";
@@ -95,6 +95,21 @@ function Listings({ token, signOut }: { token: string; signOut: () => void }) {
     setBusy(l.id);
     try {
       await adminFetch(token, `/api/listings/${l.id}/cancel`, { method: "POST" });
+      load();
+    } catch (e) {
+      fail(e);
+    } finally {
+      setBusy(null);
+    }
+  };
+
+  const remove = async (l: AdminListing) => {
+    const live = OPEN.has(l.status) ? " It is still live: buyers are thanked and released first." : "";
+    if (!confirm(`Delete ${l.owner ? `${l.owner}'s` : "this"} market (${lotName(l)}) for good? Its chats, offers, Deal Sheet and the deal price it added to /prices are removed.${live} Use this for test markets.`)) return;
+    setBusy(`${l.id}:delete`);
+    try {
+      await adminFetch(token, `/api/admin/listings/${l.id}`, { method: "DELETE" });
+      if (open === l.id) setOpen(null);
       load();
     } catch (e) {
       fail(e);
@@ -205,6 +220,14 @@ function Listings({ token, signOut }: { token: string; signOut: () => void }) {
                     {busy === l.id ? "Cancelling…" : "Cancel"}
                   </button>
                 )}
+                <button
+                  type="button"
+                  disabled={busy === `${l.id}:delete`}
+                  onClick={() => remove(l)}
+                  className={`text-ink-mute hover:text-alert inline-flex items-center gap-1 disabled:opacity-50 ${OPEN.has(l.status) ? "" : "ml-auto"}`}
+                >
+                  <Trash2 size={13} aria-hidden /> {busy === `${l.id}:delete` ? "Deleting…" : "Delete"}
+                </button>
               </div>
               {open === l.id && (
                 <ul className="mt-3 flex flex-wrap gap-2">
@@ -291,6 +314,16 @@ function Listings({ token, signOut }: { token: string; signOut: () => void }) {
                           {busy === l.id ? "Cancelling…" : "Cancel"}
                         </button>
                       )}
+                      <button
+                        type="button"
+                        disabled={busy === `${l.id}:delete`}
+                        onClick={() => remove(l)}
+                        aria-label={`Delete market ${lotName(l)}`}
+                        title="Delete this market (for test markets)"
+                        className="text-ink-mute hover:text-alert ml-4 inline-flex items-center gap-1 align-middle text-[13px] font-medium disabled:opacity-50"
+                      >
+                        <Trash2 size={13} aria-hidden /> {busy === `${l.id}:delete` ? "Deleting…" : "Delete"}
+                      </button>
                     </td>
                   </tr>
                   {open === l.id && (

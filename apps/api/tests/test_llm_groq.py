@@ -139,3 +139,37 @@ async def test_non_reasoning_model_gets_no_reasoning_params(groq):
 
     await llm.parse("qwen/qwen3.8-27b", "s", "u", RenderOut, api=_client(handler))
     assert "include_reasoning" not in seen["body"]
+
+
+async def test_rate_limit_waits_then_retries(groq, monkeypatch):
+    slept: list[float] = []
+
+    async def fake_sleep(s: float) -> None:
+        slept.append(s)
+
+    monkeypatch.setattr(llm.asyncio, "sleep", fake_sleep)
+    calls = []
+
+    def handler(req):
+        calls.append(1)
+        if len(calls) == 1:
+            return httpx.Response(429, json={"error": {"message": "Rate limit reached ... Please try again in 3.285s."}})
+        if len(calls) == 2:
+            return httpx.Response(429, headers={"retry-after": "2"}, json={"error": {"message": "slow down"}})
+        return _ok({"text": "hi"})
+
+    out, _ = await llm.parse("openai/gpt-oss-120b", "s", "u", RenderOut, api=_client(handler))
+    assert out.text == "hi" and slept == [3.285, 2.0]
+
+
+async def test_rate_limit_gives_up_past_the_wait_cap(groq, monkeypatch):
+    async def fake_sleep(s: float) -> None:
+        return None
+
+    monkeypatch.setattr(llm.asyncio, "sleep", fake_sleep)
+
+    def handler(req):
+        return httpx.Response(429, json={"error": {"message": "Please try again in 7s."}})
+
+    with pytest.raises(llm.LLMUnavailable, match="Groq 429"):
+        await llm.parse("openai/gpt-oss-120b", "s", "u", RenderOut, api=_client(handler))

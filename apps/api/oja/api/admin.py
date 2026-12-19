@@ -3,18 +3,19 @@
 from __future__ import annotations
 
 import statistics
+from datetime import timedelta
 from typing import Any
 
 from fastapi import APIRouter, Depends, HTTPException
 from fastapi.responses import Response
 from pydantic import BaseModel
-from sqlalchemy import Text, func, literal_column, select
+from sqlalchemy import Text, delete, func, literal_column, or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from ..agent import negotiation
 from ..agent.deps import AgentDeps
 from ..board import alias, describe
-from ..db.models import AgentEvent, Deal, Listing, Message, Offer, Thread, User
+from ..db.models import AgentEvent, Deal, Listing, Message, Offer, ReferencePrice, Thread, User
 from ..dispatch import Services, flush_outbox
 from ..language.render import commodity_label, unit_label
 from ..outbox import Outbox
@@ -145,6 +146,50 @@ async def cancel(listing_id: str, session: AsyncSession = Depends(get_session),
     await session.flush()
     await flush_outbox(services, outbox, session)
     return {"id": str(listing.id), "status": listing.status}
+
+
+async def delete_listing(session: AsyncSession, storage: Storage, listing: Listing) -> int:
+    """Remove a (test) market and everything under it, including the deal price it fed into /prices.
+    Returns how many deal prices were withdrawn."""
+    threads = select(Thread.id).where(Thread.listing_id == listing.id)
+    deals = (await session.execute(select(Deal).where(Deal.listing_id == listing.id))).scalars().all()
+    withdrawn = 0
+    for deal in deals:
+        await storage.delete_prefix(f"deals/{deal.id}")
+        day = deal.created_at.date()
+        rp = (await session.execute(select(ReferencePrice.id).where(
+            ReferencePrice.source == "deal", ReferencePrice.commodity_id == (listing.commodity_id or ""),
+            ReferencePrice.unit == deal.unit, ReferencePrice.price_ngn == deal.price_ngn,
+            ReferencePrice.state.is_(None) if listing.state is None else ReferencePrice.state == listing.state,
+            ReferencePrice.observed_on.between(day - timedelta(days=1), day + timedelta(days=1)),
+        ).limit(1))).scalar_one_or_none()
+        if rp is not None:
+            await session.execute(delete(ReferencePrice).where(ReferencePrice.id == rp))
+            withdrawn += 1
+    await session.execute(delete(Offer).where(Offer.thread_id.in_(threads)))
+    await session.execute(delete(Deal).where(Deal.listing_id == listing.id))
+    await session.execute(delete(Message).where(
+        or_(Message.listing_id == listing.id, Message.thread_id.in_(threads))))
+    await session.execute(delete(AgentEvent).where(AgentEvent.listing_id == listing.id))
+    await session.execute(delete(Thread).where(Thread.listing_id == listing.id))
+    await session.execute(delete(Listing).where(Listing.id == listing.id))
+    return withdrawn
+
+
+@router.delete("/admin/listings/{listing_id}")
+async def remove_listing(listing_id: str, session: AsyncSession = Depends(get_session),
+                         storage: Storage = Depends(get_storage), services: Services = Depends(get_services),
+                         deps: AgentDeps = Depends(get_agent_deps)) -> dict[str, Any]:
+    """Clear a test market before a demo. A live one is ended first (buyers are thanked, nobody else told)."""
+    listing = await session.get(Listing, listing_id)
+    if listing is None:
+        raise HTTPException(404)
+    if listing.status in ("active", "closing"):
+        outbox = Outbox()
+        await negotiation.end_market(session, listing, deps, outbox, tell_owner=False)
+        await flush_outbox(services, outbox, session)
+    withdrawn = await delete_listing(session, storage, listing)
+    return {"id": listing_id, "deleted": True, "deal_prices_withdrawn": withdrawn}
 
 
 class BlockBody(BaseModel):

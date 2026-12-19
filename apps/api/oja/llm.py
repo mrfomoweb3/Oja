@@ -9,8 +9,10 @@ so the template fallbacks behave identically.
 
 from __future__ import annotations
 
+import asyncio
 import copy
 import json
+import re
 from dataclasses import dataclass, field
 from functools import lru_cache
 from typing import Any
@@ -153,6 +155,26 @@ def _groq_effort(effort: str) -> str:
     return effort if effort in ("low", "medium", "high") else "medium"
 
 
+GROQ_MAX_WAIT_S = 12.0
+
+
+def _groq_wait(r: Any) -> float | None:
+    """Seconds to wait from a 429's retry-after header or "try again in 3.2s" message; None = don't wait."""
+    try:
+        return max(0.5, float(r.headers.get("retry-after", "")))
+    except (TypeError, ValueError):
+        pass
+    try:
+        msg = r.json().get("error", {}).get("message", "")
+    except ValueError:
+        return None
+    m = re.search(r"try again in ([0-9.]+)(ms|s)", msg)
+    if not m:
+        return None
+    n = float(m.group(1))
+    return max(0.5, n / 1000 if m.group(2) == "ms" else n)
+
+
 async def _groq_parse(model: str, system: str, user: str, schema: type[Any], effort: str,
                       http: Any) -> tuple[Any, GroqResponse]:
     import httpx
@@ -172,10 +194,17 @@ async def _groq_parse(model: str, system: str, user: str, schema: type[Any], eff
     if model.startswith("openai/gpt-oss"):
         body["reasoning_effort"] = _groq_effort(effort)
         body["include_reasoning"] = False
-    try:
-        r = await http.post("/chat/completions", json=body, headers={"Authorization": f"Bearer {key}"})
-    except httpx.HTTPError as e:
-        raise LLMUnavailable(f"{type(e).__name__}: {e}") from e
+    waited = 0.0
+    while True:
+        try:
+            r = await http.post("/chat/completions", json=body, headers={"Authorization": f"Bearer {key}"})
+        except httpx.HTTPError as e:
+            raise LLMUnavailable(f"{type(e).__name__}: {e}") from e
+        wait = _groq_wait(r) if r.status_code == 429 else None
+        if wait is None or waited + wait > GROQ_MAX_WAIT_S:
+            break
+        await asyncio.sleep(wait)  # a per-minute token limit: a short wait beats a template fallback
+        waited += wait
     if r.status_code != 200:
         try:
             msg = r.json().get("error", {}).get("message", "")

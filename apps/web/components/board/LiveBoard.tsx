@@ -274,7 +274,7 @@ function DecisionTape({ items, activatedAt }: { items: TimelineItem[]; activated
   return (
     <aside
       aria-label="Decisions"
-      className="card flex h-[clamp(24rem,calc(100dvh-24.5rem),34rem)] min-w-0 flex-col p-4 lg:sticky lg:top-4 lg:self-start lg:h-[min(calc(100dvh-2rem),48.75rem)]"
+      className="card flex max-h-[34rem] min-w-0 flex-col p-4 lg:sticky lg:top-4 lg:self-start lg:h-[min(calc(100dvh-2rem),48.75rem)]"
     >
       <h2 className="text-[16px] font-semibold tracking-[-0.01em]">Every decision</h2>
       <p className="text-ink-mute mt-0.5 text-[12.5px]">What the agent did, and why.</p>

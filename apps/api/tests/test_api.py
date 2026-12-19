@@ -191,3 +191,39 @@ async def test_metrics(session: Any, tmp_path: Path, admin_token: None) -> None:
     assert m["listings"] == {"closed_won": 1} and m["deals"] == 1
     assert m["uplift_vs_first_offer_pct"] == 6.5  # ₦33,000 vs the first offer ₦31,000
     assert m["uplift_vs_floor_pct"] == 10.0
+
+
+async def test_admin_deletes_a_test_market_and_its_deal_price(session: Any, tmp_path: Path, admin_token: None) -> None:
+    from oja.db.models import Deal, Listing, Message, Offer, ReferencePrice
+
+    s, und, deps, clock, b = await played_market(session, tmp_path)
+    li = await the_listing(session)
+    await say(session, s, und, "b3", offer("pcm", 33_000))
+    clock.now = li.deadline_at + timedelta(seconds=1)
+    await run_job(session, s, deps, "deadline", {"listing_id": str(li.id), "deadline": li.deadline_at.isoformat()})
+    t3 = await thread_of(session, b["b3"])
+    await _dispatch(session, s, ev("button", chat="b3", button_data=f"deal:yes:{t3.id}"))
+    other = ReferencePrice(commodity_id="maize", unit="bag_100kg", state="Kaduna", price_ngn=33_000,
+                           source="nbs_food_price_watch", observed_on=li.created_at.date())
+    session.add(other)
+    await session.flush()
+    assert (await session.execute(select(ReferencePrice).where(ReferencePrice.source == "deal"))).scalars().all()
+    async with await client(session, tmp_path, services=s, deps=deps) as c:
+        r = await c.delete(f"/api/admin/listings/{li.id}", headers=ADMIN)
+        assert r.status_code == 200 and r.json()["deal_prices_withdrawn"] == 1
+        assert (await c.delete(f"/api/admin/listings/{li.id}", headers=ADMIN)).status_code == 404
+        assert (await c.delete(f"/api/admin/listings/{li.id}")).status_code in (401, 403)
+    for model in (Listing, Thread, Deal, Offer):
+        assert not (await session.execute(select(model))).scalars().all()
+    assert not (await session.execute(select(Message).where(Message.listing_id == li.id))).scalars().all()
+    left = (await session.execute(select(ReferencePrice))).scalars().all()
+    assert [r.source for r in left] == ["nbs_food_price_watch"]  # only the deal's own price went
+    assert not [f for f in (tmp_path / "store").rglob("deals/**/*") if f.is_file()]  # sheets deleted
+
+
+async def test_admin_delete_ends_a_live_market_first(session: Any, tmp_path: Path, admin_token: None) -> None:
+    s, _, deps, _, b = await played_market(session, tmp_path)
+    li = await the_listing(session)
+    async with await client(session, tmp_path, services=s, deps=deps) as c:
+        assert (await c.delete(f"/api/admin/listings/{li.id}", headers=ADMIN)).status_code == 200
+    assert "Ẹ ṣé gan-an" in to(s, "b1")[-1]  # buyers were thanked, not left hanging

@@ -88,7 +88,7 @@ def score_numbers(cases: list[Case]) -> dict[str, Score]:
     return by_lang
 
 
-async def score_full(cases: list[Case]) -> tuple[dict[str, Score], Counter[tuple[str, str]], float]:
+async def score_full(cases: list[Case], pace: float = 0.0) -> tuple[dict[str, Score], Counter[tuple[str, str]], float]:
     from ..language.understand import ClaudeUnderstander, UnderstandContext
     from ..language.validate import validate_intent
 
@@ -104,6 +104,8 @@ async def score_full(cases: list[Case]) -> tuple[dict[str, Score], Counter[tuple
             wav, _ = await audio.to_wav16k((ROOT / "data" / "eval" / c.audio_path).read_bytes())
             text = (await speech.transcribe(wav, c.lang)).text
         assert text is not None
+        if pace:
+            await asyncio.sleep(pace)  # stay under a free-tier tokens-per-minute limit
         r = await u.understand(UnderstandContext(text=text, lang=c.lang, role=c.role))  # type: ignore[arg-type]
         cost += r.cost_usd
         it = validate_intent(r.intent, text, c.lang).intent  # type: ignore[arg-type]
@@ -169,13 +171,14 @@ def main() -> None:
     ap.add_argument("--set", required=True, type=Path)
     ap.add_argument("--numbers-only", action="store_true")
     ap.add_argument("--lang")
+    ap.add_argument("--pace", type=float, default=0.0, help="seconds between LLM calls (free-tier rate limits)")
     ap.add_argument("--min-money", type=float, default=None, help="exit 1 if money accuracy is below this")
     a = ap.parse_args()
     cases = load(a.set, a.lang)
     if a.numbers_only:
         by_lang, mode, conf, cost = score_numbers(cases), "numbers", None, 0.0
     else:
-        by_lang, conf, cost = asyncio.run(score_full(cases))
+        by_lang, conf, cost = asyncio.run(score_full(cases, a.pace))
         mode = "full"
     md = report(by_lang, mode, conf, cost)
     RESULTS.mkdir(parents=True, exist_ok=True)
