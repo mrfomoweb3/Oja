@@ -47,7 +47,7 @@ export function AdminShell({ children }: { children: (token: string, signOut: ()
         <Link href="/admin">
           <Wordmark size={32} label="admin" />
         </Link>
-        <button type="button" onClick={() => setToken(null)} className="text-ink-mute hover:text-ink text-[13px]">
+        <button type="button" onClick={() => setToken(null)} className="bg-surface border-line text-ink-mute hover:text-ink hover:border-line-strong rounded-full border px-3.5 py-1.5 text-[13px] font-medium transition-colors">
           Sign out
         </button>
       </nav>

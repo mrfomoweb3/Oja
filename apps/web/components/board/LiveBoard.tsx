@@ -32,12 +32,13 @@ export function LiveBoard({ board, remaining, audioUrl, dealSheetUrl, status, co
       <Ribbon board={board} />
       <div className={`grid gap-4 ${compact ? "" : "lg:grid-cols-[minmax(0,1fr)_19rem]"}`}>
         <section aria-label="Negotiations, one per buyer" className="relative">
+          {/* Three readable columns on a laptop or projector: six buyers make two even rows. */}
           <div
-            className="grid gap-3"
-            style={{
-              gridTemplateColumns: `repeat(auto-fill, minmax(${compact ? "15.5rem" : "9.75rem"}, 1fr))`,
-              ["--roll-h" as string]: compact ? "25.5rem" : "clamp(24rem, calc(100dvh - 24.5rem), 34rem)",
-            }}
+            className={`grid gap-3 ${
+              compact
+                ? "[--roll-h:25.5rem] [grid-template-columns:repeat(auto-fill,minmax(15.5rem,1fr))]"
+                : "[--roll-h:24rem] sm:grid-cols-2 xl:grid-cols-3"
+            }`}
           >
             {threads.map((t) => (
               <BuyerCard key={t.id} t={t} floor={listing.floor_ngn} unitOne={listing.unit.one_en} />
@@ -271,7 +272,10 @@ function DecisionTape({ items, activatedAt }: { items: TimelineItem[]; activated
     if (el) el.scrollTo({ top: el.scrollHeight, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   }, [items.length]);
   return (
-    <aside aria-label="Decisions" className="card flex h-[clamp(24rem,calc(100dvh-24.5rem),34rem)] min-w-0 flex-col p-4">
+    <aside
+      aria-label="Decisions"
+      className="card flex h-[clamp(24rem,calc(100dvh-24.5rem),34rem)] min-w-0 flex-col p-4 lg:sticky lg:top-4 lg:self-start lg:h-[min(calc(100dvh-2rem),48.75rem)]"
+    >
       <h2 className="text-[16px] font-semibold tracking-[-0.01em]">Every decision</h2>
       <p className="text-ink-mute mt-0.5 text-[12.5px]">What the agent did, and why.</p>
       <ol ref={ref} className="border-line mt-3 flex min-h-0 flex-1 flex-col gap-2.5 overflow-y-auto border-t pt-3 pr-1" aria-live="polite">
@@ -322,7 +326,7 @@ function DealSlip({
     );
   }
   return (
-    <aside aria-label="Deal Sheet" className="card rise-in flex min-w-0 flex-col p-5">
+    <aside aria-label="Deal Sheet" className="card rise-in flex min-w-0 flex-col self-start p-5 lg:sticky lg:top-4">
       <div className="flex items-center justify-between gap-2">
         <h2 className="text-[16px] font-semibold tracking-[-0.01em]">Deal Sheet</h2>
         {board.simulated && <Chip tone="alert">Simulated</Chip>}

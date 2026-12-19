@@ -21,6 +21,7 @@ from ..dispatch import delete_user_data
 from ..language.i18n import LANGS, t
 from ..language.lexicon import commodities
 from ..language.places import all_states, resolve
+from ..language.render import unit_label
 from ..onboarding import BUYER_TYPES
 from ..profile import commodity_label
 from ..storage import Storage
@@ -220,6 +221,8 @@ async def activity(user: User = Depends(current_user),
             "kind": "own", "id": str(li.id), "status": li.status,
             "title": commodity_label(li.commodity_id, lang) if li.commodity_id else li.item_description,
             "quantity": _num(li.quantity), "unit": li.unit, "location": li.location_text,
+        "title_en": commodity_label(li.commodity_id, "en") if li.commodity_id else li.item_description,
+        "unit_label": unit_label(li.unit, "en", float(li.quantity or 1)) if li.unit else None,
             "created_at": li.created_at.isoformat(),
             "deal_price_ngn": deals[li.id].price_ngn if li.id in deals else None,
             "board_path": f"/live/{li.id}?t={li.share_token}" if li.share_token else None,
@@ -233,6 +236,8 @@ async def activity(user: User = Depends(current_user),
         "kind": "invited", "id": str(th.id), "status": th.status, "won": th.id in won,
         "title": commodity_label(li.commodity_id, lang) if li.commodity_id else li.item_description,
         "quantity": _num(li.quantity), "unit": li.unit, "location": li.location_text,
+        "title_en": commodity_label(li.commodity_id, "en") if li.commodity_id else li.item_description,
+        "unit_label": unit_label(li.unit, "en", float(li.quantity or 1)) if li.unit else None,
         "created_at": th.created_at.isoformat(), "your_best_offer_ngn": th.best_offer_ngn,
     } for th, li in rows2]
 

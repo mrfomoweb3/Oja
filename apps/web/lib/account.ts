@@ -40,9 +40,11 @@ export interface ActivityItem {
   kind: "own" | "invited";
   id: string;
   status: string;
-  title: string | null;
+  title: string | null; // in the member's language
+  title_en: string | null;
   quantity: number | null;
   unit: string | null;
+  unit_label: string | null; // English, agrees with quantity ("bags")
   location: string | null;
   created_at: string;
   deal_price_ngn?: number | null;

@@ -60,7 +60,7 @@ function Thread({ id, token, signOut }: { id: string; token: string; signOut: ()
   return (
     <main>
       <Link href="/admin" className="text-ink-mute hover:text-ink inline-flex items-center gap-1.5 text-[13px]">
-        <ArrowLeft size={14} /> Listings
+        <ArrowLeft size={14} /> Markets
       </Link>
       <header className="mt-3 flex flex-wrap items-end justify-between gap-4">
         <div>
@@ -108,6 +108,7 @@ function Thread({ id, token, signOut }: { id: string; token: string; signOut: ()
       <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_22rem]">
         <section aria-label="Transcript" className="card p-5">
           <h2 className="text-[16px] font-semibold tracking-[-0.01em]">Transcript</h2>
+          {t.messages.length === 0 && <p className="text-ink-mute mt-2 text-[14px]">No messages in this conversation yet.</p>}
           <ol className="mt-3 flex flex-col gap-4">
             {t.messages.map((m) => (
               <li key={m.id} className={`rounded-2xl px-3.5 py-2.5 ${m.dir === "out" ? "bg-surface-2 ml-6" : "border-line mr-6 border"}`}>
@@ -134,7 +135,7 @@ function Thread({ id, token, signOut }: { id: string; token: string; signOut: ()
           <section aria-label="Offers ledger" className="card p-4">
             <h2 className="text-[16px] font-semibold tracking-[-0.01em]">Offers ledger</h2>
             {t.offers.length === 0 ? (
-              <p className="text-ink-mute mt-2 text-[13px]">No offers.</p>
+              <p className="text-ink-mute mt-2 text-[13px]">No offers yet.</p>
             ) : (
               <ol className="mt-2 flex flex-col gap-1">
                 {t.offers.map((o) => (
@@ -148,6 +149,7 @@ function Thread({ id, token, signOut }: { id: string; token: string; signOut: ()
           </section>
           <section aria-label="Decisions" className="card p-4">
             <h2 className="text-[16px] font-semibold tracking-[-0.01em]">Decisions</h2>
+            {t.events.length === 0 && <p className="text-ink-mute mt-2 text-[13px]">No decisions logged for this buyer yet.</p>}
             <ol className="mt-2 flex flex-col gap-1.5">
               {t.events.map((e) => (
                 <li key={e.id} className={`text-[12.5px] leading-snug ${e.node === "guard_blocked" ? "text-alert font-semibold" : ""}`}>

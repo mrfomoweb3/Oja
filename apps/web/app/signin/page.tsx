@@ -12,7 +12,7 @@ export default function SignInPage() {
   return (
     <main className="min-h-svh">
       <SiteHeader />
-      <div className="mx-auto max-w-md px-5 pt-16 pb-24">
+      <div className="px-5 pb-24">
         <SignIn bot={process.env.NEXT_PUBLIC_TELEGRAM_BOT} />
       </div>
     </main>

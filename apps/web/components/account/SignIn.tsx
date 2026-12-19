@@ -2,6 +2,7 @@
 
 import { useActionState, useEffect, useState } from "react";
 import { ArrowRight, Send } from "lucide-react";
+import { Cmd, SignInPanel } from "./SignInPanel";
 import { redeem } from "@/app/me/actions";
 import type { FormState } from "@/lib/account";
 
@@ -20,23 +21,20 @@ export function SignIn({ bot }: { bot?: string }) {
     if (t) history.replaceState(null, "", window.location.pathname);
   }, []);
 
-  if (token === undefined) return <div className="card h-56 animate-pulse" aria-busy />;
+  if (token === undefined) return <div className="mx-auto mt-16 h-56 max-w-md animate-pulse rounded-[22px] bg-white/60" aria-busy />;
 
   if (token === null) {
     return (
-      <div className="card p-7">
-        <h1 className="text-ink text-[26px] leading-tight font-semibold tracking-[-0.02em]">Sign in from Telegram</h1>
-        <p className="text-ink-mute mt-3 text-[15px] leading-relaxed">
-          Ọjà has no passwords. Your Telegram account is your sign-in. Send <Cmd>/web</Cmd> to the bot and tap the link it sends you. Each link
-          works once, for 15 minutes.
-        </p>
-        {bot && <BotButton bot={bot} />}
-      </div>
+      <SignInPanel
+        title="Sign in from Telegram."
+        bot={bot}
+        intro={<>Your Telegram account is your Ọjà sign-in. Ask the bot for a link and you&apos;re in.</>}
+      />
     );
   }
 
   return (
-    <form action={action} className="card p-7">
+    <form action={action} className="card mx-auto mt-16 max-w-md p-7">
       <input type="hidden" name="token" value={token} />
       <h1 className="text-ink text-[26px] leading-tight font-semibold tracking-[-0.02em]">Open your Ọjà profile</h1>
       <p className="text-ink-mute mt-3 text-[15px] leading-relaxed">
@@ -62,9 +60,7 @@ export function SignIn({ bot }: { bot?: string }) {
   );
 }
 
-export function Cmd({ children }: { children: React.ReactNode }) {
-  return <code className="bg-surface-2 text-ink rounded-md px-1.5 py-0.5 font-mono text-[0.92em]">{children}</code>;
-}
+export { Cmd };
 
 function BotButton({ bot }: { bot: string }) {
   return (

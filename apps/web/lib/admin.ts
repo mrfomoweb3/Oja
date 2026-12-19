@@ -49,8 +49,11 @@ export interface AdminListing {
   id: string;
   status: string;
   commodity_id: string | null;
+  commodity: string | null; // English label
+  mode: "sell" | "buy";
   quantity: number | null;
   unit: string | null;
+  unit_label: string | null; // English, agrees with quantity
   location: string | null;
   floor_ngn: number | null;
   created_at: string;

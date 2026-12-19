@@ -16,6 +16,7 @@ from ..agent.deps import AgentDeps
 from ..board import alias, describe
 from ..db.models import AgentEvent, Deal, Listing, Message, Offer, Thread, User
 from ..dispatch import Services, flush_outbox
+from ..language.render import commodity_label, unit_label
 from ..outbox import Outbox
 from ..storage import Storage
 from .deps import get_session, get_storage, require_admin
@@ -46,6 +47,9 @@ async def listings(session: AsyncSession = Depends(get_session)) -> list[dict[st
     return [{
         "id": str(li.id), "status": li.status, "commodity_id": li.commodity_id,
         "quantity": float(li.quantity) if li.quantity is not None else None, "unit": li.unit,
+        "commodity": commodity_label(li.commodity_id, "en") if li.commodity_id else li.item_description,
+        "unit_label": unit_label(li.unit, "en", float(li.quantity or 1)) if li.unit else None,
+        "mode": li.mode,
         "location": li.location_text, "floor_ngn": li.floor_price_ngn, "created_at": li.created_at.isoformat(),
         "owner": (u.display_name or "").split(" ")[0] or None, "owner_lang": u.preferred_language,
         "threads": counts.get(li.id, 0), "share_token": li.share_token,

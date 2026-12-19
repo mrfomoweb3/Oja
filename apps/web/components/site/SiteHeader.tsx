@@ -32,9 +32,13 @@ export function SiteHeader({ current }: { current?: "/join" | "/me" }) {
       <Link
         href="/me"
         aria-current={current === "/me" ? "page" : undefined}
-        className="bg-surface border-line text-ink hover:border-line-strong inline-flex items-center gap-2 rounded-full border px-4 py-2.5 text-[14px] font-semibold shadow-[var(--shadow-card)] transition-colors"
+        className={`inline-flex items-center gap-2 rounded-full border px-4 py-2.5 text-[14px] font-semibold transition-colors ${
+          current === "/me"
+            ? "bg-ink border-ink text-white"
+            : "bg-surface border-line text-ink hover:border-line-strong shadow-[var(--shadow-card)]"
+        }`}
       >
-        <UserRound size={16} className="text-leaf" /> Your profile
+        <UserRound size={16} className={current === "/me" ? "text-lime" : "text-leaf"} /> Your profile
       </Link>
     </header>
   );
