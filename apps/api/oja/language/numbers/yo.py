@@ -3,7 +3,7 @@
 VERIFY every form with a native speaker before the demo (spec §6.8).
 
 Covered:
-* counting 1–10, 11–14 (-lá), 15 (ẹẹ́dógún), tens 20–100, igba 200;
+* counting 1–10, 11–14 (-lá), 15 (ẹẹ́dógún), 25 (mẹ́ẹ̀ẹ́dọ́gbọ̀n), 35 (mẹ́ẹ̀ẹ́dógójì), tens 20–100, igba 200;
 * additive/subtractive compounds: méjìlélọ́gbọ̀n 32 (2 + 30), mẹ́tàdínlógójì 37 (40 − 3);
 * ẹgbẹ̀rún 1,000 (ẹgbẹ̀rún mẹ́wàá = 10,000; ẹgbẹ̀rún lọ́nà ọgbọ̀n = 30,000),
   ẹgbàá 2,000, ọ̀kẹ́ 20,000, mílíọ̀nù 1,000,000; "àti" joins terms;
@@ -36,6 +36,9 @@ ATOMS: dict[str, float] = {
     "mewa": 10, "mewaa": 10, "eewa": 10, "eewaa": 10,
     "mokanla": 11, "mejila": 12, "metala": 13, "merinla": 14,
     "meeedogun": 15, "eedogun": 15, "medogun": 15,
+    # contracted "five less than" forms traders use for 25 and 35 (márùn-dín-lọ́gbọ̀n → mẹ́ẹ̀ẹ́dọ́gbọ̀n)
+    "meeedogbon": 25, "meedogbon": 25, "medogbon": 25, "eedogbon": 25,
+    "meeedogoji": 35, "meedogoji": 35, "medogoji": 35, "eedogoji": 35,
     "ogun": 20, "ogbon": 30, "ogoji": 40, "aadota": 50, "ogota": 60, "aadorin": 70, "ogorin": 80,
     "aadorun": 90, "aadorunun": 90, "igba": 200,
 }

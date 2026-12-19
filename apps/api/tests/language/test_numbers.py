@@ -136,3 +136,12 @@ def test_roundtrip_yoruba_native(n: int) -> None:
 def test_roundtrip_trader_style(lang: str, n: int) -> None:
     said = verbalize_ngn(n, lang, "trader")  # type: ignore[arg-type]
     assert n in money_values(said, lang)  # type: ignore[arg-type]
+
+
+@pytest.mark.parametrize("text,value", [
+    ("Ẹgbẹ̀rún mẹ́ẹ̀ẹ́dọ́gbọ̀n ni mo lè san.", 25_000),
+    ("egberun meedogbon", 25_000),
+    ("ẹgbẹ̀rún lọ́nà mẹ́ẹ̀ẹ́dógójì", 35_000),
+])
+def test_yoruba_twenty_five_and_thirty_five(text: str, value: int) -> None:
+    assert money_values(text, "yo") == {value}

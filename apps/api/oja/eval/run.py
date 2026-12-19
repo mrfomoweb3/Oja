@@ -106,7 +106,19 @@ async def score_full(cases: list[Case], pace: float = 0.0) -> tuple[dict[str, Sc
         assert text is not None
         if pace:
             await asyncio.sleep(pace)  # stay under a free-tier tokens-per-minute limit
-        r = await u.understand(UnderstandContext(text=text, lang=c.lang, role=c.role))  # type: ignore[arg-type]
+        from ..language.understand import UnderstandingUnavailable
+
+        r = None
+        for attempt in range(2):  # one retry: a network blip must not end a 12-minute run
+            try:
+                r = await u.understand(UnderstandContext(text=text, lang=c.lang, role=c.role))  # type: ignore[arg-type]
+                break
+            except UnderstandingUnavailable as err:
+                print(f"  {c.id:<7} unavailable (attempt {attempt + 1}): {str(err)[:80]}")
+                await asyncio.sleep(20)
+        if r is None:
+            by_lang[c.lang].failures.append({"id": c.id, "error": "llm_unavailable"})
+            continue
         cost += r.cost_usd
         it = validate_intent(r.intent, text, c.lang).intent  # type: ignore[arg-type]
         e, s = c.expected, by_lang[c.lang]
